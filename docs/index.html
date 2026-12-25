@@ -39,10 +39,11 @@
   "description": "A pixel-art desktop pet for macOS that shows whether Claude, ChatGPT, Gemini, Cursor and other AI tools are working or done.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/",
   "image": "https://demirbase.github.io/deskfluff/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, paid once</h3><p>The other animals and those that come later, three more colors for every animal, six more outfits, dropping files into the chat, and the weekly diary. One key works on 2 of your Macs. No subscription.</p></div>
     </div>
     <img class="closet" src="media/closet.png" width="1200" height="912" loading="lazy" alt="All six animals in four colors each, and below them the nine outfits">
+    <img class="closet" src="media/seasons.png" width="1200" height="474" loading="lazy" alt="Outfits for New Year, spring, summer and Halloween, with a little tree, tulips, a beach ball and a lantern beside the animals">
+    <p class="after">Four times a year there is something for the season: an outfit for everybody, and in Plus a second one and something that stands beside the animal.</p>
     <p class="after">Try everything in Plus for 3 days, without paying or signing up. The days start when you first ask for something in Plus. Nothing starts by itself afterwards, and nothing you have collected is deleted.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>Questions</h2>
-    <details open><summary>Does it read my chats?</summary><p>It looks at local files to see whether your AI is working, and keeps none of the text. There is no account and no tracking. Deskfluff connects to the internet only if you use a key for Plus, and then sends only the key, the kind of Mac and a scrambled number for it. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">The privacy page</a> lists everything it looks at.</p></details>
+    <details open><summary>Does it read my chats?</summary><p>It looks at local files to see whether your AI is working, and keeps none of the text. There is no account and no tracking. Deskfluff uses the internet for two things only: once a day it asks GitHub whether there is a new version, which you can switch off, and if you use a key for Plus it sends the key, the kind of Mac and a scrambled number for it. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">The privacy page</a> lists everything it looks at.</p></details>
     <details><summary>Does it work without AI?</summary><p>Yes. It still walks around, keeps you company, and runs the focus timer.</p></details>
-    <details><summary>How do I buy Plus?</summary><p>Right-click Deskfluff and choose Deskfluff Plus. The key is sold by Polar in your browser; paste it into Deskfluff once, and everything opens. You can remove it from one Mac and use it on another.</p></details>
+    <details><summary>How do I buy Plus?</summary><p>Right-click Deskfluff and choose Deskfluff Plus. The key is sold by Polar in your browser; paste it into Deskfluff once, and Plus opens. You can remove it from one Mac and use it on another.</p></details>
     <details><summary>Which languages does it speak?</summary><p>English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese and Japanese.</p></details>
     <details><summary>Something doesn't work, or I have an idea</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Write to me on GitHub</a>. What you write there is public, so leave out anything personal. If it is about a payment, or not for everyone to read, write to <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff on GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">License</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Report a problem</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google, Apple or the other makers named here. Their names are used only to say what it works with.</p>
 </footer>
 <script>

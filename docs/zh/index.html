@@ -39,10 +39,11 @@
   "description": "macOS 上的像素风桌面宠物，显示 Claude、ChatGPT、Gemini、Cursor 等 AI 工具是在工作还是已经完成。",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/zh/",
   "image": "https://demirbase.github.io/deskfluff/zh/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus，一次付费</h3><p>其他动物和以后新来的动物、每只动物多三种颜色、多六套装扮、把文件放进聊天，还有每周日记。一个密钥可用于你的 2 台 Mac。没有订阅。</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="六只动物各有四种颜色，下面是九套装扮">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="新年、春天、夏天和万圣节的装扮，动物身边有小树、郁金香、沙滩球和灯笼">
+    <p class="after">每年有四次应季的东西：人人都有一套装扮，Plus 里再多一套，还有一件摆在动物身边的小东西。</p>
     <p class="after">Plus 的全部内容可以免费试用 3 天，不用付款，也不用注册。从你第一次想用 Plus 的功能时开始计算。之后不会自动开始任何东西，你收集的东西也不会被删除。</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>常见问题</h2>
-    <details open><summary>它会读我的聊天吗？</summary><p>它查看你 Mac 上的文件，只为知道 AI 是否在工作，不保留任何文字。没有账号，也没有跟踪。只有当你使用 Plus 密钥时，Deskfluff 才会联网，而且只发送密钥、Mac 的型号和一个打乱后的编号。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">隐私页面</a>列出了它查看的所有内容。</p></details>
+    <details open><summary>它会读我的聊天吗？</summary><p>它查看你 Mac 上的文件，只为知道 AI 是否在工作，不保留任何文字。没有账号，也没有跟踪。Deskfluff 只在两种情况下联网：每天向 GitHub 查询一次有没有新版本，你可以关掉它；如果你使用 Plus 密钥，就会发送密钥、Mac 的型号和一个打乱后的编号。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">隐私页面</a>列出了它查看的所有内容。</p></details>
     <details><summary>没有 AI 也能用吗？</summary><p>能。它照样四处走动、陪着你，还能当专注计时器。</p></details>
-    <details><summary>怎么购买 Plus？</summary><p>右键点按 Deskfluff，选择 Deskfluff Plus。密钥由 Polar 在你的浏览器里出售；在 Deskfluff 里粘贴一次，就全部打开了。你可以把它从一台 Mac 上移除，再用到另一台上。</p></details>
+    <details><summary>怎么购买 Plus？</summary><p>右键点按 Deskfluff，选择 Deskfluff Plus。密钥由 Polar 在你的浏览器里出售；在 Deskfluff 里粘贴一次，Plus 就打开了。你可以把它从一台 Mac 上移除，再用到另一台上。</p></details>
     <details><summary>它会说哪些语言？</summary><p>英语、德语、西班牙语、法语、印尼语、葡萄牙语、土耳其语、俄语、阿拉伯语、印地语、中文和日语。</p></details>
     <details><summary>有东西不好用，或者我有个想法</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">在 GitHub 上写给我</a>。你在那里写的内容是公开的，请不要写个人信息。如果和付款有关，或者不想让所有人看到，请写信到 <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>。</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">GitHub 上的 Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">隐私</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">许可</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">报告问题</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff 是一个独立项目，并非由 Anthropic、OpenAI、Google、Apple 或这里提到的其他公司制作或认可。提到它们的名字，只是为了说明它能和什么一起使用。</p>
 </footer>
 <script>

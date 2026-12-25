@@ -39,10 +39,11 @@
   "description": "Hewan desktop pixel art untuk macOS yang menunjukkan apakah Claude, ChatGPT, Gemini, Cursor, dan alat AI lain sedang bekerja atau sudah selesai.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/id/",
   "image": "https://demirbase.github.io/deskfluff/id/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, bayar sekali</h3><p>Hewan lainnya dan yang datang kemudian, tiga warna lagi untuk setiap hewan, enam pakaian lagi, menjatuhkan file ke chat, dan diari mingguan. Satu kunci berlaku di 2 Mac milikmu. Tanpa langganan.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Keenam hewan masing-masing dalam empat warna, dan di bawahnya sembilan pakaian">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Pakaian untuk Tahun Baru, musim semi, musim panas, dan Halloween, dengan pohon kecil, tulip, bola pantai, dan lentera di samping hewan-hewan">
+    <p class="after">Empat kali setahun ada sesuatu untuk musimnya: satu pakaian untuk semua orang, dan di Plus satu lagi serta sesuatu yang berdiri di samping hewan.</p>
     <p class="after">Coba semua yang ada di Plus selama 3 hari, tanpa membayar atau mendaftar. Harinya mulai saat kamu pertama kali meminta sesuatu dari Plus. Setelah itu tidak ada yang mulai sendiri, dan tidak ada yang sudah kamu kumpulkan dihapus.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>Pertanyaan</h2>
-    <details open><summary>Apakah ia membaca chat-ku?</summary><p>Ia melihat file di Mac-mu untuk tahu apakah AI-mu sedang bekerja, dan tidak menyimpan teksnya sama sekali. Tidak ada akun, tidak ada pelacakan. Deskfluff hanya terhubung ke internet kalau kamu memakai kunci Plus, dan saat itu hanya mengirim kunci, jenis Mac, dan nomor acak untuk Mac itu. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Halaman privasi</a> mendaftar semua yang dilihatnya.</p></details>
+    <details open><summary>Apakah ia membaca chat-ku?</summary><p>Ia melihat file di Mac-mu untuk tahu apakah AI-mu sedang bekerja, dan tidak menyimpan teksnya sama sekali. Tidak ada akun, tidak ada pelacakan. Deskfluff memakai internet hanya untuk dua hal: sekali sehari ia bertanya ke GitHub apakah ada versi baru, yang bisa kamu matikan, dan kalau kamu memakai kunci Plus, ia mengirim kunci, jenis Mac, dan nomor acak untuk Mac itu. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Halaman privasi</a> mendaftar semua yang dilihatnya.</p></details>
     <details><summary>Apakah bisa dipakai tanpa AI?</summary><p>Bisa. Ia tetap berjalan-jalan, menemanimu, dan menjalankan timer fokus.</p></details>
-    <details><summary>Bagaimana cara membeli Plus?</summary><p>Klik kanan Deskfluff dan pilih Deskfluff Plus. Kuncinya dijual oleh Polar di browser-mu; tempelkan sekali ke Deskfluff, dan semuanya terbuka. Kamu bisa menghapusnya dari satu Mac dan memakainya di Mac lain.</p></details>
+    <details><summary>Bagaimana cara membeli Plus?</summary><p>Klik kanan Deskfluff dan pilih Deskfluff Plus. Kuncinya dijual oleh Polar di browser-mu; tempelkan sekali ke Deskfluff, dan Plus terbuka. Kamu bisa menghapusnya dari satu Mac dan memakainya di Mac lain.</p></details>
     <details><summary>Bahasa apa saja yang dikuasainya?</summary><p>Inggris, Jerman, Spanyol, Prancis, Indonesia, Portugis, Turki, Rusia, Arab, Hindi, Tionghoa, dan Jepang.</p></details>
     <details><summary>Ada yang tidak berfungsi, atau aku punya ide</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Tulis kepadaku di GitHub</a>. Yang kamu tulis di sana bisa dilihat semua orang, jadi jangan sertakan hal pribadi. Kalau soal pembayaran, atau bukan untuk dibaca semua orang, tulis ke <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff di GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Privasi</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">Lisensi</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Laporkan masalah</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff adalah proyek independen. Bukan buatan dan tidak didukung oleh Anthropic, OpenAI, Google, Apple, atau pembuat lain yang disebut di sini. Nama mereka dipakai hanya untuk menyebutkan apa saja yang cocok dengannya.</p>
 </footer>
 <script>

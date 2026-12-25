@@ -39,10 +39,11 @@
   "description": "Claude、ChatGPT、Gemini、Cursor などの AI ツールが作業中か、終わったかを見せてくれる、macOS のドット絵デスクトップペット。",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/ja/",
   "image": "https://demirbase.github.io/deskfluff/ja/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus、一度だけのお支払い</h3><p>ほかの動物とこれから増える動物、動物ごとにあと3色、あと6つの衣装、チャットへのファイル運び、週間日記。1つのキーをあなたの Mac 2台で使えます。サブスクリプションはありません。</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="6匹それぞれの4色と、その下に9つの衣装">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="お正月、春、夏、ハロウィンの衣装と、動物のそばの小さなツリー、チューリップ、ビーチボール、ランタン">
+    <p class="after">年に4回、季節のものが登場します。衣装が1つ、だれでも使えます。Plus ではもう1つの衣装と、動物のそばに置くものも使えます。</p>
     <p class="after">Plus のすべてを3日間、支払いも登録もなしで試せます。Plus の機能を初めて使おうとしたときに始まります。その後に何かが勝手に始まることはなく、集めたものが消えることもありません。</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>よくある質問</h2>
-    <details open><summary>チャットを読みますか？</summary><p>AI が作業中かどうかを知るために Mac の中のファイルを見ますが、文章は一切残しません。アカウントも追跡もありません。Deskfluff がインターネットにつながるのは Plus のキーを使うときだけで、送るのはキー、Mac の機種、元に戻せない形にした番号だけです。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシーのページ</a>に、見るものをすべて載せています。</p></details>
+    <details open><summary>チャットを読みますか？</summary><p>AI が作業中かどうかを知るために Mac の中のファイルを見ますが、文章は一切残しません。アカウントも追跡もありません。Deskfluff がインターネットを使うのは2つの場合だけです。1日に1回、新しいバージョンがあるかを GitHub に確かめます(オフにできます)。Plus のキーを使うときは、キー、Mac の機種、元に戻せない形にした番号を送ります。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシーのページ</a>に、見るものをすべて載せています。</p></details>
     <details><summary>AI がなくても使えますか？</summary><p>はい。歩き回り、そばにいて、集中タイマーも動かします。</p></details>
-    <details><summary>Plus はどうやって買いますか？</summary><p>Deskfluff を右クリックして Deskfluff Plus を選びます。キーはブラウザで Polar が販売しています。Deskfluff に一度貼り付ければ、すべて使えます。1台の Mac から外して、別の Mac で使うこともできます。</p></details>
+    <details><summary>Plus はどうやって買いますか？</summary><p>Deskfluff を右クリックして Deskfluff Plus を選びます。キーはブラウザで Polar が販売しています。Deskfluff に一度貼り付ければ、Plus が使えます。1台の Mac から外して、別の Mac で使うこともできます。</p></details>
     <details><summary>何語を話しますか？</summary><p>英語、ドイツ語、スペイン語、フランス語、インドネシア語、ポルトガル語、トルコ語、ロシア語、アラビア語、ヒンディー語、中国語、日本語です。</p></details>
     <details><summary>うまく動かない、またはアイデアがある</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">GitHub に書いてください</a>。そこに書いた内容は公開されるので、個人的なことは書かないでください。支払いのことや、みんなに見られたくないことは <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a> へどうぞ。</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">GitHub の Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシー</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">ライセンス</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">問題を報告</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff は独立したプロジェクトです。Anthropic、OpenAI、Google、Apple、その他ここに名前のある会社が作ったものでも、承認したものでもありません。名前は、何と一緒に使えるかを示すためだけに使っています。</p>
 </footer>
 <script>

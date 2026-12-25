@@ -1,8 +1,8 @@
 # Privacy
 
-Last changed: 25 December 2026, for Deskfluff 1.0
+Last changed: 25 December 2026, for Deskfluff 1.1
 
-**Without a key for Deskfluff Plus, Deskfluff sends nothing to anyone** and makes no internet connection, also during the 3 free days. With a key it asks the shop whether the key is good; what is sent then is listed under "If you buy Plus". There is no account, there are no ads and there is no tracking. Everything else below happens on your Mac.
+**Deskfluff uses the internet for two things only.** Once a day it asks GitHub whether there is a new version, and you can switch that off. If you have a key for Deskfluff Plus, it asks the shop whether the key is good; what is sent then is listed under "If you buy Plus". There is no account, there are no ads and there is no tracking. Everything else below happens on your Mac.
 
 ## What it looks at
 
@@ -18,13 +18,20 @@ Last changed: 25 December 2026, for Deskfluff 1.0
 
 On your Mac only, in the settings `io.github.deskfluff` and in the folder `~/Library/Application Support/Deskfluff`:
 
-- your choices, such as language, animal and size
+- your choices, such as language, animal, size, outfit and what stands beside the animal
+- the number of the newest version, when it was last looked up, and which news you have already been told, so that nothing is said twice
 - finished jobs for the notebook and the diary: **the name of the session or folder**, when it was, how long it took, and the treasure
 - focus rounds: day, number and minutes
 - for Plus: when your free days started and when they were last used, your key, the shop's number for this Mac, and when the key was last checked. This is kept twice, in the settings and in a small file called `plus` in the data folder
 - the present state of connected AIs: tool, folder name, state. These are deleted when they are no longer needed.
 
 Job names can say something about you, and the notebook and the diary show them. Think of that when you share a picture.
+
+## Looking for a new version
+
+About once a day Deskfluff asks GitHub for the number of the latest version. The question is the same for everybody: it says only that Deskfluff is asking, and nothing about you, your Mac, your AI or the version you have. As with every internet connection, GitHub sees your internet address. Deskfluff takes only the version number from the answer and compares it on your Mac.
+
+If there is a newer one, the animal tells you once. Nothing is downloaded or installed by itself. You can switch this off under **Settings > General > Tell me about new versions**, and then Deskfluff doesn't ask.
 
 ## If you buy Plus
 

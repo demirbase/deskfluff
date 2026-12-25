@@ -146,7 +146,7 @@ Deskfluff lists the tools it finds on your Mac and connects one when you press i
 | Cline, Amp | a small plugin | yes | yes | no |
 | Web chats: chatgpt.com, claude.ai, gemini.google.com, perplexity.ai, grok.com, chat.deepseek.com | a small browser extension | yes | yes | no |
 
-Claude, ChatGPT, Antigravity and the ChatGPT and Gemini web chats were tried with the real programs, the extension in Chrome. The others follow what their makers have written about these connections and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
+Tried with the real programs: Claude, ChatGPT, Antigravity, the ChatGPT and Gemini web chats (with the extension in Chrome), and, with a pretend model instead of a real one, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Copilot CLI, Cline, Goose, Mistral Vibe, Kimi Code, Grok Build, Factory Droid and CodeBuddy. Cursor, Copilot in VS Code, Kiro, Devin, Augment, Amp, Qoder and the other web chats follow what their makers have written, and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
 
 </details>
 
@@ -162,11 +162,14 @@ The free part has no time limit. **Deskfluff Plus** opens the rest for **$4.99, 
 | The state of all your AI tools, with speech bubbles | Dropping files into the open chat |
 | Walking on windows, the notebook with its treasures, focus rounds | The weekly diary |
 | Glasses, a nightcap and an ear flower | Six more outfits: headphones, a wizard hat, a crown and others |
+| One outfit in each season: a Santa hat, a pumpkin, a wreath of flowers, sunglasses | A second one, and something beside the animal: a little tree, a lantern, tulips, a beach ball |
 | Each animal in its own color | Three more colors for every animal |
 
 <div align="center"><img src="docs/media/closet.png" width="720" alt="All six animals in four colors each, and below them the nine outfits"></div>
 
-**Try everything for 3 days** without paying and without signing up. The days start when you first ask for something in Plus, not when you install Deskfluff. Nothing starts by itself afterwards, and nothing you have collected is deleted.
+<div align="center"><img src="docs/media/seasons.png" width="720" alt="Outfits for New Year, spring, summer and Halloween, with a little tree, tulips, a beach ball and a lantern beside the animals"></div>
+
+**Try everything in Plus for 3 days** without paying and without signing up. The days start when you first ask for something in Plus, not when you install Deskfluff. Nothing starts by itself afterwards, and nothing you have collected is deleted.
 
 The key is sold in your browser by [Polar](https://polar.sh). You paste it into Deskfluff once: right-click, then **Deskfluff Plus**.
 
@@ -174,7 +177,7 @@ The key is sold in your browser by [Polar](https://polar.sh). You paste it into 
 
 - **No account, no ads, no tracking.** Your records stay on your Mac.
 - **Your messages and the answers are never saved.** Deskfluff needs to know only whether your AI is working.
-- **It connects to the internet only if you use a key for Plus,** and then sends the key, the model of your Mac and a scrambled number for it.
+- **It uses the internet for two things only.** Once a day it asks GitHub whether there is a new version, which you can switch off. If you use a key for Plus, it sends the key, the model of your Mac and a scrambled number for it.
 
 [PRIVACY.md](PRIVACY.md) lists everything it looks at, keeps and sends.
 
@@ -203,9 +206,21 @@ English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arab
 
 </details>
 <details>
-<summary><b>Firefox? Safari? Windows?</b></summary>
+<summary><b>When are the seasons?</b></summary>
 
-Not yet. The extension for web chats works in browsers built like Chrome, and Deskfluff itself is a Mac app.
+New Year from 15 December to 7 January, Halloween from 17 October to 1 November, spring from 20 March to 30 April, and summer from 21 June to 31 August. South of the equator spring is from 23 September to 31 October and summer from 21 December to the end of February. While a season lasts, its outfits are at the top of the outfit list; afterwards they are put away until the next year.
+
+</details>
+<details>
+<summary><b>How do I hear about new versions?</b></summary>
+
+The animal tells you once when there is one, and a line in its menu leads to the download. Nothing is installed by itself. You can switch this off under **Settings > General**. Versions before 1.1 don't look for news, so please get that one by hand.
+
+</details>
+<details>
+<summary><b>Other browsers? Windows?</b></summary>
+
+Not yet. The extension for web chats works in browsers built like Chrome. Deskfluff itself is a Mac app.
 
 </details>
 <details>
@@ -245,6 +260,8 @@ It isn't public. This page is where you get the app, report problems and ask for
 [Write to me here](https://github.com/demirbase/deskfluff/issues/new/choose). Issues are public, so leave out anything personal. If it is about a payment, or not for everyone to read, write to [deskfluff.app@gmail.com](mailto:deskfluff.app@gmail.com). For a security problem, see [SECURITY.md](SECURITY.md).
 
 If Deskfluff made you smile, a star helps other people find it.
+
+New films and pictures of the six come out on [Instagram](https://www.instagram.com/deskfluff/), [TikTok](https://www.tiktok.com/@deskfluff), [YouTube](https://www.youtube.com/@deskfluff), [X](https://x.com/deskfluffapp) and [Bluesky](https://bsky.app/profile/deskfluff.bsky.social).
 
 ---
 

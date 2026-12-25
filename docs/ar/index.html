@@ -39,10 +39,11 @@
   "description": "حيوان أليف بفن البكسل لسطح مكتب macOS يُظهر هل Claude وChatGPT وGemini وCursor وغيرها من أدوات الذكاء الاصطناعي تعمل أم انتهت.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/ar/",
   "image": "https://demirbase.github.io/deskfluff/ar/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus، تدفع مرة واحدة</h3><p>بقية الحيوانات وما سيأتي بعدها، وثلاثة ألوان إضافية لكل حيوان، وستة أزياء أخرى، وإفلات الملفات في المحادثة، ويوميات الأسبوع. المفتاح الواحد يعمل على جهازي Mac لك. بلا اشتراك.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="الحيوانات الستة بأربعة ألوان لكل منها، وتحتها الأزياء التسعة">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="أزياء لرأس السنة والربيع والصيف والهالوين، وبجانب الحيوانات شجرة صغيرة وزهور توليب وكرة شاطئ وفانوس">
+    <p class="after">أربع مرات في السنة هناك شيء للموسم: زيّ للجميع، وفي Plus زيّ ثانٍ وشيء يقف بجانب الحيوان.</p>
     <p class="after">جرّب كل ما في Plus لمدة 3 أيام، بلا دفع ولا تسجيل. تبدأ الأيام حين تطلب شيئًا من Plus أول مرة. بعدها لا يبدأ شيء من تلقاء نفسه، ولا يُحذف شيء مما جمعته.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>أسئلة</h2>
-    <details open><summary>هل يقرأ محادثاتي؟</summary><p>ينظر في ملفات على جهاز Mac ليعرف هل يعمل ذكاؤك الاصطناعي، ولا يحتفظ بشيء من النص. لا حساب ولا تتبّع. لا يتصل Deskfluff بالإنترنت إلا إذا استخدمت مفتاح Plus، وعندها يرسل المفتاح ونوع الجهاز ورقمًا مموّهًا له فقط. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">صفحة الخصوصية</a> تسرد كل ما ينظر إليه.</p></details>
+    <details open><summary>هل يقرأ محادثاتي؟</summary><p>ينظر في ملفات على جهاز Mac ليعرف هل يعمل ذكاؤك الاصطناعي، ولا يحتفظ بشيء من النص. لا حساب ولا تتبّع. يستخدم Deskfluff الإنترنت لأمرين فقط: مرة في اليوم يسأل GitHub هل توجد نسخة جديدة، ويمكنك إيقاف ذلك، وإذا استخدمت مفتاح Plus يرسل المفتاح ونوع الجهاز ورقمًا مموّهًا له. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">صفحة الخصوصية</a> تسرد كل ما ينظر إليه.</p></details>
     <details><summary>هل يعمل بدون ذكاء اصطناعي؟</summary><p>نعم. يبقى يتجول ويؤنسك ويشغّل مؤقت التركيز.</p></details>
-    <details><summary>كيف أشتري Plus؟</summary><p>انقر على Deskfluff بالزر الأيمن واختر Deskfluff Plus. تبيع Polar المفتاح في متصفحك؛ الصقه مرة واحدة في Deskfluff فيُفتح كل شيء. يمكنك إزالته من جهاز Mac واستخدامه على آخر.</p></details>
+    <details><summary>كيف أشتري Plus؟</summary><p>انقر على Deskfluff بالزر الأيمن واختر Deskfluff Plus. تبيع Polar المفتاح في متصفحك؛ الصقه مرة واحدة في Deskfluff فيُفتح Plus. يمكنك إزالته من جهاز Mac واستخدامه على آخر.</p></details>
     <details><summary>أي لغات يتكلم؟</summary><p>الإنجليزية والألمانية والإسبانية والفرنسية والإندونيسية والبرتغالية والتركية والروسية والعربية والهندية والصينية واليابانية.</p></details>
     <details><summary>شيء ما لا يعمل، أو لدي فكرة</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">اكتب لي على GitHub</a>. ما تكتبه هناك يراه الجميع، فلا تذكر شيئًا شخصيًا. إذا كان الأمر عن دفعة، أو لا تريد أن يقرأه الجميع، فاكتب إلى <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff على GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">الخصوصية</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">الترخيص</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">الإبلاغ عن مشكلة</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff مشروع مستقل. لم تصنعه ولا تدعمه Anthropic أو OpenAI أو Google أو Apple أو غيرها من الشركات المذكورة هنا. تُذكر أسماؤها فقط لبيان ما يعمل معه.</p>
 </footer>
 <script>

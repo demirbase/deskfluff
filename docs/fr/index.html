@@ -39,10 +39,11 @@
   "description": "Un animal de bureau en pixel art pour macOS qui montre si Claude, ChatGPT, Gemini, Cursor et d'autres outils d'IA travaillent ou ont fini.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/fr/",
   "image": "https://demirbase.github.io/deskfluff/fr/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, payé une seule fois</h3><p>Les autres animaux et ceux qui viendront, trois couleurs de plus pour chaque animal, six tenues de plus, les fichiers déposés dans le chat et le journal de la semaine. Une clé sert pour 2 de tes Mac. Sans abonnement.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Les six animaux en quatre couleurs chacun et, en dessous, les neuf tenues">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Des tenues pour le Nouvel An, le printemps, l'été et Halloween, avec un petit sapin, des tulipes, un ballon de plage et une lanterne à côté des animaux">
+    <p class="after">Quatre fois par an, il y a quelque chose de saison : une tenue pour tout le monde et, dans Plus, une deuxième et un objet posé à côté de l'animal.</p>
     <p class="after">Essaie tout Plus pendant 3 jours, sans payer ni t'inscrire. Les jours commencent quand tu demandes pour la première fois quelque chose de Plus. Ensuite, rien ne démarre tout seul, et rien de ce que tu as récolté n'est effacé.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>Questions</h2>
-    <details open><summary>Est-ce qu'il lit mes chats ?</summary><p>Il regarde des fichiers sur ton Mac pour savoir si ton IA travaille, et ne garde rien du texte. Pas de compte, pas de pistage. Deskfluff ne se connecte à internet que si tu utilises une clé Plus, et n'envoie alors que la clé, le modèle du Mac et un numéro brouillé qui lui correspond. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">La page de confidentialité</a> énumère tout ce qu'il regarde.</p></details>
+    <details open><summary>Est-ce qu'il lit mes chats ?</summary><p>Il regarde des fichiers sur ton Mac pour savoir si ton IA travaille, et ne garde rien du texte. Pas de compte, pas de pistage. Deskfluff n'utilise internet que pour deux choses : une fois par jour, il demande à GitHub s'il existe une nouvelle version, ce que tu peux désactiver, et si tu utilises une clé Plus, il envoie la clé, le modèle du Mac et un numéro brouillé qui lui correspond. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">La page de confidentialité</a> énumère tout ce qu'il regarde.</p></details>
     <details><summary>Est-ce qu'il marche sans IA ?</summary><p>Oui. Il se promène quand même, te tient compagnie et fait tourner le minuteur de concentration.</p></details>
-    <details><summary>Comment acheter Plus ?</summary><p>Fais un clic droit sur Deskfluff et choisis Deskfluff Plus. La clé est vendue par Polar dans ton navigateur ; colle-la une fois dans Deskfluff, et tout s'ouvre. Tu peux la retirer d'un Mac et l'utiliser sur un autre.</p></details>
+    <details><summary>Comment acheter Plus ?</summary><p>Fais un clic droit sur Deskfluff et choisis Deskfluff Plus. La clé est vendue par Polar dans ton navigateur ; colle-la une fois dans Deskfluff, et Plus s'ouvre. Tu peux la retirer d'un Mac et l'utiliser sur un autre.</p></details>
     <details><summary>Quelles langues parle-t-il ?</summary><p>Anglais, allemand, espagnol, français, indonésien, portugais, turc, russe, arabe, hindi, chinois et japonais.</p></details>
     <details><summary>Quelque chose ne marche pas, ou j'ai une idée</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Écris-moi sur GitHub</a>. Ce que tu y écris est public, alors n'y mets rien de personnel. S'il s'agit d'un paiement, ou si tout le monde ne doit pas le lire, écris à <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff sur GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Confidentialité</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">Licence</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Signaler un problème</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff est un projet indépendant. Il n'est ni fait ni approuvé par Anthropic, OpenAI, Google, Apple ou les autres éditeurs cités ici. Leurs noms servent seulement à dire avec quoi il fonctionne.</p>
 </footer>
 <script>

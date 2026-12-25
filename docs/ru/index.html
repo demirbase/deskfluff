@@ -39,10 +39,11 @@
   "description": "Пиксельный питомец на рабочем столе macOS, который показывает, работают ли Claude, ChatGPT, Gemini, Cursor и другие ИИ-инструменты или уже закончили.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/ru/",
   "image": "https://demirbase.github.io/deskfluff/ru/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, оплата один раз</h3><p>Остальные звери и те, что появятся позже, ещё три цвета для каждого зверя, ещё шесть нарядов, файлы в чат и дневник недели. Один ключ работает на 2 твоих Mac. Без подписки.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Все шесть зверей в четырёх цветах, а под ними девять нарядов">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Наряды к Новому году, весне, лету и Хэллоуину, рядом со зверями ёлочка, тюльпаны, пляжный мяч и фонарь">
+    <p class="after">Четыре раза в год появляется что-то к сезону: один наряд для всех, а в Plus ещё один и кое-что, что стоит рядом со зверем.</p>
     <p class="after">Попробуй всё из Plus 3 дня, без оплаты и регистрации. Дни начинаются, когда ты впервые попросишь что-то из Plus. Потом ничего не включается само, и ничего из собранного не удаляется.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>Вопросы</h2>
-    <details open><summary>Он читает мои чаты?</summary><p>Он смотрит файлы на твоём Mac, чтобы понять, работает ли ИИ, и ничего из текста не сохраняет. Нет ни аккаунта, ни слежки. Deskfluff выходит в интернет, только если ты пользуешься ключом Plus, и тогда отправляет лишь ключ, модель Mac и зашифрованный номер для него. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">На странице о конфиденциальности</a> перечислено всё, что он смотрит.</p></details>
+    <details open><summary>Он читает мои чаты?</summary><p>Он смотрит файлы на твоём Mac, чтобы понять, работает ли ИИ, и ничего из текста не сохраняет. Нет ни аккаунта, ни слежки. Deskfluff пользуется интернетом только для двух вещей: раз в день спрашивает у GitHub, нет ли новой версии (это можно отключить), а если у тебя есть ключ Plus, отправляет ключ, модель Mac и зашифрованный номер для него. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">На странице о конфиденциальности</a> перечислено всё, что он смотрит.</p></details>
     <details><summary>Работает ли он без ИИ?</summary><p>Да. Он всё равно гуляет, составляет тебе компанию и ведёт таймер.</p></details>
-    <details><summary>Как купить Plus?</summary><p>Нажми на Deskfluff правой кнопкой и выбери Deskfluff Plus. Ключ продаёт Polar в твоём браузере; вставь его в Deskfluff один раз, и всё откроется. Ключ можно убрать с одного Mac и использовать на другом.</p></details>
+    <details><summary>Как купить Plus?</summary><p>Нажми на Deskfluff правой кнопкой и выбери Deskfluff Plus. Ключ продаёт Polar в твоём браузере; вставь его в Deskfluff один раз, и Plus откроется. Ключ можно убрать с одного Mac и использовать на другом.</p></details>
     <details><summary>На каких языках он говорит?</summary><p>Английский, немецкий, испанский, французский, индонезийский, португальский, турецкий, русский, арабский, хинди, китайский и японский.</p></details>
     <details><summary>Что-то не работает, или у меня есть идея</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Напиши мне на GitHub</a>. Там всё видно всем, поэтому не пиши ничего личного. Если речь об оплате или это не для всех, напиши на <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff на GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Конфиденциальность</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">Лицензия</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Сообщить о проблеме</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff — независимый проект. Его не делают и не одобряют Anthropic, OpenAI, Google, Apple и другие названные здесь компании. Их имена нужны только для того, чтобы сказать, с чем он работает.</p>
 </footer>
 <script>

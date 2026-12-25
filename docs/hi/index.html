@@ -39,10 +39,11 @@
   "description": "macOS के लिए पिक्सेल आर्ट वाला डेस्कटॉप पालतू, जो दिखाता है कि Claude, ChatGPT, Gemini, Cursor और दूसरे AI टूल काम कर रहे हैं या पूरा कर चुके हैं।",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/hi/",
   "image": "https://demirbase.github.io/deskfluff/hi/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, एक बार भुगतान</h3><p>बाक़ी जानवर और जो बाद में आएँगे, हर जानवर के लिए तीन और रंग, छह और पोशाकें, चैट में फ़ाइल छोड़ना और हफ़्ते की डायरी। एक चाबी तुम्हारे 2 Mac पर चलती है। कोई सब्सक्रिप्शन नहीं।</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="छहों जानवर चार-चार रंगों में, और नीचे नौ पोशाकें">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="नए साल, वसंत, गर्मी और हैलोवीन की पोशाकें, और जानवरों के पास एक छोटा पेड़, ट्यूलिप, बीच बॉल और लालटेन">
+    <p class="after">साल में चार बार मौसम का कुछ आता है: सबके लिए एक पोशाक, और Plus में एक और पोशाक और जानवर के पास रखी एक चीज़।</p>
     <p class="after">Plus की हर चीज़ 3 दिन आज़माओ, बिना भुगतान और बिना साइन अप। दिन तब शुरू होते हैं जब तुम पहली बार Plus की कोई चीज़ माँगते हो। उसके बाद कुछ भी अपने आप शुरू नहीं होता, और तुम्हारी जमा की हुई कोई चीज़ नहीं मिटती।</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>सवाल</h2>
-    <details open><summary>क्या यह मेरी चैट पढ़ता है?</summary><p>यह तुम्हारे Mac की फ़ाइलें देखता है ताकि पता चले कि AI काम कर रहा है या नहीं, और उनका कोई टेक्स्ट नहीं रखता। न कोई खाता, न कोई ट्रैकिंग। Deskfluff इंटरनेट से तभी जुड़ता है जब तुम Plus की चाबी इस्तेमाल करते हो, और तब सिर्फ़ चाबी, Mac का मॉडल और उसके लिए एक बदला हुआ नंबर भेजता है। <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">प्राइवेसी पेज</a> पर वह सब लिखा है जो यह देखता है।</p></details>
+    <details open><summary>क्या यह मेरी चैट पढ़ता है?</summary><p>यह तुम्हारे Mac की फ़ाइलें देखता है ताकि पता चले कि AI काम कर रहा है या नहीं, और उनका कोई टेक्स्ट नहीं रखता। न कोई खाता, न कोई ट्रैकिंग। Deskfluff इंटरनेट सिर्फ़ दो चीज़ों के लिए इस्तेमाल करता है: दिन में एक बार GitHub से पूछता है कि नया वर्शन आया है या नहीं, जिसे तुम बंद कर सकते हो, और अगर तुम Plus की चाबी इस्तेमाल करते हो तो चाबी, Mac का मॉडल और उसके लिए एक बदला हुआ नंबर भेजता है। <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">प्राइवेसी पेज</a> पर वह सब लिखा है जो यह देखता है।</p></details>
     <details><summary>क्या यह AI के बिना चलता है?</summary><p>हाँ। यह फिर भी घूमता है, तुम्हारा साथ देता है और फ़ोकस टाइमर चलाता है।</p></details>
-    <details><summary>Plus कैसे ख़रीदूँ?</summary><p>Deskfluff पर राइट-क्लिक करो और Deskfluff Plus चुनो। चाबी Polar तुम्हारे ब्राउज़र में बेचता है; उसे Deskfluff में एक बार पेस्ट करो, और सब कुछ खुल जाता है। तुम उसे एक Mac से हटाकर दूसरे पर इस्तेमाल कर सकते हो।</p></details>
+    <details><summary>Plus कैसे ख़रीदूँ?</summary><p>Deskfluff पर राइट-क्लिक करो और Deskfluff Plus चुनो। चाबी Polar तुम्हारे ब्राउज़र में बेचता है; उसे Deskfluff में एक बार पेस्ट करो, और Plus खुल जाता है। तुम उसे एक Mac से हटाकर दूसरे पर इस्तेमाल कर सकते हो।</p></details>
     <details><summary>यह कौन-सी भाषाएँ बोलता है?</summary><p>अंग्रेज़ी, जर्मन, स्पैनिश, फ़्रेंच, इंडोनेशियाई, पुर्तगाली, तुर्की, रूसी, अरबी, हिन्दी, चीनी और जापानी।</p></details>
     <details><summary>कुछ काम नहीं कर रहा, या मेरे पास एक आइडिया है</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">मुझे GitHub पर लिखो</a>। वहाँ लिखा सबको दिखता है, इसलिए कुछ निजी मत लिखो। अगर बात भुगतान की है या सबके पढ़ने की नहीं है, तो <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a> पर लिखो।</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">GitHub पर Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">प्राइवेसी</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">लाइसेंस</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">समस्या बताओ</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff एक स्वतंत्र प्रोजेक्ट है। इसे Anthropic, OpenAI, Google, Apple या यहाँ बताई गई दूसरी कंपनियों ने न बनाया है, न समर्थन दिया है। उनके नाम सिर्फ़ यह बताने के लिए हैं कि यह किसके साथ चलता है।</p>
 </footer>
 <script>

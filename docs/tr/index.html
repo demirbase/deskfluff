@@ -39,10 +39,11 @@
   "description": "macOS için piksel çizimli bir masaüstü hayvanı. Claude, ChatGPT, Gemini, Cursor ve diğer yapay zekâ araçları çalışıyor mu, bitirdi mi, gösterir.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "url": "https://demirbase.github.io/deskfluff/tr/",
   "image": "https://demirbase.github.io/deskfluff/tr/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
     { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
@@ -110,7 +111,7 @@
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
-  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
 </style>
 </head>
@@ -188,6 +189,8 @@
       <div><h3>Plus, bir kez ödenir</h3><p>Diğer hayvanlar ve sonra gelecek olanlar, her hayvan için üç renk daha, altı kıyafet daha, sohbete dosya bırakmak ve haftalık günlük. Bir anahtar 2 Mac'inde çalışır. Abonelik yok.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Altı hayvanın her biri dört renkte, altlarında dokuz kıyafet">
+    <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Yeni yıl, ilkbahar, yaz ve Cadılar Bayramı kıyafetleri, hayvanların yanında küçük bir ağaç, laleler, bir plaj topu ve bir fener">
+    <p class="after">Yılda dört kez mevsime özel bir şey gelir: herkese bir kıyafet, Plus'ta ikinci bir kıyafet ve hayvanın yanında duran bir eşya.</p>
     <p class="after">Plus'taki her şeyi ödeme yapmadan, üye olmadan 3 gün dene. Günler, Plus'tan ilk kez bir şey istediğinde başlar. Sonrasında kendiliğinden hiçbir şey başlamaz ve biriktirdiğin hiçbir şey silinmez.</p>
   </section>
 
@@ -215,15 +218,16 @@
 
   <section class="box" id="questions">
     <h2>Sorular</h2>
-    <details open><summary>Sohbetlerimi okuyor mu?</summary><p>Yapay zekân çalışıyor mu diye Mac'indeki dosyalara bakar, içindeki yazıların hiçbirini saklamaz. Hesap yok, takip yok. Deskfluff yalnızca Plus anahtarı kullanırsan internete bağlanır; o zaman da sadece anahtarı, Mac'in modelini ve ona ait karıştırılmış bir numarayı gönderir. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Gizlilik sayfası</a> baktığı her şeyi sıralar.</p></details>
+    <details open><summary>Sohbetlerimi okuyor mu?</summary><p>Yapay zekân çalışıyor mu diye Mac'indeki dosyalara bakar, içindeki yazıların hiçbirini saklamaz. Hesap yok, takip yok. Deskfluff interneti yalnızca iki şey için kullanır: günde bir kez GitHub'a yeni sürüm var mı diye sorar, bunu kapatabilirsin; Plus anahtarı kullanırsan da anahtarı, Mac'in modelini ve ona ait karıştırılmış bir numarayı gönderir. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Gizlilik sayfası</a> baktığı her şeyi sıralar.</p></details>
     <details><summary>Yapay zekâ olmadan da çalışır mı?</summary><p>Evet. Yine gezinir, sana eşlik eder ve odak sayacını çalıştırır.</p></details>
-    <details><summary>Plus'ı nasıl alırım?</summary><p>Deskfluff'a sağ tıkla ve Deskfluff Plus'ı seç. Anahtarı tarayıcında Polar satar; onu Deskfluff'a bir kez yapıştırırsın, her şey açılır. Anahtarı bir Mac'ten kaldırıp başka birinde kullanabilirsin.</p></details>
+    <details><summary>Plus'ı nasıl alırım?</summary><p>Deskfluff'a sağ tıkla ve Deskfluff Plus'ı seç. Anahtarı tarayıcında Polar satar; onu Deskfluff'a bir kez yapıştırırsın, Plus açılır. Anahtarı bir Mac'ten kaldırıp başka birinde kullanabilirsin.</p></details>
     <details><summary>Hangi dilleri konuşuyor?</summary><p>İngilizce, Almanca, İspanyolca, Fransızca, Endonezce, Portekizce, Türkçe, Rusça, Arapça, Hintçe, Çince ve Japonca.</p></details>
     <details><summary>Bir şey çalışmıyor ya da bir fikrim var</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">GitHub'dan bana yaz</a>. Orada yazdıklarını herkes görür, o yüzden kişisel bir şey ekleme. Konu bir ödemeyse ya da herkesin okumasını istemiyorsan <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a> adresine yaz.</p></details>
   </section>
 </main>
 <footer>
   <p><a href="https://github.com/demirbase/deskfluff">GitHub'da Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Gizlilik</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">Lisans</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Sorun bildir</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
   <p>Deskfluff bağımsız bir projedir. Anthropic, OpenAI, Google, Apple ya da burada adı geçen diğer şirketler tarafından yapılmamıştır ve onaylanmamıştır. Adları yalnızca neyle çalıştığını söylemek için geçer.</p>
 </footer>
 <script>
