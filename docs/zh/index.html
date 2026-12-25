@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskfluff：帮你盯着 AI 的 Mac 桌面宠物</title>
+<meta name="description" content="macOS 上的像素风桌面宠物。Claude、ChatGPT、Gemini、Cursor 或其他 AI 什么时候在工作、什么时候完成，它都会告诉你。免费下载。">
+<link rel="canonical" href="https://demirbase.github.io/deskfluff/zh/">
+<link rel="alternate" hreflang="en" href="https://demirbase.github.io/deskfluff/">
+<link rel="alternate" hreflang="de" href="https://demirbase.github.io/deskfluff/de/">
+<link rel="alternate" hreflang="es" href="https://demirbase.github.io/deskfluff/es/">
+<link rel="alternate" hreflang="fr" href="https://demirbase.github.io/deskfluff/fr/">
+<link rel="alternate" hreflang="id" href="https://demirbase.github.io/deskfluff/id/">
+<link rel="alternate" hreflang="pt" href="https://demirbase.github.io/deskfluff/pt/">
+<link rel="alternate" hreflang="tr" href="https://demirbase.github.io/deskfluff/tr/">
+<link rel="alternate" hreflang="ru" href="https://demirbase.github.io/deskfluff/ru/">
+<link rel="alternate" hreflang="ar" href="https://demirbase.github.io/deskfluff/ar/">
+<link rel="alternate" hreflang="hi" href="https://demirbase.github.io/deskfluff/hi/">
+<link rel="alternate" hreflang="zh" href="https://demirbase.github.io/deskfluff/zh/">
+<link rel="alternate" hreflang="ja" href="https://demirbase.github.io/deskfluff/ja/">
+<link rel="alternate" hreflang="x-default" href="https://demirbase.github.io/deskfluff/">
+<link rel="icon" type="image/png" href="../media/icon.png">
+<link rel="apple-touch-icon" href="../media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskfluff">
+<meta property="og:title" content="Deskfluff：帮你盯着 AI 的 Mac 桌面宠物">
+<meta property="og:description" content="住在你 Mac 上的像素小动物，AI 完成时会告诉你。">
+<meta property="og:url" content="https://demirbase.github.io/deskfluff/zh/">
+<meta property="og:image" content="https://demirbase.github.io/deskfluff/zh/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Deskfluff 的六只动物排成一排：狐狸、猫、狗、兔子、熊猫和海豹">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Deskfluff",
+  "description": "macOS 上的像素风桌面宠物，显示 Claude、ChatGPT、Gemini、Cursor 等 AI 工具是在工作还是已经完成。",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "1.0",
+  "url": "https://demirbase.github.io/deskfluff/zh/",
+  "image": "https://demirbase.github.io/deskfluff/zh/media/social-preview.png",
+  "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
+  "offers": [
+    { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Deskfluff Plus", "price": "4.99", "priceCurrency": "USD" }
+  ]
+}
+</script>
+<style>
+  :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
+  h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-size: 1rem; margin: 0 0 4px; }
+  h1, h2, p, .go, figcaption { overflow-wrap: break-word; }
+  p { margin: 0 0 16px; max-width: 66ch; }
+  a { color: var(--fox); }
+  img { max-width: 100%; height: auto; display: block; }
+  section { margin: 72px 0; }
+  .hero { text-align: center; margin-top: 32px; }
+  /* The list of the languages, at the top right */
+  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; }
+  .lang { position: relative; border: 0; padding: 0; font-size: .95rem; } .lang:last-of-type { border: 0; }
+  .lang summary, .lang ul { background: var(--card); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .lang summary { padding: 6px 16px; list-style: none; } .lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: "▾"; margin-inline-start: 10px; }
+  .lang ul { position: absolute; z-index: 2; inset-inline-end: 0; top: calc(100% + 12px); margin: 0; padding: 6px 0; list-style: none; min-width: 11em; } .lang li { margin: 0; }
+  .lang li a { display: block; padding: 7px 18px; color: var(--ink); text-decoration: none; } .lang li a:hover, .lang li a:focus-visible { background: var(--button); } .lang [aria-current] { font-weight: 700; }
+  :lang(ar) { font-family: system-ui, sans-serif; }      /* a font of equal widths pulls the joined letters apart */
+  .hero p { margin-left: auto; margin-right: auto; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-weight: 700; font-size: 1.15rem; }
+  .film { margin: 32px auto 0; }
+  @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
+  /* Buttons and boxes have the stepped corners of the app's own speech bubble */
+  .go, .box { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  .go:hover { background: var(--ink); color: var(--paper); }
+  .box { background: var(--card); padding: 28px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
+  .small { font-size: .85rem; color: #46535b; }
+  .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
+  .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .three { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; }
+  .two p { margin: 0; }
+  figure { margin: 0; } figure img { width: 100%; }
+  figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; text-align: center; }
+  .plus { background: var(--ink); color: var(--paper); font-size: .72rem; padding: 2px 7px; vertical-align: 1px; }
+  .names { font-weight: 700; max-width: none; }
+  .after { margin: 24px 0 0; }
+  .closet { margin: 28px auto 0; max-width: 100%; }
+  ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
+  /* The three steps, with the windows of macOS in small */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 32px 28px; }
+  .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
+  .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
+  .mock { background: #e3e8eb; height: 176px; padding: 16px 18px; margin: 4px 4px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: .82rem; line-height: 1.3; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .row { direction: ltr; flex-direction: row; align-items: center; justify-content: space-evenly; background: var(--sky); }
+  .arrow { width: 56px; height: 40px; background: var(--ink); clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }
+  .folder { width: 78px; height: 58px; background: #6fbbe8; border-top: 8px solid #4aa0d4; color: #3a86b8; font-weight: 700; font-size: 1.5rem; display: grid; place-items: center; }
+  .sign { align-self: flex-start; background: #f5b93d; font-weight: 700; padding: 2px 11px; font-size: 1rem; }
+  .bar { height: 7px; background: #a9b5bc; } .short { width: 70%; }
+  .key { text-align: center; padding: 5px 8px; } .no { background: #9db6dc; color: #33435c; text-decoration: line-through; } .yes { background: #fff; font-weight: 700; outline: 3px solid var(--button); }
+  .name { font-weight: 700; }
+  .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
+  details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
+  summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
+</style>
+</head>
+<body>
+<nav><details class="lang"><summary><span lang="zh-Hans">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../id/" lang="id" hreflang="id">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details></nav>
+<main>
+  <section class="hero">
+    <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
+    <h1>住在 Mac 上、帮你盯着 AI 的小宠物</h1>
+    <p>Claude、ChatGPT、Gemini、Cursor 或 Copilot 工作时，它陪着一起打字；任务完成时，它会告诉你；其余时间，它就在你的窗口上打盹。</p>
+    <a class="go" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">下载 Mac 版</a>
+    <p class="small">免费下载 · macOS 14 或更高版本 · Apple 芯片和 Intel<br><a href="#installing">安装只要三小步</a></p>
+    <picture>
+      <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
+      <img class="film" src="media/demo.gif" width="960" height="480" alt="一只像素狐狸坐在窗口上。AI 工作时它打字，AI 需要回答时它举起爪子，任务完成时它跳起来，把文件折成纸飞机扔出去，被甩来甩去后会头晕。最后六只动物一起挥手。">
+    </picture>
+  </section>
+
+  <section>
+    <h2>看一眼就够了</h2>
+    <p>你给 AI 一个任务，转去做别的事，十分钟后回来才发现，它从第一分钟起就在等你说“可以”。Deskfluff 坐在屏幕边上，让你一眼就看到。</p>
+    <div class="tiles four">
+      <figure><picture><source srcset="media/working-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/working.gif" width="400" height="340" loading="lazy" alt="狐狸在笔记本电脑上打字。气泡里写着：写代码..."></picture><figcaption><b>工作中</b><br>陪着一起打字、阅读或思考</figcaption></figure>
+      <figure><picture><source srcset="media/waiting-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/waiting.gif" width="400" height="340" loading="lazy" alt="狐狸在感叹号旁举起爪子。气泡里写着：我需要你！"></picture><figcaption><b>需要你</b><br>一直挥手，直到你回答</figcaption></figure>
+      <figure><picture><source srcset="media/done-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/done.gif" width="400" height="340" loading="lazy" alt="狐狸在彩纸中跳起来。气泡里写着：拿到了！"></picture><figcaption><b>完成</b><br>撒彩纸，还有一件宝物</figcaption></figure>
+      <figure><picture><source srcset="../media/resting-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/resting.gif" width="400" height="340" loading="lazy" alt="狐狸蜷在垫子上睡觉"></picture><figcaption><b>没事做</b><br>打个盹</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>谁搬来和你一起住？</h2>
+    <p>每只动物都有自己的名字和台词。狐狸和猫是免费的。</p>
+    <div class="tiles three">
+      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="挥手的狐狸"></picture><figcaption><b>小狐</b><br><i>“今天追踪什么？”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="趴在垫子上的灰猫"></picture><figcaption><b>小灰</b><br><i>“我看着呢。你继续。”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="蹦蹦跳跳的狗"></picture><figcaption><b>焦糖</b> <span class="plus">Plus</span><br><i>“玩球还是写代码，都行。”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="举哑铃的兔子"></picture><figcaption><b>棉棉</b> <span class="plus">Plus</span><br><i>“我竖起耳朵听着。”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="用杯子喝水的熊猫"></picture><figcaption><b>竹竹</b> <span class="plus">Plus</span><br><i>“先吃竹子，再工作。”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="被抚摸得很开心的海豹"></picture><figcaption><b>小石头</b> <span class="plus">Plus</span><br><i>“鳍准备好了！”</i></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>它有自己的生活</h2>
+    <div class="tiles three">
+      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="沿着窗口边缘走路的猫"></picture><figcaption><b>在你的窗口上散步</b><br>还会坐在程序坞上</figcaption></figure>
+      <figure><picture><source srcset="../media/dangle-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dangle.gif" width="480" height="320" loading="lazy" alt="尾巴朝上倒挂着摇晃的狐狸"></picture><figcaption><b>晃来晃去</b><br>抓哪里就挂哪里：耳朵、爪子或尾巴</figcaption></figure>
+      <figure><picture><source srcset="../media/dizzy-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dizzy.gif" width="480" height="320" loading="lazy" alt="眼睛转圈、头上冒星星的狗"></picture><figcaption><b>会头晕</b><br>如果你把它甩得太厉害</figcaption></figure>
+      <figure><picture><source srcset="../media/plane-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/plane.gif" width="480" height="320" loading="lazy" alt="扔纸飞机的兔子"></picture><figcaption><b>帮你送文件</b> <span class="plus">Plus</span><br>把文件放到它身上，它就飞进打开的聊天。要不要发送由你决定。</figcaption></figure>
+      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="戴着眼镜、在融化的蜡烛旁看书的熊猫"></picture><figcaption><b>陪你专注</b><br>融化的蜡烛旁的番茄钟</figcaption></figure>
+      <figure><picture><source srcset="../media/treasure-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/treasure.gif" width="480" height="320" loading="lazy" alt="抬头看着自己找到的星星的海豹"></picture><figcaption><b>寻找宝物</b><br>每完成一个任务就有一件</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>它记得你完成了什么</h2>
+    <p>宝物会收进笔记本。它每周写一页日记，讲讲你的工作 <span class="plus">Plus</span></p>
+    <div class="tiles three">
+      <figure><img src="media/sample-notebook.png" width="1080" height="1212" loading="lazy" alt="收着宝物的发现笔记"><figcaption>发现笔记</figcaption></figure>
+      <figure><img src="media/sample-diary.png" width="1080" height="1192" loading="lazy" alt="带有每日图表的每周日记"><figcaption>日记。里面的任务是虚构的。</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="works-with">
+    <h2>支持你正在用的 AI</h2>
+    <p class="names">Claude · ChatGPT 和 Codex · Gemini (Antigravity) · Cursor · VS Code 中的 GitHub Copilot · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
+    <p>在 Chrome、Edge、Brave、Arc 或 Vivaldi 里，装一个小扩展，还支持：ChatGPT、Claude、Gemini、Perplexity、Grok 和 DeepSeek。</p>
+    <p class="after">不是每个工具都会说它在等你。<a href="https://github.com/demirbase/deskfluff#works-with">GitHub 上的表格</a>列出了每个工具会报告什么，以及哪些用真正的程序试过。</p>
+  </section>
+
+  <section class="box" id="price">
+    <h2>免费，Plus 只要 4.99 美元</h2>
+    <div class="two">
+      <div><h3>免费，没有时间限制</h3><p>狐狸和猫、所有 AI 工具的状态、在窗口上散步、发现笔记、专注轮次和三套装扮。</p></div>
+      <div><h3>Plus，一次付费</h3><p>其他动物和以后新来的动物、每只动物多三种颜色、多六套装扮、把文件放进聊天，还有每周日记。一个密钥可用于你的 2 台 Mac。没有订阅。</p></div>
+    </div>
+    <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="六只动物各有四种颜色，下面是九套装扮">
+    <p class="after">Plus 的全部内容可以免费试用 3 天，不用付款，也不用注册。从你第一次想用 Plus 的功能时开始计算。之后不会自动开始任何东西，你收集的东西也不会被删除。</p>
+  </section>
+
+  <section class="box" id="installing">
+    <h2>三步安装</h2>
+    <p class="started" id="started" role="status" hidden><b>已开始下载。</b>接下来这样做：</p>
+    <ol class="steps">
+      <li>
+        <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
+        <p><b>拖过去。</b>打开下载的文件，把 Deskfluff 拖到“应用程序”文件夹，然后从那里打开。</p>
+      </li>
+      <li>
+        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">移到废纸篓</span><span class="key yes">完成</span></div>
+        <p><b>macOS 会拦住它。</b>它会说无法检查这个 App。这很正常：请点<b>完成</b>，不要点“移到废纸篓”。</p>
+      </li>
+      <li>
+        <div class="mock" aria-hidden="true"><span class="name">隐私与安全</span><span class="bar"></span><span class="bar short"></span><span class="key yes">仍要打开</span></div>
+        <p><b>告诉它没问题。</b>前往“系统设置”&gt;“隐私与安全”，向下滚动，点<b>仍要打开</b>。只需要做一次。</p>
+        <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">打开这项设置</a></p>
+      </li>
+    </ol>
+    <p class="after">找不到<b>仍要打开</b>？macOS 拦住 App 后，这个按钮会保留大约一小时。再打开一次 Deskfluff，点<b>完成</b>，它就会回来。</p>
+    <p class="after">为什么会有警告？Apple 只检查付费加入开发者计划的人制作的 App，而 Deskfluff 还没有加入。<a href="https://support.apple.com/zh-cn/102445">Apple 在这里有说明</a>。<a href="https://github.com/demirbase/deskfluff/releases/latest">下载页面</a>还提供校验和，方便你核对文件。</p>
+  </section>
+
+  <section class="box" id="questions">
+    <h2>常见问题</h2>
+    <details open><summary>它会读我的聊天吗？</summary><p>它查看你 Mac 上的文件，只为知道 AI 是否在工作，不保留任何文字。没有账号，也没有跟踪。只有当你使用 Plus 密钥时，Deskfluff 才会联网，而且只发送密钥、Mac 的型号和一个打乱后的编号。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">隐私页面</a>列出了它查看的所有内容。</p></details>
+    <details><summary>没有 AI 也能用吗？</summary><p>能。它照样四处走动、陪着你，还能当专注计时器。</p></details>
+    <details><summary>怎么购买 Plus？</summary><p>右键点按 Deskfluff，选择 Deskfluff Plus。密钥由 Polar 在你的浏览器里出售；在 Deskfluff 里粘贴一次，就全部打开了。你可以把它从一台 Mac 上移除，再用到另一台上。</p></details>
+    <details><summary>它会说哪些语言？</summary><p>英语、德语、西班牙语、法语、印尼语、葡萄牙语、土耳其语、俄语、阿拉伯语、印地语、中文和日语。</p></details>
+    <details><summary>有东西不好用，或者我有个想法</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">在 GitHub 上写给我</a>。你在那里写的内容是公开的，请不要写个人信息。如果和付款有关，或者不想让所有人看到，请写信到 <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>。</p></details>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/demirbase/deskfluff">GitHub 上的 Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">隐私</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">许可</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">报告问题</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <p>Deskfluff 是一个独立项目，并非由 Anthropic、OpenAI、Google、Apple 或这里提到的其他公司制作或认可。提到它们的名字，只是为了说明它能和什么一起使用。</p>
+</footer>
+<script>
+// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac, closes the list of the languages and keeps the place on the page when another one is chosen
+(function () {
+  var list = document.querySelector(".lang");
+  document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
+  Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
+  if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.getElementById("shortcut").hidden = false;
+  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".dmg"]'), function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
+})();
+</script>
+</body>
+</html>

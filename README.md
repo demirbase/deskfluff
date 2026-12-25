@@ -106,7 +106,7 @@ The treasures go into a notebook, and once a week it writes a page of its diary 
 2. Open Deskfluff from Applications. macOS will stop it and say that it can't check the app. That is expected: press **Done**, not **Move to Trash**.
 3. Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. You need to do this only once. The button is there for about an hour after step 2; if it is gone, open Deskfluff again.
 
-[The same steps with pictures](https://demirbase.github.io/deskfluff/#installing), the button names in your language, and a link that opens the right setting.
+[The same steps with pictures](https://demirbase.github.io/deskfluff/#installing), and a link that opens the right setting.
 
 <details>
 <summary><b>Why does macOS warn me, and how do I check the file?</b></summary>

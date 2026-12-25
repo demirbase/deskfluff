@@ -1,2 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://demirbase.github.io/deskfluff/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://demirbase.github.io/deskfluff/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/ar/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/de/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/es/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/fr/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/hi/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/id/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/ja/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/pt/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/ru/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/tr/</loc></url>
+<url><loc>https://demirbase.github.io/deskfluff/zh/</loc></url>
+</urlset>

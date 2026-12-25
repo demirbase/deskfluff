@@ -6,6 +6,19 @@
 <title>Deskfluff: a desktop pet for Mac that watches your AI</title>
 <meta name="description" content="A pixel-art desktop pet for macOS. It shows when Claude, ChatGPT, Gemini, Cursor or another AI is working and when it is done. Free download.">
 <link rel="canonical" href="https://demirbase.github.io/deskfluff/">
+<link rel="alternate" hreflang="en" href="https://demirbase.github.io/deskfluff/">
+<link rel="alternate" hreflang="de" href="https://demirbase.github.io/deskfluff/de/">
+<link rel="alternate" hreflang="es" href="https://demirbase.github.io/deskfluff/es/">
+<link rel="alternate" hreflang="fr" href="https://demirbase.github.io/deskfluff/fr/">
+<link rel="alternate" hreflang="id" href="https://demirbase.github.io/deskfluff/id/">
+<link rel="alternate" hreflang="pt" href="https://demirbase.github.io/deskfluff/pt/">
+<link rel="alternate" hreflang="tr" href="https://demirbase.github.io/deskfluff/tr/">
+<link rel="alternate" hreflang="ru" href="https://demirbase.github.io/deskfluff/ru/">
+<link rel="alternate" hreflang="ar" href="https://demirbase.github.io/deskfluff/ar/">
+<link rel="alternate" hreflang="hi" href="https://demirbase.github.io/deskfluff/hi/">
+<link rel="alternate" hreflang="zh" href="https://demirbase.github.io/deskfluff/zh/">
+<link rel="alternate" hreflang="ja" href="https://demirbase.github.io/deskfluff/ja/">
+<link rel="alternate" hreflang="x-default" href="https://demirbase.github.io/deskfluff/">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="apple-touch-icon" href="media/icon.png">
 <meta property="og:type" content="website">
@@ -40,17 +53,25 @@
 <style>
   :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
   h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
   h3 { font-size: 1rem; margin: 0 0 4px; }
+  h1, h2, p, .go, figcaption { overflow-wrap: break-word; }
   p { margin: 0 0 16px; max-width: 66ch; }
   a { color: var(--fox); }
   img { max-width: 100%; height: auto; display: block; }
   section { margin: 72px 0; }
   .hero { text-align: center; margin-top: 32px; }
+  /* The list of the languages, at the top right */
+  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; }
+  .lang { position: relative; border: 0; padding: 0; font-size: .95rem; } .lang:last-of-type { border: 0; }
+  .lang summary, .lang ul { background: var(--card); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .lang summary { padding: 6px 16px; list-style: none; } .lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: "▾"; margin-inline-start: 10px; }
+  .lang ul { position: absolute; z-index: 2; inset-inline-end: 0; top: calc(100% + 12px); margin: 0; padding: 6px 0; list-style: none; min-width: 11em; } .lang li { margin: 0; }
+  .lang li a { display: block; padding: 7px 18px; color: var(--ink); text-decoration: none; } .lang li a:hover, .lang li a:focus-visible { background: var(--button); } .lang [aria-current] { font-weight: 700; }
+  :lang(ar) { font-family: system-ui, sans-serif; }      /* a font of equal widths pulls the joined letters apart */
   .hero p { margin-left: auto; margin-right: auto; }
   .brand { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-weight: 700; font-size: 1.15rem; }
   .film { margin: 32px auto 0; }
@@ -73,13 +94,13 @@
   .names { font-weight: 700; max-width: none; }
   .after { margin: 24px 0 0; }
   .closet { margin: 28px auto 0; max-width: 100%; }
-  ol { padding-left: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
+  ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
   /* The three steps, with the windows of macOS in small */
   .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 32px 28px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
-  .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-right: 8px; }
+  .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
   .mock { background: #e3e8eb; height: 176px; padding: 16px 18px; margin: 4px 4px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: .82rem; line-height: 1.3; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
-  .row { flex-direction: row; align-items: center; justify-content: space-evenly; background: var(--sky); }
+  .row { direction: ltr; flex-direction: row; align-items: center; justify-content: space-evenly; background: var(--sky); }
   .arrow { width: 56px; height: 40px; background: var(--ink); clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }
   .folder { width: 78px; height: 58px; background: #6fbbe8; border-top: 8px solid #4aa0d4; color: #3a86b8; font-weight: 700; font-size: 1.5rem; display: grid; place-items: center; }
   .sign { align-self: flex-start; background: #f5b93d; font-weight: 700; padding: 2px 11px; font-size: 1rem; }
@@ -91,10 +112,10 @@
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
   footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
   @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<nav><details class="lang"><summary><span lang="en">English</span></summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="id/" lang="id" hreflang="id">Indonesia</a></li><li><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details></nav>
 <main>
   <section class="hero">
     <p class="brand"><img src="media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
@@ -179,12 +200,12 @@
         <p><b>Drag it over.</b> Open the file you downloaded and drag Deskfluff into Applications. Then open it from there.</p>
       </li>
       <li>
-        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no" data-key="4">Move to Trash</span><span class="key yes" data-key="3">Done</span></div>
-        <p><b>macOS will stop it.</b> It says that it can't check the app. That is expected: press <b data-word="3">Done</b>, not <span data-word="4">Move to Trash</span>.</p>
+        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">Move to Trash</span><span class="key yes">Done</span></div>
+        <p><b>macOS will stop it.</b> It says that it can't check the app. That is expected: press <b>Done</b>, not Move to Trash.</p>
       </li>
       <li>
-        <div class="mock" aria-hidden="true"><span class="name" data-key="1">Privacy &amp; Security</span><span class="bar"></span><span class="bar short"></span><span class="key yes" data-key="2">Open Anyway</span></div>
-        <p><b>Say that it's all right.</b> Go to <span data-word="0">System Settings</span> &gt; <span data-word="1">Privacy &amp; Security</span>, scroll down and press <b data-word="2">Open Anyway</b>. You do this once.</p>
+        <div class="mock" aria-hidden="true"><span class="name">Privacy &amp; Security</span><span class="bar"></span><span class="bar short"></span><span class="key yes">Open Anyway</span></div>
+        <p><b>Say that it's all right.</b> Go to System Settings &gt; Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. You do this once.</p>
         <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Open this setting</a></p>
       </li>
     </ol>
@@ -206,26 +227,14 @@
   <p>Deskfluff is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google, Apple or the other makers named here. Their names are used only to say what it works with.</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It shows the names of macOS's own buttons in your language, leads to the steps after the download, and offers the way to the setting on a Mac
+// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
-  var words = {"de": ["Systemeinstellungen", "Datenschutz & Sicherheit", "Dennoch öffnen", "Fertig", "In den Papierkorb legen"],
-    "es": ["Ajustes del Sistema", "Privacidad y seguridad", "Abrir igualmente", "Aceptar", "Trasladar a la Papelera"],
-    "fr": ["Réglages Système", "Confidentialité et sécurité", "Ouvrir quand même", "Terminé", "Placer dans la corbeille"],
-    "id": ["Pengaturan Sistem", "Privasi & Keamanan", "Tetap Buka", "Selesai", "Pindahkan ke Tong Sampah"],
-    "pt": ["Ajustes", "Privacidade e Segurança", "Abrir Mesmo Assim", "OK", "Mover para o Lixo"],
-    "tr": ["Sistem Ayarları", "Gizlilik ve Güvenlik", "Yine de Aç", "Bitti", "Çöp Sepeti’ne Taşı"],
-    "ru": ["Системные настройки", "Конфиденциальность и безопасность", "Все равно открыть", "Готово", "Переместить в Корзину"],
-    "ar": ["إعدادات النظام", "الخصوصية والأمن", "فتح على أية حال", "تم", "نقل إلى سلة المهملات"],
-    "hi": ["सिस्टम सेटिंग", "गोपनीयता और सुरक्षा", "फिर भी खोलें", "पूर्ण", "रद्दी में मूव करें"],
-    "zh": ["系统设置", "隐私与安全", "仍要打开", "完成", "移到废纸篓"],
-    "ja": ["システム設定", "プライバシーとセキュリティ", "このまま開く", "完了", "ゴミ箱に入れる"]};
-  var mine = words[(navigator.language || "en").slice(0, 2).toLowerCase()], each = function (q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); };
-  if (mine) {
-    each("[data-key]", function (e) { e.textContent = mine[e.dataset.key]; e.dir = "auto"; });
-    each("[data-word]", function (e) { var b = document.createElement("bdi"); b.textContent = mine[e.dataset.word]; e.append(" (", b, ")"); });
-  }
+  var list = document.querySelector(".lang");
+  document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
+  Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
   if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.getElementById("shortcut").hidden = false;
-  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".dmg"]'), function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
 })();
 </script>
 </body>
