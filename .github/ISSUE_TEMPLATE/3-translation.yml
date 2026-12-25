@@ -1,0 +1,23 @@
+name: A better translation
+description: Something sounds wrong in your language
+labels: [translation]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese (simplified), Japanese]
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What does it say now, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+    validations:
+      required: true

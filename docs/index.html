@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskfluff: a desktop pet for Mac that watches your AI</title>
+<meta name="description" content="A pixel-art desktop pet for macOS. It shows when Claude, ChatGPT, Gemini, Cursor or another AI is working and when it is done. Free download.">
+<link rel="canonical" href="https://demirbase.github.io/deskfluff/">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskfluff">
+<meta property="og:title" content="Deskfluff: a desktop pet for Mac that watches your AI">
+<meta property="og:description" content="A pixel-art animal that lives on your Mac and tells you when your AI is done.">
+<meta property="og:url" content="https://demirbase.github.io/deskfluff/">
+<meta property="og:image" content="https://demirbase.github.io/deskfluff/media/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The six Deskfluff animals in a row: fox, cat, dog, rabbit, panda and seal">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Deskfluff",
+  "description": "A pixel-art desktop pet for macOS that shows whether Claude, ChatGPT, Gemini, Cursor and other AI tools are working or done.",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "1.0",
+  "url": "https://demirbase.github.io/deskfluff/",
+  "image": "https://demirbase.github.io/deskfluff/media/social-preview.png",
+  "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
+  "offers": [
+    { "@type": "Offer", "name": "Deskfluff", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Deskfluff Plus", "price": "4.99", "priceCurrency": "USD" }
+  ]
+}
+</script>
+<style>
+  :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
+  h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-size: 1rem; margin: 0 0 4px; }
+  p { margin: 0 0 16px; max-width: 66ch; }
+  a { color: var(--fox); }
+  img { max-width: 100%; height: auto; display: block; }
+  section { margin: 72px 0; }
+  .hero { text-align: center; margin-top: 32px; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-weight: 700; font-size: 1.15rem; }
+  .film { margin: 32px auto 0; }
+  @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
+  /* Buttons and boxes have the stepped corners of the app's own speech bubble */
+  .go, .box { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  .go:hover { background: var(--ink); color: var(--paper); }
+  .box { background: var(--card); padding: 28px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
+  .small { font-size: .85rem; color: #46535b; }
+  .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
+  .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .three { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; }
+  .two p { margin: 0; }
+  figure { margin: 0; } figure img { width: 100%; }
+  figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; text-align: center; }
+  .plus { background: var(--ink); color: var(--paper); font-size: .72rem; padding: 2px 7px; vertical-align: 1px; }
+  .names { font-weight: 700; max-width: none; }
+  .after { margin: 24px 0 0; }
+  .closet { margin: 28px auto 0; max-width: 100%; }
+  ol { padding-left: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
+  details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
+  summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
+  footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); }
+  @media (max-width: 520px) { section { margin: 52px 0; } .box { padding: 22px 18px; } .four, .three { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .box .three { grid-template-columns: 1fr; } figcaption { font-size: .8rem; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <p class="brand"><img src="media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
+    <h1>A pet for your Mac that watches your AI</h1>
+    <p>It types along while Claude, ChatGPT, Gemini, Cursor or Copilot works, tells you when the job is done, and naps on your windows the rest of the time.</p>
+    <a class="go" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Download for Mac</a>
+    <p class="small">Free download · macOS 14 or later · Apple chip and Intel<br><a href="#installing">Three short steps for installing it</a></p>
+    <picture>
+      <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
+      <img class="film" src="media/demo.gif" width="960" height="480" alt="A pixel fox sits on a window. It types while the AI works, raises its paw when the AI needs an answer, jumps when the job is done, throws a file as a paper plane, and gets dizzy after being swung around. Then all six animals wave.">
+    </picture>
+  </section>
+
+  <section>
+    <h2>One look is enough</h2>
+    <p>You give your AI a job, switch to something else, and come back ten minutes later to find that it has been waiting for a yes since the first minute. Deskfluff sits at the edge of your screen and shows you.</p>
+    <div class="tiles four">
+      <figure><picture><source srcset="media/working-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/working.gif" width="400" height="340" loading="lazy" alt="The fox types on a laptop. Its bubble says: Writing code..."></picture><figcaption><b>Working</b><br>Types, reads or thinks along</figcaption></figure>
+      <figure><picture><source srcset="media/waiting-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/waiting.gif" width="400" height="340" loading="lazy" alt="The fox raises its paw beside an exclamation mark. Its bubble says: I need you!"></picture><figcaption><b>Needs you</b><br>Waves until you answer</figcaption></figure>
+      <figure><picture><source srcset="media/done-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/done.gif" width="400" height="340" loading="lazy" alt="The fox jumps in confetti. Its bubble says: Got it!"></picture><figcaption><b>Done</b><br>Confetti, and a treasure</figcaption></figure>
+      <figure><picture><source srcset="media/resting-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/resting.gif" width="400" height="340" loading="lazy" alt="The fox sleeps, rolled up on a cushion"></picture><figcaption><b>Nothing to do</b><br>Takes a nap</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who moves in with you?</h2>
+    <p>Each animal has its own name and its own lines. The fox and the cat are free.</p>
+    <div class="tiles three">
+      <figure><picture><source srcset="media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/fox.gif" width="480" height="272" loading="lazy" alt="A fox waves"></picture><figcaption><b>Foxy</b><br><i>“What are we tracking today?”</i></figcaption></figure>
+      <figure><picture><source srcset="media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/cat.gif" width="480" height="272" loading="lazy" alt="A gray cat lies on a cushion"></picture><figcaption><b>Smokey</b><br><i>“I'm watching. Carry on.”</i></figcaption></figure>
+      <figure><picture><source srcset="media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/dog.gif" width="480" height="272" loading="lazy" alt="A dog hops"></picture><figcaption><b>Caramel</b> <span class="plus">Plus</span><br><i>“Ball or code, both are good.”</i></figcaption></figure>
+      <figure><picture><source srcset="media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/rabbit.gif" width="480" height="272" loading="lazy" alt="A rabbit lifts weights"></picture><figcaption><b>Cotton</b> <span class="plus">Plus</span><br><i>“I'm all ears.”</i></figcaption></figure>
+      <figure><picture><source srcset="media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/panda.gif" width="480" height="272" loading="lazy" alt="A panda drinks from a cup"></picture><figcaption><b>Bamboo</b> <span class="plus">Plus</span><br><i>“Bamboo first, then work.”</i></figcaption></figure>
+      <figure><picture><source srcset="media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/seal.gif" width="480" height="272" loading="lazy" alt="A seal enjoys being petted"></picture><figcaption><b>Pebble</b> <span class="plus">Plus</span><br><i>“Flippers ready!”</i></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>It has a life of its own</h2>
+    <div class="tiles three">
+      <figure><picture><source srcset="media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/walk.gif" width="480" height="320" loading="lazy" alt="A cat walks along the edge of a window"></picture><figcaption><b>Walks on your windows</b><br>and sits on the Dock</figcaption></figure>
+      <figure><picture><source srcset="media/dangle-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/dangle.gif" width="480" height="320" loading="lazy" alt="A fox hangs upside down by its tail and swings"></picture><figcaption><b>Dangles</b><br>from whatever you grab: ear, paw or tail</figcaption></figure>
+      <figure><picture><source srcset="media/dizzy-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/dizzy.gif" width="480" height="320" loading="lazy" alt="A dog with spirals in its eyes and stars around its head"></picture><figcaption><b>Gets dizzy</b><br>if you swing it around too much</figcaption></figure>
+      <figure><picture><source srcset="media/plane-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/plane.gif" width="480" height="320" loading="lazy" alt="A rabbit throws a paper plane"></picture><figcaption><b>Takes your files along</b> <span class="plus">Plus</span><br>Drop one on it, and it flies to the open chat. Sending stays up to you.</figcaption></figure>
+      <figure><picture><source srcset="media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/focus.gif" width="480" height="320" loading="lazy" alt="A panda with glasses reads beside a candle that melts"></picture><figcaption><b>Focuses with you</b><br>A Pomodoro timer beside a melting candle</figcaption></figure>
+      <figure><picture><source srcset="media/treasure-still.png" media="(prefers-reduced-motion: reduce)"><img src="media/treasure.gif" width="480" height="320" loading="lazy" alt="A seal looks up at a star it has found"></picture><figcaption><b>Finds treasures</b><br>One for every finished job</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>It remembers what you finished</h2>
+    <p>The treasures go into a notebook. Once a week it writes a page of its diary about your work <span class="plus">Plus</span></p>
+    <div class="tiles three">
+      <figure><img src="media/sample-notebook.png" width="1080" height="1212" loading="lazy" alt="The field notebook with its treasures"><figcaption>The notebook</figcaption></figure>
+      <figure><img src="media/sample-diary.png" width="1080" height="1192" loading="lazy" alt="The weekly diary with a chart of the days"><figcaption>The diary. The jobs are made up.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="works-with">
+    <h2>Works with the AI you already use</h2>
+    <p class="names">Claude · ChatGPT and Codex · Gemini (Antigravity) · Cursor · GitHub Copilot in VS Code · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
+    <p>And in Chrome, Edge, Brave, Arc or Vivaldi, with a small extension: ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek.</p>
+    <p class="after">Not every tool says when it waits for you. <a href="https://github.com/demirbase/deskfluff#works-with">The table on GitHub</a> shows what each one reports, and which were tried with the real program.</p>
+  </section>
+
+  <section class="box" id="price">
+    <h2>Free, and Plus for $4.99</h2>
+    <div class="two">
+      <div><h3>Free, without a time limit</h3><p>The fox and the cat, the state of all your AI tools, walking on windows, the notebook, focus rounds and three outfits.</p></div>
+      <div><h3>Plus, paid once</h3><p>The other animals and those that come later, three more colors for every animal, six more outfits, dropping files into the chat, and the weekly diary. One key works on 2 of your Macs. No subscription.</p></div>
+    </div>
+    <img class="closet" src="media/closet.png" width="1200" height="912" loading="lazy" alt="All six animals in four colors each, and below them the nine outfits">
+    <p class="after">Try everything in Plus for 3 days, without paying or signing up. The days start when you first ask for something in Plus. Nothing starts by itself afterwards, and nothing you have collected is deleted.</p>
+  </section>
+
+  <section class="box" id="installing">
+    <h2>Installing</h2>
+    <ol>
+      <li>Open the file you downloaded and drag Deskfluff into Applications.</li>
+      <li>Open it. macOS says that it can't check the app. Press <b>Done</b>.</li>
+      <li>Open System Settings &gt; Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. You do this once. The button is there for about an hour; if it is gone, open Deskfluff again.</li>
+    </ol>
+    <p class="after">Apple checks only apps whose makers pay for its developer program, and Deskfluff doesn't yet. <a href="https://support.apple.com/en-us/102445">Apple explains the warning here</a>. <a href="https://github.com/demirbase/deskfluff/releases/latest">The download page</a> also shows a checksum, so that you can compare the file.</p>
+  </section>
+
+  <section class="box" id="questions">
+    <h2>Questions</h2>
+    <details open><summary>Does it read my chats?</summary><p>It looks at local files to see whether your AI is working, and keeps none of the text. There is no account and no tracking. Deskfluff connects to the internet only if you use a key for Plus, and then sends only the key, the kind of Mac and a scrambled number for it. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">The privacy page</a> lists everything it looks at.</p></details>
+    <details><summary>Does it work without AI?</summary><p>Yes. It still walks around, keeps you company, and runs the focus timer.</p></details>
+    <details><summary>How do I buy Plus?</summary><p>Right-click Deskfluff and choose Deskfluff Plus. The key is sold by Polar in your browser; paste it into Deskfluff once, and everything opens. You can remove it from one Mac and use it on another.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese and Japanese.</p></details>
+    <details><summary>Something doesn't work, or I have an idea</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Write to me on GitHub</a>. What you write there is public, so leave out anything personal. If it is about a payment, or not for everyone to read, write to <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/demirbase/deskfluff">Deskfluff on GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">License</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Report a problem</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
+  <p>Deskfluff is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google, Apple or the other makers named here. Their names are used only to say what it works with.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Something doesn't work
+description: Deskfluff crashes, shows the wrong thing, or shows nothing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out names of your projects, chats and keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it too?
+      placeholder: "1. I right-clicked the cat..."
+  - type: input
+    id: version
+    attributes:
+      label: Deskfluff version
+      description: It is at the bottom of the settings.
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: macOS version and kind of Mac
+      placeholder: "macOS 27.3, Apple chip"
+    validations:
+      required: true

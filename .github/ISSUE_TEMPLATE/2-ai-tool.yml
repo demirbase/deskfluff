@@ -1,0 +1,26 @@
+name: An AI tool stays quiet, or is missing
+description: A connection doesn't report anything, or you want Deskfluff to work with another tool
+labels: [ai tool]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which AI tool, and which version of it?
+      placeholder: "Cursor, and the number from its About window"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - It is connected, but Deskfluff shows nothing
+        - Working is shown, but done or waiting is missing
+        - Please add this tool
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: What else should I know?
+      description: Issues are public. Please leave out names of your projects and chats.

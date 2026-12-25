@@ -1,0 +1,10 @@
+name: An idea
+description: A new animal, outfit, trick or anything else
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Deskfluff be able to do?
+    validations:
+      required: true

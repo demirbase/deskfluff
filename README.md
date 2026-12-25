@@ -1,0 +1,249 @@
+<div align="center">
+
+<img src="docs/media/icon.png" width="104" height="104" alt="">
+
+# Deskfluff
+
+**A pixel-art pet for your Mac that watches your AI, so you can look away.**
+
+It types along while Claude, ChatGPT, Gemini, Cursor or Copilot works,<br>tells you when the job is done, and naps on your windows the rest of the time.
+
+<a href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg"><img src="docs/media/download.png" width="320" height="66" alt="Download for Mac"></a>
+
+Free download · macOS 14 or later · Apple chip and Intel · 12 languages
+
+[Installing](#installing) · [Works with](#works-with) · [Free and Plus](#free-and-plus) · [Privacy](#privacy) · [Questions](#questions) · [Website](https://demirbase.github.io/deskfluff/)
+
+<img src="docs/media/demo.gif" width="800" alt="A pixel fox sits on a window. It types while the AI works, raises its paw when the AI needs an answer, jumps when the job is done, throws a file as a paper plane, and gets dizzy after being swung around. Then all six animals wave.">
+
+</div>
+
+## One look is enough
+
+You give your AI a job, switch to something else, and come back ten minutes later to find that it has been waiting for a yes since the first minute. Deskfluff sits at the edge of your screen and shows you.
+
+<table>
+<tr>
+<td width="25%"><img src="docs/media/working.gif" alt="The fox types on a laptop, with the bubble: Writing code..."></td>
+<td width="25%"><img src="docs/media/waiting.gif" alt="The fox raises its paw beside an exclamation mark, with the bubble: I need you!"></td>
+<td width="25%"><img src="docs/media/done.gif" alt="The fox jumps in confetti, with the bubble: Got it!"></td>
+<td width="25%"><img src="docs/media/resting.gif" alt="The fox sleeps, rolled up on a cushion"></td>
+</tr>
+<tr>
+<td align="center"><b>Working</b><br>Types, reads or thinks along</td>
+<td align="center"><b>Needs you</b><br>Waves until you answer</td>
+<td align="center"><b>Done</b><br>Confetti, and a treasure</td>
+<td align="center"><b>Nothing to do</b><br>Takes a nap</td>
+</tr>
+</table>
+
+Not every AI says when it waits for you. [The table below](#works-with) shows which ones do.
+
+## Who moves in with you?
+
+Each animal has its own name and its own lines.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/fox.gif" alt="A fox waves"></td>
+<td width="33%"><img src="docs/media/cat.gif" alt="A gray cat lies on a cushion"></td>
+<td width="33%"><img src="docs/media/dog.gif" alt="A dog hops"></td>
+</tr>
+<tr>
+<td align="center"><b>Foxy</b> · free<br><i>"What are we tracking today?"</i></td>
+<td align="center"><b>Smokey</b> · free<br><i>"I'm watching. Carry on."</i></td>
+<td align="center"><b>Caramel</b> · Plus<br><i>"Ball or code, both are good."</i></td>
+</tr>
+<tr>
+<td><img src="docs/media/rabbit.gif" alt="A rabbit lifts weights"></td>
+<td><img src="docs/media/panda.gif" alt="A panda drinks from a cup"></td>
+<td><img src="docs/media/seal.gif" alt="A seal enjoys being petted"></td>
+</tr>
+<tr>
+<td align="center"><b>Cotton</b> · Plus<br><i>"I'm all ears."</i></td>
+<td align="center"><b>Bamboo</b> · Plus<br><i>"Bamboo first, then work."</i></td>
+<td align="center"><b>Pebble</b> · Plus<br><i>"Flippers ready!"</i></td>
+</tr>
+</table>
+
+## It has a life of its own
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/walk.gif" alt="A cat walks along the edge of a window"></td>
+<td width="33%"><img src="docs/media/dangle.gif" alt="A fox hangs upside down by its tail and swings"></td>
+<td width="33%"><img src="docs/media/dizzy.gif" alt="A dog with spirals in its eyes and stars around its head"></td>
+</tr>
+<tr>
+<td align="center"><b>Walks on your windows</b><br>and sits on the Dock</td>
+<td align="center"><b>Dangles</b><br>from whatever you grab: ear, paw or tail</td>
+<td align="center"><b>Gets dizzy</b><br>if you swing it around too much</td>
+</tr>
+<tr>
+<td><img src="docs/media/plane.gif" alt="A rabbit throws a paper plane"></td>
+<td><img src="docs/media/focus.gif" alt="A panda with glasses reads beside a candle that melts"></td>
+<td><img src="docs/media/treasure.gif" alt="A seal looks up at a star it has found"></td>
+</tr>
+<tr>
+<td align="center"><b>Takes your files along</b> · Plus<br>Drop one on it, and it flies to the open chat</td>
+<td align="center"><b>Focuses with you</b><br>A Pomodoro timer beside a melting candle</td>
+<td align="center"><b>Finds treasures</b><br>One for every finished job</td>
+</tr>
+</table>
+
+The treasures go into a notebook, and once a week it writes a page of its diary about your work (the diary is in Plus). The jobs in these pictures are made up.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/sample-notebook.png" alt="The field notebook with its treasures"></td>
+<td width="50%"><img src="docs/media/sample-diary.png" alt="The weekly diary with a chart of the days"></td>
+</tr>
+</table>
+
+## Installing
+
+1. [Download Deskfluff](https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg), open the file and drag Deskfluff into **Applications**.
+2. Open Deskfluff from Applications. macOS will say that it can't check the app. Press **Done**, not **Move to Trash**.
+3. Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. You need to do this only once. The button is there for about an hour after step 2; if it is gone, open Deskfluff again.
+
+<details>
+<summary><b>Why does macOS warn me, and how do I check the file?</b></summary>
+
+Apple checks only apps whose makers pay for its developer program ($99 a year), and Deskfluff doesn't yet. [Apple's page](https://support.apple.com/en-us/102445) explains what the warning means. Go on only if you got the file from this page.
+
+To make sure it is the same file, compare the code that this command prints with the one [next to the download](https://github.com/demirbase/deskfluff/releases/latest):
+
+```bash
+shasum -a 256 ~/Downloads/Deskfluff*.dmg
+```
+
+</details>
+
+## Works with
+
+**Claude · ChatGPT and Codex · Gemini (Antigravity) · Cursor · GitHub Copilot in VS Code · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy**
+
+**In the browser:** ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek, in Chrome, Edge, Brave, Arc and Vivaldi.
+
+Deskfluff lists the tools it finds on your Mac and connects one when you press its button. Nothing is changed until you say yes, and every connection can be removed in the same place.
+
+<a id="connecting-your-ai"></a>
+<details>
+<summary><b>How each one is connected, and what it reports</b></summary>
+
+| AI | How | Working | Done | Waiting for you |
+|---|---|---|---|---|
+| Claude desktop app | works by itself | yes | yes | yes |
+| ChatGPT app (Work mode) and Codex | a few lines in `~/.codex/hooks.json`, which you approve in ChatGPT | yes | yes | yes |
+| Gemini (Antigravity) | a few lines in `~/.gemini/config/hooks.json` | yes | yes | no |
+| Cursor | a few lines in `~/.cursor/hooks.json` | yes | yes | no |
+| GitHub Copilot in VS Code | one small file in `~/.copilot/hooks` | yes | yes | no |
+| Gemini CLI, Grok Build, Kiro, Devin (Windsurf), Qwen Code, Factory Droid, Kimi Code, Mistral Vibe, Qoder, CodeBuddy | a few lines in the tool's own settings, or one small file beside them | yes | yes | yes |
+| Augment, Goose | the same | yes | yes | no |
+| OpenCode, Kilo Code | a small plugin | yes | yes | yes |
+| Cline, Amp | a small plugin | yes | yes | no |
+| Web chats: chatgpt.com, claude.ai, gemini.google.com, perplexity.ai, grok.com, chat.deepseek.com | a small browser extension | yes | yes | no |
+
+Claude, ChatGPT, Antigravity and the ChatGPT and Gemini web chats were tried with the real programs, the extension in Chrome. The others follow what their makers have written about these connections and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
+
+</details>
+
+Your AI is missing? [Ask for it](https://github.com/demirbase/deskfluff/issues/new/choose).
+
+## Free and Plus
+
+The free part has no time limit. **Deskfluff Plus** opens the rest for **$4.99, paid once**. No subscription. One key works on 2 of your Macs.
+
+| Free | Plus |
+|---|---|
+| The fox and the cat | The dog, the rabbit, the panda, the seal, and animals that come later |
+| The state of all your AI tools, with speech bubbles | Dropping files into the open chat |
+| Walking on windows, the notebook with its treasures, focus rounds | The weekly diary |
+| Glasses, a nightcap and an ear flower | Six more outfits: headphones, a wizard hat, a crown and others |
+| Each animal in its own color | Three more colors for every animal |
+
+<div align="center"><img src="docs/media/closet.png" width="720" alt="All six animals in four colors each, and below them the nine outfits"></div>
+
+**Try everything for 3 days** without paying and without signing up. The days start when you first ask for something in Plus, not when you install Deskfluff. Nothing starts by itself afterwards, and nothing you have collected is deleted.
+
+The key is sold in your browser by [Polar](https://polar.sh). You paste it into Deskfluff once: right-click, then **Deskfluff Plus**.
+
+## Privacy
+
+- **No account, no ads, no tracking.** Your records stay on your Mac.
+- **Your messages and the answers are never saved.** Deskfluff needs to know only whether your AI is working.
+- **It connects to the internet only if you use a key for Plus,** and then sends the key, the model of your Mac and a scrambled number for it.
+
+[PRIVACY.md](PRIVACY.md) lists everything it looks at, keeps and sends.
+
+## Questions
+
+<details>
+<summary><b>How do I drop a file into a chat?</b></summary>
+
+Drag files from Finder onto Deskfluff and let go: they go to the chat that is open in the AI app you used last. Deskfluff never sends the message; that stays up to you.
+
+To attach them by itself, Deskfluff presses ⌘V for you. macOS allows that only if you turn it on under **System Settings > Privacy & Security > Accessibility**; Deskfluff takes you there after the first file. It presses only ⌘V, only right after you drop a file, and only when the chat app is in front. Without this permission it leaves the file on the clipboard and you press ⌘V yourself. In a browser you always press it yourself.
+
+After an update macOS asks for this permission again.
+
+</details>
+<details>
+<summary><b>Does it work without AI?</b></summary>
+
+Yes. It still walks around, keeps you company and runs the focus timer.
+
+</details>
+<details>
+<summary><b>Which languages does it speak?</b></summary>
+
+English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese (simplified) and Japanese. You choose one when you first open Deskfluff, and later under **Settings > General**. English and Turkish are the original texts. The others haven't been read by native speakers yet, so [corrections](https://github.com/demirbase/deskfluff/issues/new/choose) are very welcome.
+
+</details>
+<details>
+<summary><b>Firefox? Safari? Windows?</b></summary>
+
+Not yet. The extension for web chats works in browsers built like Chrome, and Deskfluff itself is a Mac app.
+
+</details>
+<details>
+<summary><b>I lost my key, or I have a new Mac</b></summary>
+
+You find your key on [Polar's customer page](https://polar.sh/deskfluff/portal), with the e-mail address you bought it with. For a new Mac, open **Deskfluff Plus** on the old one first and choose **Remove from this Mac**. That frees its place. If something about a key or a payment doesn't work out, write to [deskfluff.app@gmail.com](mailto:deskfluff.app@gmail.com).
+
+You type the key once on each Mac, and Deskfluff doesn't ask for it again. Plus needs the internet now and then: after 30 days without reaching the shop it closes, and opens by itself as soon as you are online again.
+
+</details>
+<details>
+<summary><b>How do I remove Deskfluff?</b></summary>
+
+1. If you have a key, right-click Deskfluff, open **Deskfluff Plus** and choose **Remove from this Mac**.
+2. In the settings, turn off your connections under **AI tools** and **Start with my Mac** under **General**.
+3. Choose **Quit Deskfluff** and drag the app from Applications to the Trash.
+4. To delete its records too, run these in Terminal:
+
+```bash
+rm -r ~/Library/Application\ Support/Deskfluff
+```
+
+```bash
+defaults delete io.github.deskfluff
+```
+
+</details>
+<details>
+<summary><b>Where is the source code?</b></summary>
+
+It isn't public. This page is where you get the app, report problems and ask for things. What you may do with Deskfluff is in [LICENSE.md](LICENSE.md).
+
+</details>
+
+## Something wrong, or an idea?
+
+[Write to me here](https://github.com/demirbase/deskfluff/issues/new/choose). Issues are public, so leave out anything personal. If it is about a payment, or not for everyone to read, write to [deskfluff.app@gmail.com](mailto:deskfluff.app@gmail.com). For a security problem, see [SECURITY.md](SECURITY.md).
+
+If Deskfluff made you smile, a star helps other people find it.
+
+---
+
+<sub>Deskfluff is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google, Apple or the other makers named here. Their names are used only to say what it works with.</sub>
