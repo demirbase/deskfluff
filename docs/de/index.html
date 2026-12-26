@@ -39,7 +39,7 @@
   "description": "Ein Desktop-Tier in Pixel-Art für macOS, das zeigt, ob Claude, ChatGPT, Gemini, Cursor und andere KI-Tools noch arbeiten oder fertig sind.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.1",
+  "softwareVersion": "1.2",
   "url": "https://demirbase.github.io/deskfluff/de/",
   "image": "https://demirbase.github.io/deskfluff/de/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
@@ -54,6 +54,7 @@
 <style>
   :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
@@ -66,7 +67,8 @@
   section { margin: 72px 0; }
   .hero { text-align: center; margin-top: 32px; }
   /* The list of the languages, at the top right */
-  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; }
+  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+  .also { margin-inline-end: auto; color: var(--ink); font-size: .95rem; }
   .lang { position: relative; border: 0; padding: 0; font-size: .95rem; } .lang:last-of-type { border: 0; }
   .lang summary, .lang ul { background: var(--card); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .lang summary { padding: 6px 16px; list-style: none; } .lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: "▾"; margin-inline-start: 10px; }
@@ -78,11 +80,12 @@
   .film { margin: 32px auto 0; }
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
-  .go, .box { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
   .small { font-size: .85rem; color: #46535b; }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -96,8 +99,9 @@
   .after { margin: 24px 0 0; }
   .closet { margin: 28px auto 0; max-width: 100%; }
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
-  /* The three steps, with the windows of macOS in small */
-  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 32px 28px; }
+  /* The same three steps as in the window of the disk image, with the windows of macOS in small */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
   .mock { background: #e3e8eb; height: 176px; padding: 16px 18px; margin: 4px 4px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: .82rem; line-height: 1.3; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
@@ -108,6 +112,9 @@
   .bar { height: 7px; background: #a9b5bc; } .short { width: 70%; }
   .key { text-align: center; padding: 5px 8px; } .no { background: #9db6dc; color: #33435c; text-decoration: line-through; } .yes { background: #fff; font-weight: 700; outline: 3px solid var(--button); }
   .name { font-weight: 700; }
+  .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
+  .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
+  .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
@@ -116,13 +123,16 @@
 </style>
 </head>
 <body>
-<nav><details class="lang"><summary><span lang="de">Deutsch</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../id/" lang="id" hreflang="id">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details></nav>
+<nav><details class="lang"><summary><span lang="de">Deutsch</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-also="This page is also in English.">English</a></li><li><a href="../de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch." aria-current="true">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es" data-also="Esta página también está en español.">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français.">Français</a></li><li><a href="../id/" lang="id" hreflang="id" data-also="Halaman ini juga ada dalam bahasa Indonesia.">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-also="Esta página também existe em português.">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-also="Bu sayfa Türkçe de var.">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском.">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar" data-also="هذه الصفحة متوفرة بالعربية أيضًا.">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है।">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" data-also="本页也有简体中文版。">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます。">日本語</a></li></ul></details></nav>
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
     <h1>Ein Tier für deinen Mac, das deine KI im Blick hat</h1>
     <p>Es tippt mit, während Claude, ChatGPT, Gemini, Cursor oder Copilot arbeitet, sagt dir Bescheid, wenn die Arbeit fertig ist, und döst sonst auf deinen Fenstern.</p>
-    <a class="go" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Für Mac laden</a>
+    <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Für Mac laden</a>
+    <button class="go" id="send" type="button" hidden>Link an meinen Mac senden</button>
+    <p class="small" id="sent" role="status" hidden>Der Link ist kopiert. Schick ihn an deinen Mac.</p>
+    <p class="small" id="phone" hidden>Deskfluff lebt auf dem Mac, nicht auf dem Handy. Öffne den Link dort.</p>
     <p class="small">Kostenlos · macOS 14 oder neuer · Apple-Chip und Intel<br><a href="#installing">In drei kurzen Schritten installiert</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
@@ -143,14 +153,14 @@
 
   <section>
     <h2>Wer zieht bei dir ein?</h2>
-    <p>Jedes Tier hat seinen eigenen Namen und seine eigenen Sprüche. Der Fuchs und die Katze sind kostenlos.</p>
+    <p>Jedes Tier hat seinen eigenen Namen, seine eigenen Sprüche und seine eigenen Bewegungen. Der Fuchs und die Katze sind kostenlos.</p>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="Ein Fuchs winkt"></picture><figcaption><b>Foxy</b><br><i>„Was spüren wir heute auf?“</i></figcaption></figure>
-      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="Eine graue Katze liegt auf einem Kissen"></picture><figcaption><b>Smokey</b><br><i>„Ich schaue zu. Mach ruhig weiter.“</i></figcaption></figure>
-      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="Ein Hund hüpft"></picture><figcaption><b>Caramel</b> <span class="plus">Plus</span><br><i>„Ball oder Code, beides ist gut.“</i></figcaption></figure>
-      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="Ein Hase stemmt Gewichte"></picture><figcaption><b>Cotton</b> <span class="plus">Plus</span><br><i>„Ich bin ganz Ohr.“</i></figcaption></figure>
-      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="Ein Panda trinkt aus einer Tasse"></picture><figcaption><b>Bamboo</b> <span class="plus">Plus</span><br><i>„Erst Bambus, dann Arbeit.“</i></figcaption></figure>
-      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="Eine Robbe lässt sich gern streicheln"></picture><figcaption><b>Pebble</b> <span class="plus">Plus</span><br><i>„Flossen bereit!“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="Ein Fuchs lauscht, springt und hat eine Grille auf der Nase"></picture><figcaption><b>Foxy</b><br><i>„Was spüren wir heute auf?“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="Eine graue Katze knetet ein Kissen"></picture><figcaption><b>Smokey</b><br><i>„Ich schaue zu. Mach ruhig weiter.“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="Ein Hund verbeugt sich und will spielen"></picture><figcaption><b>Caramel</b> <span class="plus">Plus</span><br><i>„Ball oder Code, beides ist gut.“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="Ein Hase springt und dreht sich vor Freude"></picture><figcaption><b>Cotton</b> <span class="plus">Plus</span><br><i>„Ich bin ganz Ohr.“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="Ein Panda frisst Bambus"></picture><figcaption><b>Bamboo</b> <span class="plus">Plus</span><br><i>„Erst Bambus, dann Arbeit.“</i></figcaption></figure>
+      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="Eine Robbe klatscht"></picture><figcaption><b>Pebble</b> <span class="plus">Plus</span><br><i>„Flossen bereit!“</i></figcaption></figure>
     </div>
   </section>
 
@@ -168,16 +178,17 @@
 
   <section class="box">
     <h2>Es merkt sich, was du geschafft hast</h2>
-    <p>Die Schätze kommen in ein Fundbuch. Einmal pro Woche schreibt es eine Seite Tagebuch über deine Arbeit <span class="plus">Plus</span></p>
+    <p>Die Schätze kommen in ein Notizbuch. Einmal in der Woche schreibt es eine Seite in sein Tagebuch über deine Arbeit, und ein Klick macht daraus ein Bild der Woche zum Teilen <span class="plus">Plus</span></p>
     <div class="tiles three">
       <figure><img src="media/sample-notebook.png" width="1080" height="1212" loading="lazy" alt="Das Fundbuch mit seinen Schätzen"><figcaption>Das Fundbuch</figcaption></figure>
-      <figure><img src="media/sample-diary.png" width="1080" height="1192" loading="lazy" alt="Das Wochentagebuch mit einem Diagramm der Tage"><figcaption>Das Tagebuch. Die Aufgaben sind erfunden.</figcaption></figure>
+      <figure><img src="media/sample-diary.png" width="1080" height="1280" loading="lazy" alt="Das Wochentagebuch mit einem Diagramm der Tage"><figcaption>Das Tagebuch. Die Aufgaben sind erfunden.</figcaption></figure>
+      <figure><img src="media/sample-week.png" width="1080" height="1350" loading="lazy" alt="Das Bild der Woche: sieben Türme aus erledigten Aufgaben, auf dem höchsten der Fuchs"><figcaption>Das Bild der Woche. Der Name einer Aufgabe steht nie darauf.</figcaption></figure>
     </div>
   </section>
 
   <section class="box" id="works-with">
     <h2>Passt zu der KI, die du schon nutzt</h2>
-    <p class="names">Claude · ChatGPT und Codex · Gemini (Antigravity) · Cursor · GitHub Copilot in VS Code · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
+    <p class="names">Claude · ChatGPT und Codex · Gemini (Antigravity) · Grok-Build-App (Cursor) · GitHub Copilot in VS Code · Gemini CLI · Grok Build im Terminal · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
     <p>Und in Chrome, Edge, Brave, Arc oder Vivaldi mit einer kleinen Erweiterung: ChatGPT, Claude, Gemini, Perplexity, Grok und DeepSeek.</p>
     <p class="after">Nicht jedes Tool sagt, wann es auf dich wartet. <a href="https://github.com/demirbase/deskfluff#works-with">Die Tabelle auf GitHub</a> zeigt, was jedes meldet und welche mit dem echten Programm ausprobiert wurden.</p>
   </section>
@@ -186,10 +197,11 @@
     <h2>Kostenlos, und Plus für 4,99 $</h2>
     <div class="two">
       <div><h3>Kostenlos, ohne Zeitlimit</h3><p>Der Fuchs und die Katze, der Stand aller deiner KI-Tools, das Laufen auf Fenstern, das Fundbuch, Fokusrunden und drei Outfits.</p></div>
-      <div><h3>Plus, einmal bezahlt</h3><p>Die anderen Tiere und alle, die noch kommen, drei weitere Farben für jedes Tier, sechs weitere Outfits, Dateien in den Chat fallen lassen und das Wochentagebuch. Ein Schlüssel gilt für 2 deiner Macs. Kein Abo.</p></div>
+      <div><h3>Plus, einmal bezahlt</h3><p>Die anderen Tiere und alle, die noch kommen, ein Name von dir für jedes, drei weitere Farben für jedes Tier, sechs weitere Outfits, Dateien in den Chat werfen und das Wochentagebuch mit einem Bild zum Teilen. Ein Schlüssel läuft auf 2 deiner Macs. Kein Abo.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Alle sechs Tiere in je vier Farben, darunter die neun Outfits">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Outfits für Neujahr, Frühling, Sommer und Halloween, neben den Tieren ein Bäumchen, Tulpen, ein Wasserball und eine Laterne">
+    <p class="after">Vier Outfits verdient ihr euch zusammen: die Ohrblume nach 3 erledigten Aufgaben, den Entdeckerhut nach 12, den Burgumhang nach 27 und die Krone nach 48.</p>
     <p class="after">Viermal im Jahr gibt es etwas zur Jahreszeit: ein Outfit für alle, und in Plus ein zweites und etwas, das neben dem Tier steht.</p>
     <p class="after">Probier alles in Plus 3 Tage lang aus, ohne zu bezahlen und ohne Anmeldung. Die Tage beginnen, wenn du zum ersten Mal etwas aus Plus haben willst. Danach startet nichts von selbst, und nichts, was du gesammelt hast, wird gelöscht.</p>
   </section>
@@ -200,18 +212,32 @@
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
-        <p><b>Zieh es hinüber.</b> Öffne die geladene Datei und zieh Deskfluff in den Ordner „Programme“. Öffne es dann von dort.</p>
+        <p><b>Zieh es in diesen Ordner.</b> Öffne die geladene Datei. Zieh Deskfluff in dem Fenster, das erscheint, auf „Programme“.</p>
       </li>
       <li>
-        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">In den Papierkorb legen</span><span class="key yes">Fertig</span></div>
-        <p><b>macOS hält es auf.</b> Es sagt, dass es die App nicht prüfen kann. Das ist normal: Klick auf <b>Fertig</b>, nicht auf In den Papierkorb legen.</p>
+        <div class="mock row" aria-hidden="true"><span class="folder">A</span><span class="arrow"></span><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>Öffne es von dort.</b> Doppelklick auf den Ordner und dann auf Deskfluff darin.</p>
       </li>
-      <li>
-        <div class="mock" aria-hidden="true"><span class="name">Datenschutz &amp; Sicherheit</span><span class="bar"></span><span class="bar short"></span><span class="key yes">Dennoch öffnen</span></div>
-        <p><b>Sag, dass es in Ordnung ist.</b> Geh zu Systemeinstellungen &gt; Datenschutz &amp; Sicherheit, scroll nach unten und klick auf <b>Dennoch öffnen</b>. Das machst du nur einmal.</p>
-        <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Diese Einstellung öffnen</a></p>
+      <li class="wide">
+        <p><b>macOS hält es einmal auf.</b> Es sagt, dass es die App nicht prüfen kann. Das ist normal.</p>
+        <div class="parts">
+          <div>
+            <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">In den Papierkorb legen</span><span class="key yes">Fertig</span></div>
+            <p>Klick auf <b>Fertig</b>, nicht auf In den Papierkorb legen.</p>
+          </div>
+          <div>
+            <div class="mock" aria-hidden="true"><span class="name">Datenschutz &amp; Sicherheit</span><span class="bar"></span><span class="bar short"></span><span class="key yes">Dennoch öffnen</span></div>
+            <p>Geh zu Systemeinstellungen &gt; Datenschutz &amp; Sicherheit, scroll nach unten und klick auf <b>Dennoch öffnen</b>.</p>
+            <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Diese Einstellung öffnen</a></p>
+          </div>
+          <div>
+            <div class="mock middle" aria-hidden="true"><span class="lock"></span><span class="field"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <p>macOS fragt noch einmal nach. Sag Ja und bestätige mit deinem Passwort oder Touch ID.</p>
+          </div>
+        </div>
       </li>
     </ol>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Die erste Seite von Deskfluff: sechs Tiere zur Auswahl, darunter die KI-Tools zum Verbinden"><figcaption><b>Das war's.</b> Such dir dein Tier aus, und es zieht ein.</figcaption></figure>
     <p class="after"><b>Dennoch öffnen</b> fehlt? Die Taste bleibt etwa eine Stunde, nachdem macOS die App aufgehalten hat. Öffne Deskfluff noch einmal, klick auf <b>Fertig</b>, und sie ist wieder da.</p>
     <p class="after">Warum die Warnung? Apple prüft nur Apps, deren Macher für das Entwicklerprogramm bezahlen, und Deskfluff ist noch nicht dabei. <a href="https://support.apple.com/de-de/102445">Apple erklärt es hier</a>. <a href="https://github.com/demirbase/deskfluff/releases/latest">Die Download-Seite</a> zeigt auch eine Prüfsumme, damit du die Datei vergleichen kannst.</p>
   </section>
@@ -219,7 +245,7 @@
   <section class="box" id="questions">
     <h2>Fragen</h2>
     <details open><summary>Liest es meine Chats?</summary><p>Es schaut in Dateien auf deinem Mac, um zu sehen, ob deine KI arbeitet, und behält nichts vom Text. Es gibt kein Konto und kein Tracking. Deskfluff nutzt das Internet nur für zwei Dinge: Einmal am Tag fragt es GitHub, ob es eine neue Version gibt, was du abschalten kannst, und wenn du einen Schlüssel für Plus benutzt, schickt es den Schlüssel, das Modell deines Macs und eine unkenntlich gemachte Nummer dafür. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Die Datenschutzseite</a> listet alles auf, was es sich ansieht.</p></details>
-    <details><summary>Geht es auch ohne KI?</summary><p>Ja. Es läuft trotzdem herum, leistet dir Gesellschaft und hat den Fokus-Timer.</p></details>
+    <details><summary>Geht es auch ohne KI?</summary><p>Ja. Es läuft herum, leistet dir Gesellschaft und hat den Fokus-Timer. Soll es nur da sein, solange deine KI offen ist, wähl das in den Einstellungen.</p></details>
     <details><summary>Wie kaufe ich Plus?</summary><p>Mach einen Rechtsklick auf Deskfluff und wähl Deskfluff Plus. Den Schlüssel verkauft Polar in deinem Browser; füg ihn einmal in Deskfluff ein, und Plus ist offen. Du kannst ihn von einem Mac entfernen und auf einem anderen benutzen.</p></details>
     <details><summary>Welche Sprachen spricht es?</summary><p>Englisch, Deutsch, Spanisch, Französisch, Indonesisch, Portugiesisch, Türkisch, Russisch, Arabisch, Hindi, Chinesisch und Japanisch.</p></details>
     <details><summary>Etwas klappt nicht, oder ich habe eine Idee</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Schreib mir auf GitHub</a>. Was du dort schreibst, ist öffentlich, also lass Persönliches weg. Geht es um eine Zahlung oder soll es nicht jeder lesen, schreib an <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
@@ -231,14 +257,35 @@
   <p>Deskfluff ist ein unabhängiges Projekt. Es wird nicht von Anthropic, OpenAI, Google, Apple oder den anderen hier genannten Herstellern gemacht oder empfohlen. Ihre Namen stehen hier nur, um zu sagen, womit es funktioniert.</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac, closes the list of the languages and keeps the place on the page when another one is chosen
+// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
-  var list = document.querySelector(".lang");
+  var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
-  Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
-  if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.getElementById("shortcut").hidden = false;
-  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".dmg"]'), function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
+
+  // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
+  var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
+  each(".lang a", function (a) { pages[code(a.lang)] = a; });
+  var mine = (navigator.languages || [navigator.language || ""]).map(code).filter(function (l) { return pages[l]; })[0];
+  if (mine && mine !== code(document.documentElement.lang) && document.referrer.indexOf(pages.en.href.split("#")[0]) !== 0) {
+    var also = document.createElement("a"); also.className = "also"; also.href = pages[mine].href; also.lang = pages[mine].lang; also.dir = mine === "ar" ? "rtl" : "ltr";
+    also.textContent = pages[mine].getAttribute("data-also"); list.parentNode.insertBefore(also, list);
+  }
+  each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
+
+  if (mac && !touch) by("shortcut").hidden = false;
+  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+
+  // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
+  if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
+    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    by("send").addEventListener("click", function () {
+      if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+    });
+  }
 })();
 </script>
 </body>

@@ -39,7 +39,7 @@
   "description": "Claude、ChatGPT、Gemini、Cursor などの AI ツールが作業中か、終わったかを見せてくれる、macOS のドット絵デスクトップペット。",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.1",
+  "softwareVersion": "1.2",
   "url": "https://demirbase.github.io/deskfluff/ja/",
   "image": "https://demirbase.github.io/deskfluff/ja/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
@@ -54,6 +54,7 @@
 <style>
   :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
@@ -66,7 +67,8 @@
   section { margin: 72px 0; }
   .hero { text-align: center; margin-top: 32px; }
   /* The list of the languages, at the top right */
-  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; }
+  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+  .also { margin-inline-end: auto; color: var(--ink); font-size: .95rem; }
   .lang { position: relative; border: 0; padding: 0; font-size: .95rem; } .lang:last-of-type { border: 0; }
   .lang summary, .lang ul { background: var(--card); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .lang summary { padding: 6px 16px; list-style: none; } .lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: "▾"; margin-inline-start: 10px; }
@@ -78,11 +80,12 @@
   .film { margin: 32px auto 0; }
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
-  .go, .box { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
   .small { font-size: .85rem; color: #46535b; }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -96,8 +99,9 @@
   .after { margin: 24px 0 0; }
   .closet { margin: 28px auto 0; max-width: 100%; }
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
-  /* The three steps, with the windows of macOS in small */
-  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 32px 28px; }
+  /* The same three steps as in the window of the disk image, with the windows of macOS in small */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
   .mock { background: #e3e8eb; height: 176px; padding: 16px 18px; margin: 4px 4px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: .82rem; line-height: 1.3; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
@@ -108,6 +112,9 @@
   .bar { height: 7px; background: #a9b5bc; } .short { width: 70%; }
   .key { text-align: center; padding: 5px 8px; } .no { background: #9db6dc; color: #33435c; text-decoration: line-through; } .yes { background: #fff; font-weight: 700; outline: 3px solid var(--button); }
   .name { font-weight: 700; }
+  .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
+  .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
+  .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
@@ -116,13 +123,16 @@
 </style>
 </head>
 <body>
-<nav><details class="lang"><summary><span lang="ja">日本語</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../id/" lang="id" hreflang="id">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a></li></ul></details></nav>
+<nav><details class="lang"><summary><span lang="ja">日本語</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-also="This page is also in English.">English</a></li><li><a href="../de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch.">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es" data-also="Esta página también está en español.">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français.">Français</a></li><li><a href="../id/" lang="id" hreflang="id" data-also="Halaman ini juga ada dalam bahasa Indonesia.">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-also="Esta página também existe em português.">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-also="Bu sayfa Türkçe de var.">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском.">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar" data-also="هذه الصفحة متوفرة بالعربية أيضًا.">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है।">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" data-also="本页也有简体中文版。">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます。" aria-current="true">日本語</a></li></ul></details></nav>
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
     <h1>AI を見守る、Mac のペット</h1>
     <p>Claude、ChatGPT、Gemini、Cursor、Copilot が作業している間は一緒にキーボードを打ち、終わると教えてくれます。それ以外はウインドウの上でうたた寝しています。</p>
-    <a class="go" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Mac 版をダウンロード</a>
+    <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Mac 版をダウンロード</a>
+    <button class="go" id="send" type="button" hidden>リンクを自分の Mac に送る</button>
+    <p class="small" id="sent" role="status" hidden>リンクをコピーしました。Mac に送ってください。</p>
+    <p class="small" id="phone" hidden>Deskfluff がいるのはスマートフォンではなく Mac です。リンクは Mac で開いてください。</p>
     <p class="small">無料ダウンロード · macOS 14 以降 · Apple チップと Intel<br><a href="#installing">インストールは短い3ステップ</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
@@ -143,14 +153,14 @@
 
   <section>
     <h2>だれと暮らしますか？</h2>
-    <p>どの動物にも名前とセリフがあります。キツネとネコは無料です。</p>
+    <p>どの動物にも、それぞれの名前とセリフとしぐさがあります。きつねとねこは無料です。</p>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="手を振るキツネ"></picture><figcaption><b>フォクシー</b><br><i>「今日は何を追いかける？」</i></figcaption></figure>
-      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="クッションに寝そべる灰色のネコ"></picture><figcaption><b>スモーキー</b><br><i>「見てるよ。続けて。」</i></figcaption></figure>
-      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="跳びはねるイヌ"></picture><figcaption><b>キャラメル</b> <span class="plus">Plus</span><br><i>「ボールでもコードでもいいよ。」</i></figcaption></figure>
-      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="ダンベルを持ち上げるウサギ"></picture><figcaption><b>コットン</b> <span class="plus">Plus</span><br><i>「耳をすませて聞いてるよ。」</i></figcaption></figure>
-      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="カップで飲むパンダ"></picture><figcaption><b>バンブー</b> <span class="plus">Plus</span><br><i>「まず竹、それから仕事。」</i></figcaption></figure>
-      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="なでられて喜ぶアザラシ"></picture><figcaption><b>ペブル</b> <span class="plus">Plus</span><br><i>「ひれの準備よし！」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="きつねが耳をすまして飛びつき、鼻の上にコオロギがのる"></picture><figcaption><b>フォクシー</b><br><i>「今日は何を追いかける？」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="グレーのねこがクッションをふみふみする"></picture><figcaption><b>スモーキー</b><br><i>「見てるよ。続けて。」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="いぬがおじぎをして遊びにさそう"></picture><figcaption><b>キャラメル</b> <span class="plus">Plus</span><br><i>「ボールでもコードでもいいよ。」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="うさぎがうれしくて跳ねながらひねる"></picture><figcaption><b>コットン</b> <span class="plus">Plus</span><br><i>「耳をすませて聞いてるよ。」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="パンダが竹を食べる"></picture><figcaption><b>バンブー</b> <span class="plus">Plus</span><br><i>「まず竹、それから仕事。」</i></figcaption></figure>
+      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="あざらしが拍手する"></picture><figcaption><b>ペブル</b> <span class="plus">Plus</span><br><i>「ひれの準備よし！」</i></figcaption></figure>
     </div>
   </section>
 
@@ -168,16 +178,17 @@
 
   <section class="box">
     <h2>終えたことを覚えています</h2>
-    <p>宝物はノートに入ります。週に一度、あなたの仕事について日記を1ページ書きます <span class="plus">Plus</span></p>
+    <p>宝物はノートに入ります。週に一度、あなたの作業について日記を1ページ書き、ワンクリックで共有できる「今週の一枚」にします <span class="plus">Plus</span></p>
     <div class="tiles three">
       <figure><img src="media/sample-notebook.png" width="1080" height="1212" loading="lazy" alt="宝物が並ぶ発見ノート"><figcaption>発見ノート</figcaption></figure>
-      <figure><img src="media/sample-diary.png" width="1080" height="1192" loading="lazy" alt="日ごとのグラフが付いた週間日記"><figcaption>日記。仕事の内容は架空のものです。</figcaption></figure>
+      <figure><img src="media/sample-diary.png" width="1080" height="1280" loading="lazy" alt="日ごとのグラフが付いた週間日記"><figcaption>日記。仕事の内容は架空のものです。</figcaption></figure>
+      <figure><img src="media/sample-week.png" width="1080" height="1350" loading="lazy" alt="今週の一枚：終わった作業でできた7つの塔と、いちばん高い塔の上のきつね"><figcaption>今週の一枚。作業の名前は決して出ません。</figcaption></figure>
     </div>
   </section>
 
   <section class="box" id="works-with">
     <h2>いつもの AI とそのまま使えます</h2>
-    <p class="names">Claude · ChatGPT と Codex · Gemini (Antigravity) · Cursor · VS Code の GitHub Copilot · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
+    <p class="names">Claude · ChatGPT と Codex · Gemini (Antigravity) · Grok Build のアプリ (Cursor) · VS Code の GitHub Copilot · Gemini CLI · ターミナルの Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
     <p>Chrome、Edge、Brave、Arc、Vivaldi では、小さな拡張機能で ChatGPT、Claude、Gemini、Perplexity、Grok、DeepSeek にも対応します。</p>
     <p class="after">すべてのツールが返事待ちを知らせるわけではありません。<a href="https://github.com/demirbase/deskfluff#works-with">GitHub の表</a>に、それぞれが何を知らせるか、どれを実際のプログラムで試したかを載せています。</p>
   </section>
@@ -186,10 +197,11 @@
     <h2>無料、Plus は 4.99 ドル</h2>
     <div class="two">
       <div><h3>無料、期限なし</h3><p>キツネとネコ、すべての AI ツールの状態、ウインドウの散歩、発見ノート、集中タイマー、衣装3つ。</p></div>
-      <div><h3>Plus、一度だけのお支払い</h3><p>ほかの動物とこれから増える動物、動物ごとにあと3色、あと6つの衣装、チャットへのファイル運び、週間日記。1つのキーをあなたの Mac 2台で使えます。サブスクリプションはありません。</p></div>
+      <div><h3>Plus、一度だけのお支払い</h3><p>ほかの動物とこれから来る動物、それぞれにあなたがつける名前、動物ごとにあと3色、あと6着の衣装、チャットへのファイルのドロップ、そして共有できる絵つきの週間日記。1つのキーで Mac 2台まで使えます。サブスクリプションはありません。</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="6匹それぞれの4色と、その下に9つの衣装">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="お正月、春、夏、ハロウィンの衣装と、動物のそばの小さなツリー、チューリップ、ビーチボール、ランタン">
+    <p class="after">4つの衣装は、いっしょに仕事を終えると手に入ります。耳の花は3件、探検帽は12件、城のマントは27件、王冠は48件です。</p>
     <p class="after">年に4回、季節のものが登場します。衣装が1つ、だれでも使えます。Plus ではもう1つの衣装と、動物のそばに置くものも使えます。</p>
     <p class="after">Plus のすべてを3日間、支払いも登録もなしで試せます。Plus の機能を初めて使おうとしたときに始まります。その後に何かが勝手に始まることはなく、集めたものが消えることもありません。</p>
   </section>
@@ -200,18 +212,32 @@
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
-        <p><b>ドラッグする。</b>ダウンロードしたファイルを開き、Deskfluff を「アプリケーション」フォルダへドラッグします。そのあと、そこから開きます。</p>
+        <p><b>このフォルダへドラッグする。</b>ダウンロードしたファイルを開き、出てきたウインドウで Deskfluff を「アプリケーション」へドラッグします。</p>
       </li>
       <li>
-        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">ゴミ箱に入れる</span><span class="key yes">完了</span></div>
-        <p><b>macOS が止めます。</b>アプリを確認できないと表示されますが、想定どおりです。「ゴミ箱に入れる」ではなく<b>「完了」</b>を押してください。</p>
+        <div class="mock row" aria-hidden="true"><span class="folder">A</span><span class="arrow"></span><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>そこから開く。</b>フォルダをダブルクリックし、中の Deskfluff をダブルクリックします。</p>
       </li>
-      <li>
-        <div class="mock" aria-hidden="true"><span class="name">プライバシーとセキュリティ</span><span class="bar"></span><span class="bar short"></span><span class="key yes">このまま開く</span></div>
-        <p><b>大丈夫だと伝える。</b>「システム設定」&gt;「プライバシーとセキュリティ」を開き、下へスクロールして<b>「このまま開く」</b>を押します。必要なのは一度だけです。</p>
-        <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">この設定を開く</a></p>
+      <li class="wide">
+        <p><b>macOS が一度だけ止めます。</b>アプリを確認できないと表示されますが、想定どおりです。</p>
+        <div class="parts">
+          <div>
+            <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">ゴミ箱に入れる</span><span class="key yes">完了</span></div>
+            <p>「ゴミ箱に入れる」ではなく<b>「完了」</b>を押してください。</p>
+          </div>
+          <div>
+            <div class="mock" aria-hidden="true"><span class="name">プライバシーとセキュリティ</span><span class="bar"></span><span class="bar short"></span><span class="key yes">このまま開く</span></div>
+            <p>「システム設定」&gt;「プライバシーとセキュリティ」を開き、下へスクロールして<b>「このまま開く」</b>を押します。</p>
+            <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">この設定を開く</a></p>
+          </div>
+          <div>
+            <div class="mock middle" aria-hidden="true"><span class="lock"></span><span class="field"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <p>macOS がもう一度たずねます。許可して、パスワードか Touch ID で確認します。</p>
+          </div>
+        </div>
       </li>
     </ol>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Deskfluff の最初のページ：選べる6匹の動物と、その下に接続できる AI ツール"><figcaption><b>これで完了です。</b>動物を選ぶと、あなたの Mac に引っ越してきます。</figcaption></figure>
     <p class="after"><b>「このまま開く」</b>が見つかりませんか？このボタンは macOS がアプリを止めてから約1時間表示されます。Deskfluff をもう一度開いて<b>「完了」</b>を押すと、また現れます。</p>
     <p class="after">なぜ警告が出るのでしょうか？Apple が確認するのは、有料の開発者プログラムに入っている人のアプリだけで、Deskfluff はまだ入っていません。<a href="https://support.apple.com/ja-jp/102445">Apple の説明はこちら</a>。<a href="https://github.com/demirbase/deskfluff/releases/latest">ダウンロードページ</a>には、ファイルを照合できるチェックサムもあります。</p>
   </section>
@@ -219,7 +245,7 @@
   <section class="box" id="questions">
     <h2>よくある質問</h2>
     <details open><summary>チャットを読みますか？</summary><p>AI が作業中かどうかを知るために Mac の中のファイルを見ますが、文章は一切残しません。アカウントも追跡もありません。Deskfluff がインターネットを使うのは2つの場合だけです。1日に1回、新しいバージョンがあるかを GitHub に確かめます(オフにできます)。Plus のキーを使うときは、キー、Mac の機種、元に戻せない形にした番号を送ります。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシーのページ</a>に、見るものをすべて載せています。</p></details>
-    <details><summary>AI がなくても使えますか？</summary><p>はい。歩き回り、そばにいて、集中タイマーも動かします。</p></details>
+    <details><summary>AI がなくても使えますか？</summary><p>はい。歩き回り、そばにいて、集中タイマーも動かします。AI を開いている間だけいてほしいときは、設定で選べます。</p></details>
     <details><summary>Plus はどうやって買いますか？</summary><p>Deskfluff を右クリックして Deskfluff Plus を選びます。キーはブラウザで Polar が販売しています。Deskfluff に一度貼り付ければ、Plus が使えます。1台の Mac から外して、別の Mac で使うこともできます。</p></details>
     <details><summary>何語を話しますか？</summary><p>英語、ドイツ語、スペイン語、フランス語、インドネシア語、ポルトガル語、トルコ語、ロシア語、アラビア語、ヒンディー語、中国語、日本語です。</p></details>
     <details><summary>うまく動かない、またはアイデアがある</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">GitHub に書いてください</a>。そこに書いた内容は公開されるので、個人的なことは書かないでください。支払いのことや、みんなに見られたくないことは <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a> へどうぞ。</p></details>
@@ -231,14 +257,35 @@
   <p>Deskfluff は独立したプロジェクトです。Anthropic、OpenAI、Google、Apple、その他ここに名前のある会社が作ったものでも、承認したものでもありません。名前は、何と一緒に使えるかを示すためだけに使っています。</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac, closes the list of the languages and keeps the place on the page when another one is chosen
+// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
-  var list = document.querySelector(".lang");
+  var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
-  Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
-  if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.getElementById("shortcut").hidden = false;
-  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".dmg"]'), function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
+
+  // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
+  var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
+  each(".lang a", function (a) { pages[code(a.lang)] = a; });
+  var mine = (navigator.languages || [navigator.language || ""]).map(code).filter(function (l) { return pages[l]; })[0];
+  if (mine && mine !== code(document.documentElement.lang) && document.referrer.indexOf(pages.en.href.split("#")[0]) !== 0) {
+    var also = document.createElement("a"); also.className = "also"; also.href = pages[mine].href; also.lang = pages[mine].lang; also.dir = mine === "ar" ? "rtl" : "ltr";
+    also.textContent = pages[mine].getAttribute("data-also"); list.parentNode.insertBefore(also, list);
+  }
+  each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
+
+  if (mac && !touch) by("shortcut").hidden = false;
+  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+
+  // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
+  if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
+    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    by("send").addEventListener("click", function () {
+      if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+    });
+  }
 })();
 </script>
 </body>

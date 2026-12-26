@@ -39,7 +39,7 @@
   "description": "Hewan desktop pixel art untuk macOS yang menunjukkan apakah Claude, ChatGPT, Gemini, Cursor, dan alat AI lain sedang bekerja atau sudah selesai.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.1",
+  "softwareVersion": "1.2",
   "url": "https://demirbase.github.io/deskfluff/id/",
   "image": "https://demirbase.github.io/deskfluff/id/media/social-preview.png",
   "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
@@ -54,6 +54,7 @@
 <style>
   :root { color-scheme: light; --sky: #c2cfd6; --paper: #fff1e0; --ink: #2a1411; --soft: #6e5549; --fox: #a8421a; --button: #ec8246; --card: #fffaf3; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   h1 { font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.15; margin: 20px auto 16px; max-width: 20ch; text-wrap: balance; }
@@ -66,7 +67,8 @@
   section { margin: 72px 0; }
   .hero { text-align: center; margin-top: 32px; }
   /* The list of the languages, at the top right */
-  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; }
+  nav { max-width: 1040px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+  .also { margin-inline-end: auto; color: var(--ink); font-size: .95rem; }
   .lang { position: relative; border: 0; padding: 0; font-size: .95rem; } .lang:last-of-type { border: 0; }
   .lang summary, .lang ul { background: var(--card); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .lang summary { padding: 6px 16px; list-style: none; } .lang summary::-webkit-details-marker { display: none; } .lang summary::after { content: "▾"; margin-inline-start: 10px; }
@@ -78,11 +80,12 @@
   .film { margin: 32px auto 0; }
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
-  .go, .box { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+  .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
   .small { font-size: .85rem; color: #46535b; }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -96,8 +99,9 @@
   .after { margin: 24px 0 0; }
   .closet { margin: 28px auto 0; max-width: 100%; }
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
-  /* The three steps, with the windows of macOS in small */
-  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 32px 28px; }
+  /* The same three steps as in the window of the disk image, with the windows of macOS in small */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
   .mock { background: #e3e8eb; height: 176px; padding: 16px 18px; margin: 4px 4px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: .82rem; line-height: 1.3; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
@@ -108,6 +112,9 @@
   .bar { height: 7px; background: #a9b5bc; } .short { width: 70%; }
   .key { text-align: center; padding: 5px 8px; } .no { background: #9db6dc; color: #33435c; text-decoration: line-through; } .yes { background: #fff; font-weight: 700; outline: 3px solid var(--button); }
   .name { font-weight: 700; }
+  .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
+  .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
+  .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
   .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
@@ -116,13 +123,16 @@
 </style>
 </head>
 <body>
-<nav><details class="lang"><summary><span lang="id">Indonesia</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../id/" lang="id" hreflang="id" aria-current="true">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details></nav>
+<nav><details class="lang"><summary><span lang="id">Indonesia</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-also="This page is also in English.">English</a></li><li><a href="../de/" lang="de" hreflang="de" data-also="Diese Seite gibt es auch auf Deutsch.">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es" data-also="Esta página también está en español.">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-also="Cette page existe aussi en français.">Français</a></li><li><a href="../id/" lang="id" hreflang="id" data-also="Halaman ini juga ada dalam bahasa Indonesia." aria-current="true">Indonesia</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-also="Esta página também existe em português.">Português</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-also="Bu sayfa Türkçe de var.">Türkçe</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-also="Эта страница есть и на русском.">Русский</a></li><li><a href="../ar/" lang="ar" hreflang="ar" data-also="هذه الصفحة متوفرة بالعربية أيضًا.">العربية</a></li><li><a href="../hi/" lang="hi" hreflang="hi" data-also="यह पेज हिन्दी में भी है।">हिन्दी</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" data-also="本页也有简体中文版。">简体中文</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-also="このページは日本語でも読めます。">日本語</a></li></ul></details></nav>
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
     <h1>Hewan untuk Mac-mu yang mengawasi AI-mu</h1>
     <p>Ia ikut mengetik selama Claude, ChatGPT, Gemini, Cursor, atau Copilot bekerja, memberi tahu saat tugas selesai, dan sisanya tidur di atas jendelamu.</p>
-    <a class="go" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Unduh untuk Mac</a>
+    <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Unduh untuk Mac</a>
+    <button class="go" id="send" type="button" hidden>Kirim tautannya ke Mac-ku</button>
+    <p class="small" id="sent" role="status" hidden>Tautannya sudah disalin. Kirim ke Mac kamu.</p>
+    <p class="small" id="phone" hidden>Deskfluff tinggal di Mac, bukan di ponsel. Buka tautannya di sana.</p>
     <p class="small">Unduh gratis · macOS 14 atau lebih baru · chip Apple dan Intel<br><a href="#installing">Tiga langkah singkat untuk memasangnya</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
@@ -143,14 +153,14 @@
 
   <section>
     <h2>Siapa yang pindah ke tempatmu?</h2>
-    <p>Setiap hewan punya nama dan ucapannya sendiri. Rubah dan kucing gratis.</p>
+    <p>Setiap hewan punya nama, ucapan, dan gerakannya sendiri. Rubah dan kucing gratis.</p>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="Seekor rubah melambai"></picture><figcaption><b>Foxy</b><br><i>“Apa yang kita lacak hari ini?”</i></figcaption></figure>
-      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="Seekor kucing abu-abu berbaring di atas bantal"></picture><figcaption><b>Smokey</b><br><i>“Aku mengawasi. Lanjutkan.”</i></figcaption></figure>
-      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="Seekor anjing melompat-lompat"></picture><figcaption><b>Caramel</b> <span class="plus">Plus</span><br><i>“Bola atau kode, dua-duanya seru.”</i></figcaption></figure>
-      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="Seekor kelinci mengangkat beban"></picture><figcaption><b>Cotton</b> <span class="plus">Plus</span><br><i>“Aku siap mendengarkan.”</i></figcaption></figure>
-      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="Seekor panda minum dari cangkir"></picture><figcaption><b>Bamboo</b> <span class="plus">Plus</span><br><i>“Bambu dulu, baru kerja.”</i></figcaption></figure>
-      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="Seekor anjing laut senang dielus"></picture><figcaption><b>Pebble</b> <span class="plus">Plus</span><br><i>“Sirip siap!”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/fox-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/fox.gif" width="480" height="272" loading="lazy" alt="Seekor rubah mendengarkan, melompat, dan ada jangkrik di hidungnya"></picture><figcaption><b>Foxy</b><br><i>“Apa yang kita lacak hari ini?”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/cat-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/cat.gif" width="480" height="272" loading="lazy" alt="Seekor kucing abu-abu meremas bantal"></picture><figcaption><b>Smokey</b><br><i>“Aku mengawasi. Lanjutkan.”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/dog-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dog.gif" width="480" height="272" loading="lazy" alt="Seekor anjing membungkuk dan ingin bermain"></picture><figcaption><b>Caramel</b> <span class="plus">Plus</span><br><i>“Bola atau kode, dua-duanya seru.”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/rabbit-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/rabbit.gif" width="480" height="272" loading="lazy" alt="Seekor kelinci melompat dan berputar kegirangan"></picture><figcaption><b>Cotton</b> <span class="plus">Plus</span><br><i>“Aku siap mendengarkan.”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/panda-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/panda.gif" width="480" height="272" loading="lazy" alt="Seekor panda makan bambu"></picture><figcaption><b>Bamboo</b> <span class="plus">Plus</span><br><i>“Bambu dulu, baru kerja.”</i></figcaption></figure>
+      <figure><picture><source srcset="../media/seal-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/seal.gif" width="480" height="272" loading="lazy" alt="Seekor anjing laut bertepuk tangan"></picture><figcaption><b>Pebble</b> <span class="plus">Plus</span><br><i>“Sirip siap!”</i></figcaption></figure>
     </div>
   </section>
 
@@ -168,16 +178,17 @@
 
   <section class="box">
     <h2>Ia ingat apa saja yang kamu selesaikan</h2>
-    <p>Harta masuk ke buku. Seminggu sekali ia menulis satu halaman diari tentang pekerjaanmu <span class="plus">Plus</span></p>
+    <p>Harta masuk ke buku catatan. Seminggu sekali ia menulis satu halaman diari tentang pekerjaanmu, dan sekali tekan membuat gambar minggu ini yang bisa kamu bagikan <span class="plus">Plus</span></p>
     <div class="tiles three">
       <figure><img src="media/sample-notebook.png" width="1080" height="1212" loading="lazy" alt="Buku temuan dengan hartanya"><figcaption>Buku temuan</figcaption></figure>
-      <figure><img src="media/sample-diary.png" width="1080" height="1192" loading="lazy" alt="Diari mingguan dengan grafik hari"><figcaption>Diari. Tugas-tugasnya rekaan.</figcaption></figure>
+      <figure><img src="media/sample-diary.png" width="1080" height="1280" loading="lazy" alt="Diari mingguan dengan grafik hari"><figcaption>Diari. Tugas-tugasnya rekaan.</figcaption></figure>
+      <figure><img src="media/sample-week.png" width="1080" height="1350" loading="lazy" alt="Gambar minggu ini: tujuh menara tugas yang selesai, dengan rubah di puncak yang tertinggi"><figcaption>Gambar minggu ini. Nama tugas tidak pernah ditampilkan.</figcaption></figure>
     </div>
   </section>
 
   <section class="box" id="works-with">
     <h2>Cocok dengan AI yang sudah kamu pakai</h2>
-    <p class="names">Claude · ChatGPT dan Codex · Gemini (Antigravity) · Cursor · GitHub Copilot di VS Code · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
+    <p class="names">Claude · ChatGPT dan Codex · Gemini (Antigravity) · App Grok Build (Cursor) · GitHub Copilot di VS Code · Gemini CLI · Grok Build di terminal · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy</p>
     <p>Dan di Chrome, Edge, Brave, Arc, atau Vivaldi dengan ekstensi kecil: ChatGPT, Claude, Gemini, Perplexity, Grok, dan DeepSeek.</p>
     <p class="after">Tidak semua alat memberi tahu saat menunggumu. <a href="https://github.com/demirbase/deskfluff#works-with">Tabel di GitHub</a> menunjukkan apa yang dilaporkan masing-masing, dan mana yang sudah dicoba dengan program aslinya.</p>
   </section>
@@ -186,10 +197,11 @@
     <h2>Gratis, dan Plus seharga $4,99</h2>
     <div class="two">
       <div><h3>Gratis, tanpa batas waktu</h3><p>Rubah dan kucing, status semua alat AI-mu, berjalan di atas jendela, buku temuan, ronde fokus, dan tiga pakaian.</p></div>
-      <div><h3>Plus, bayar sekali</h3><p>Hewan lainnya dan yang datang kemudian, tiga warna lagi untuk setiap hewan, enam pakaian lagi, menjatuhkan file ke chat, dan diari mingguan. Satu kunci berlaku di 2 Mac milikmu. Tanpa langganan.</p></div>
+      <div><h3>Plus, bayar sekali</h3><p>Hewan lainnya dan yang datang nanti, nama darimu untuk masing-masing, tiga warna lagi untuk setiap hewan, enam pakaian lagi, menjatuhkan file ke chat, dan diari mingguan dengan gambar untuk dibagikan. Satu kunci berlaku di 2 Mac milikmu. Tanpa langganan.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Keenam hewan masing-masing dalam empat warna, dan di bawahnya sembilan pakaian">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Pakaian untuk Tahun Baru, musim semi, musim panas, dan Halloween, dengan pohon kecil, tulip, bola pantai, dan lentera di samping hewan-hewan">
+    <p class="after">Empat pakaian didapat bersama: bunga telinga setelah 3 tugas selesai, topi penjelajah setelah 12, jubah kastel setelah 27, dan mahkota setelah 48.</p>
     <p class="after">Empat kali setahun ada sesuatu untuk musimnya: satu pakaian untuk semua orang, dan di Plus satu lagi serta sesuatu yang berdiri di samping hewan.</p>
     <p class="after">Coba semua yang ada di Plus selama 3 hari, tanpa membayar atau mendaftar. Harinya mulai saat kamu pertama kali meminta sesuatu dari Plus. Setelah itu tidak ada yang mulai sendiri, dan tidak ada yang sudah kamu kumpulkan dihapus.</p>
   </section>
@@ -200,18 +212,32 @@
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
-        <p><b>Seret.</b> Buka file yang kamu unduh dan seret Deskfluff ke folder Aplikasi. Lalu buka dari sana.</p>
+        <p><b>Seret ke folder ini.</b> Buka file yang kamu unduh. Di jendela yang muncul, seret Deskfluff ke Aplikasi.</p>
       </li>
       <li>
-        <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">Pindahkan ke Tong Sampah</span><span class="key yes">Selesai</span></div>
-        <p><b>macOS akan menghentikannya.</b> Katanya app ini tidak bisa diperiksa. Itu wajar: tekan <b>Selesai</b>, bukan Pindahkan ke Tong Sampah.</p>
+        <div class="mock row" aria-hidden="true"><span class="folder">A</span><span class="arrow"></span><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>Buka dari sana.</b> Klik dua kali foldernya, lalu Deskfluff di dalamnya.</p>
       </li>
-      <li>
-        <div class="mock" aria-hidden="true"><span class="name">Privasi &amp; Keamanan</span><span class="bar"></span><span class="bar short"></span><span class="key yes">Tetap Buka</span></div>
-        <p><b>Katakan ini aman.</b> Buka Pengaturan Sistem &gt; Privasi &amp; Keamanan, gulir ke bawah, dan tekan <b>Tetap Buka</b>. Cukup sekali.</p>
-        <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Buka pengaturan ini</a></p>
+      <li class="wide">
+        <p><b>macOS akan menghentikannya sekali.</b> Katanya app ini tidak bisa diperiksa. Itu wajar.</p>
+        <div class="parts">
+          <div>
+            <div class="mock" aria-hidden="true"><span class="sign">!</span><span class="bar"></span><span class="bar short"></span><span class="key no">Pindahkan ke Tong Sampah</span><span class="key yes">Selesai</span></div>
+            <p>Tekan <b>Selesai</b>, bukan Pindahkan ke Tong Sampah.</p>
+          </div>
+          <div>
+            <div class="mock" aria-hidden="true"><span class="name">Privasi &amp; Keamanan</span><span class="bar"></span><span class="bar short"></span><span class="key yes">Tetap Buka</span></div>
+            <p>Buka Pengaturan Sistem &gt; Privasi &amp; Keamanan, gulir ke bawah, dan tekan <b>Tetap Buka</b>.</p>
+            <p id="shortcut" hidden><a class="go little" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Buka pengaturan ini</a></p>
+          </div>
+          <div>
+            <div class="mock middle" aria-hidden="true"><span class="lock"></span><span class="field"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <p>macOS bertanya sekali lagi. Setujui, lalu konfirmasi dengan kata sandi atau Touch ID.</p>
+          </div>
+        </div>
       </li>
     </ol>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Halaman pertama Deskfluff: enam hewan untuk dipilih, dan di bawahnya alat AI yang bisa dihubungkan"><figcaption><b>Selesai.</b> Pilih hewanmu, dan ia pindah ke tempatmu.</figcaption></figure>
     <p class="after"><b>Tetap Buka</b> tidak ada? Tombol itu ada sekitar satu jam setelah macOS menghentikan app. Buka Deskfluff sekali lagi, tekan <b>Selesai</b>, dan tombolnya muncul kembali.</p>
     <p class="after">Kenapa ada peringatan? Apple hanya memeriksa app yang pembuatnya membayar program pengembang, dan Deskfluff belum ikut. <a href="https://support.apple.com/id-id/102445">Penjelasan Apple ada di sini</a>. <a href="https://github.com/demirbase/deskfluff/releases/latest">Halaman unduhan</a> juga menampilkan checksum supaya kamu bisa mencocokkan file-nya.</p>
   </section>
@@ -219,7 +245,7 @@
   <section class="box" id="questions">
     <h2>Pertanyaan</h2>
     <details open><summary>Apakah ia membaca chat-ku?</summary><p>Ia melihat file di Mac-mu untuk tahu apakah AI-mu sedang bekerja, dan tidak menyimpan teksnya sama sekali. Tidak ada akun, tidak ada pelacakan. Deskfluff memakai internet hanya untuk dua hal: sekali sehari ia bertanya ke GitHub apakah ada versi baru, yang bisa kamu matikan, dan kalau kamu memakai kunci Plus, ia mengirim kunci, jenis Mac, dan nomor acak untuk Mac itu. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Halaman privasi</a> mendaftar semua yang dilihatnya.</p></details>
-    <details><summary>Apakah bisa dipakai tanpa AI?</summary><p>Bisa. Ia tetap berjalan-jalan, menemanimu, dan menjalankan timer fokus.</p></details>
+    <details><summary>Apakah bisa dipakai tanpa AI?</summary><p>Bisa. Ia berjalan-jalan, menemanimu, dan menjalankan timer fokus. Kalau kamu mau ia ada hanya saat AI-mu terbuka, pilih itu di pengaturan.</p></details>
     <details><summary>Bagaimana cara membeli Plus?</summary><p>Klik kanan Deskfluff dan pilih Deskfluff Plus. Kuncinya dijual oleh Polar di browser-mu; tempelkan sekali ke Deskfluff, dan Plus terbuka. Kamu bisa menghapusnya dari satu Mac dan memakainya di Mac lain.</p></details>
     <details><summary>Bahasa apa saja yang dikuasainya?</summary><p>Inggris, Jerman, Spanyol, Prancis, Indonesia, Portugis, Turki, Rusia, Arab, Hindi, Tionghoa, dan Jepang.</p></details>
     <details><summary>Ada yang tidak berfungsi, atau aku punya ide</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Tulis kepadaku di GitHub</a>. Yang kamu tulis di sana bisa dilihat semua orang, jadi jangan sertakan hal pribadi. Kalau soal pembayaran, atau bukan untuk dibaca semua orang, tulis ke <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
@@ -231,14 +257,35 @@
   <p>Deskfluff adalah proyek independen. Bukan buatan dan tidak didukung oleh Anthropic, OpenAI, Google, Apple, atau pembuat lain yang disebut di sini. Nama mereka dipakai hanya untuk menyebutkan apa saja yang cocok dengannya.</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac, closes the list of the languages and keeps the place on the page when another one is chosen
+// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
-  var list = document.querySelector(".lang");
+  var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
-  Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
-  if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.getElementById("shortcut").hidden = false;
-  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".dmg"]'), function (a) { a.addEventListener("click", function () { setTimeout(function () { document.getElementById("started").hidden = false; document.getElementById("installing").scrollIntoView(); }, 400); }); });
+
+  // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
+  var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
+  each(".lang a", function (a) { pages[code(a.lang)] = a; });
+  var mine = (navigator.languages || [navigator.language || ""]).map(code).filter(function (l) { return pages[l]; })[0];
+  if (mine && mine !== code(document.documentElement.lang) && document.referrer.indexOf(pages.en.href.split("#")[0]) !== 0) {
+    var also = document.createElement("a"); also.className = "also"; also.href = pages[mine].href; also.lang = pages[mine].lang; also.dir = mine === "ar" ? "rtl" : "ltr";
+    also.textContent = pages[mine].getAttribute("data-also"); list.parentNode.insertBefore(also, list);
+  }
+  each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
+
+  if (mac && !touch) by("shortcut").hidden = false;
+  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+
+  // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
+  if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
+    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    by("send").addEventListener("click", function () {
+      if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+    });
+  }
 })();
 </script>
 </body>

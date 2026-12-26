@@ -41,13 +41,13 @@ Not every AI says when it waits for you. [The table below](#works-with) shows wh
 
 ## Who moves in with you?
 
-Each animal has its own name and its own lines.
+Each animal has its own name, its own lines and its own moves. With Plus you can give it a name of your own.
 
 <table>
 <tr>
-<td width="33%"><img src="docs/media/fox.gif" alt="A fox waves"></td>
-<td width="33%"><img src="docs/media/cat.gif" alt="A gray cat lies on a cushion"></td>
-<td width="33%"><img src="docs/media/dog.gif" alt="A dog hops"></td>
+<td width="33%"><img src="docs/media/fox.gif" alt="A fox listens, jumps and has a cricket on its nose"></td>
+<td width="33%"><img src="docs/media/cat.gif" alt="A gray cat kneads a cushion"></td>
+<td width="33%"><img src="docs/media/dog.gif" alt="A dog bows and wants to play"></td>
 </tr>
 <tr>
 <td align="center"><b>Foxy</b> · free<br><i>"What are we tracking today?"</i></td>
@@ -55,9 +55,9 @@ Each animal has its own name and its own lines.
 <td align="center"><b>Caramel</b> · Plus<br><i>"Ball or code, both are good."</i></td>
 </tr>
 <tr>
-<td><img src="docs/media/rabbit.gif" alt="A rabbit lifts weights"></td>
-<td><img src="docs/media/panda.gif" alt="A panda drinks from a cup"></td>
-<td><img src="docs/media/seal.gif" alt="A seal enjoys being petted"></td>
+<td><img src="docs/media/rabbit.gif" alt="A rabbit jumps and twists for joy"></td>
+<td><img src="docs/media/panda.gif" alt="A panda eats bamboo"></td>
+<td><img src="docs/media/seal.gif" alt="A seal claps"></td>
 </tr>
 <tr>
 <td align="center"><b>Cotton</b> · Plus<br><i>"I'm all ears."</i></td>
@@ -91,20 +91,24 @@ Each animal has its own name and its own lines.
 </tr>
 </table>
 
-The treasures go into a notebook, and once a week it writes a page of its diary about your work (the diary is in Plus). The jobs in these pictures are made up.
+The treasures go into a notebook, and once a week it writes a page of its diary about your work. One press turns that week into a picture you can share; it never shows the name of a job. (Diary and picture are in Plus.) The jobs in these pictures are made up.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/sample-notebook.png" alt="The field notebook with its treasures"></td>
-<td width="50%"><img src="docs/media/sample-diary.png" alt="The weekly diary with a chart of the days"></td>
+<td width="33%"><img src="docs/media/sample-notebook.png" alt="The field notebook with its treasures"></td>
+<td width="33%"><img src="docs/media/sample-diary.png" alt="The weekly diary with a chart of the days"></td>
+<td width="33%"><img src="docs/media/sample-week.png" alt="The picture of the week: seven towers of finished jobs, with the fox on top of the highest one"></td>
 </tr>
 </table>
 
 ## Installing
 
-1. [Download Deskfluff](https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg), open the file and drag Deskfluff into **Applications**.
-2. Open Deskfluff from Applications. macOS will stop it and say that it can't check the app. That is expected: press **Done**, not **Move to Trash**.
-3. Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. You need to do this only once. The button is there for about an hour after step 2; if it is gone, open Deskfluff again.
+1. [Download Deskfluff](https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg), open the file and drag Deskfluff onto the **Applications** folder beside it.
+2. Open it from there: double-click the folder, and then Deskfluff in it.
+3. macOS will stop it once, because it can't check the app. That is expected.
+   - Press **Done**, not **Move to Trash**.
+   - Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. The button is there for about an hour; if it is gone, open Deskfluff again.
+   - macOS asks once more. Say yes, and confirm with your password or Touch ID.
 
 [The same steps with pictures](https://demirbase.github.io/deskfluff/#installing), and a link that opens the right setting.
 
@@ -123,7 +127,7 @@ shasum -a 256 ~/Downloads/Deskfluff*.dmg
 
 ## Works with
 
-**Claude · ChatGPT and Codex · Gemini (Antigravity) · Cursor · GitHub Copilot in VS Code · Gemini CLI · Grok Build · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy**
+**Claude · ChatGPT and Codex · Gemini (Antigravity) · Grok Build app (Cursor) · GitHub Copilot in VS Code · Gemini CLI · Grok Build in the terminal · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy**
 
 **In the browser:** ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek, in Chrome, Edge, Brave, Arc and Vivaldi.
 
@@ -138,15 +142,15 @@ Deskfluff lists the tools it finds on your Mac and connects one when you press i
 | Claude desktop app | works by itself | yes | yes | yes |
 | ChatGPT app (Work mode) and Codex | a few lines in `~/.codex/hooks.json`, which you approve in ChatGPT | yes | yes | yes |
 | Gemini (Antigravity) | a few lines in `~/.gemini/config/hooks.json` | yes | yes | no |
-| Cursor | a few lines in `~/.cursor/hooks.json` | yes | yes | no |
+| Grok Build app, called Cursor before | a few lines in `~/.cursor/hooks.json` | yes | yes | no |
 | GitHub Copilot in VS Code | one small file in `~/.copilot/hooks` | yes | yes | no |
-| Gemini CLI, Grok Build, Kiro, Devin (Windsurf), Qwen Code, Factory Droid, Kimi Code, Mistral Vibe, Qoder, CodeBuddy | a few lines in the tool's own settings, or one small file beside them | yes | yes | yes |
+| Gemini CLI, Grok Build in the terminal, Kiro, Devin (Windsurf), Qwen Code, Factory Droid, Kimi Code, Mistral Vibe, Qoder, CodeBuddy | a few lines in the tool's own settings, or one small file beside them | yes | yes | yes |
 | Augment, Goose | the same | yes | yes | no |
 | OpenCode, Kilo Code | a small plugin | yes | yes | yes |
 | Cline, Amp | a small plugin | yes | yes | no |
 | Web chats: chatgpt.com, claude.ai, gemini.google.com, perplexity.ai, grok.com, chat.deepseek.com | a small browser extension | yes | yes | no |
 
-Tried with the real programs: Claude, ChatGPT, Antigravity, the ChatGPT and Gemini web chats (with the extension in Chrome), and, with a pretend model instead of a real one, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Copilot CLI, Cline, Goose, Mistral Vibe, Kimi Code, Grok Build, Factory Droid and CodeBuddy. Cursor, Copilot in VS Code, Kiro, Devin, Augment, Amp, Qoder and the other web chats follow what their makers have written, and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
+Tried with the real programs: Claude, ChatGPT, Antigravity, the ChatGPT and Gemini web chats (with the extension in Chrome), and, with a pretend model instead of a real one, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Copilot CLI, Cline, Goose, Mistral Vibe, Kimi Code, Grok Build in the terminal, Factory Droid and CodeBuddy. The Grok Build app (Cursor), Copilot in VS Code, Kiro, Devin, Augment, Amp, Qoder and the other web chats follow what their makers have written, and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
 
 </details>
 
@@ -160,14 +164,16 @@ The free part has no time limit. **Deskfluff Plus** opens the rest for **$4.99, 
 |---|---|
 | The fox and the cat | The dog, the rabbit, the panda, the seal, and animals that come later |
 | The state of all your AI tools, with speech bubbles | Dropping files into the open chat |
-| Walking on windows, the notebook with its treasures, focus rounds | The weekly diary |
+| Walking on windows, the notebook with its treasures, focus rounds | The weekly diary, and a picture of the week to share |
 | Glasses, a nightcap and an ear flower | Six more outfits: headphones, a wizard hat, a crown and others |
 | One outfit in each season: a Santa hat, a pumpkin, a wreath of flowers, sunglasses | A second one, and something beside the animal: a little tree, a lantern, tulips, a beach ball |
-| Each animal in its own color | Three more colors for every animal |
+| Each animal in its own color, with the name it was born with | Three more colors for every animal, and a name of your own |
 
 <div align="center"><img src="docs/media/closet.png" width="720" alt="All six animals in four colors each, and below them the nine outfits"></div>
 
 <div align="center"><img src="docs/media/seasons.png" width="720" alt="Outfits for New Year, spring, summer and Halloween, with a little tree, tulips, a beach ball and a lantern beside the animals"></div>
+
+Four outfits are earned together: the ear flower after 3 finished jobs, the explorer hat after 12, the castle cape after 27 and the crown after 48.
 
 **Try everything in Plus for 3 days** without paying and without signing up. The days start when you first ask for something in Plus, not when you install Deskfluff. Nothing starts by itself afterwards, and nothing you have collected is deleted.
 
@@ -188,21 +194,27 @@ The key is sold in your browser by [Polar](https://polar.sh). You paste it into 
 
 Drag files from Finder onto Deskfluff and let go: they go to the chat that is open in the AI app you used last. Deskfluff never sends the message; that stays up to you.
 
-To attach them by itself, Deskfluff presses ⌘V for you. macOS allows that only if you turn it on under **System Settings > Privacy & Security > Accessibility**; Deskfluff takes you there after the first file. It presses only ⌘V, only right after you drop a file, and only when the chat app is in front. Without this permission it leaves the file on the clipboard and you press ⌘V yourself. In a browser you always press it yourself.
+To attach them by itself, Deskfluff presses ⌘V for you. macOS allows that only if you turn it on under **System Settings > Privacy & Security > Accessibility**; Deskfluff takes you there after the first file. From macOS 27.3 on this list is called **System & App Protection Override**: if Deskfluff isn't there, add it with the + button, choose only the chat apps, such as Claude, and set them to **Always**. It presses only ⌘V, only right after you drop a file, and only when the chat app is in front. Without this permission it leaves the file on the clipboard and you press ⌘V yourself. In a browser you always press it yourself.
 
 After an update macOS asks for this permission again.
 
 </details>
 <details>
+<summary><b>I can't see it. Where is it?</b></summary>
+
+Open Deskfluff from **Applications** again, also if it is already running: it comes out and says hello. Its menu opens with a right-click on the animal. If you'd like a second way to the menu, turn on **Sit in the menu bar too** under **Settings > General**.
+
+</details>
+<details>
 <summary><b>Does it work without AI?</b></summary>
 
-Yes. It still walks around, keeps you company and runs the focus timer.
+Yes. It walks around, keeps you company and runs the focus timer. If you want it there only while your AI is open, choose that under **Settings > General**. If you had Deskfluff before 1.2, that is how it stays until you change it.
 
 </details>
 <details>
 <summary><b>Which languages does it speak?</b></summary>
 
-English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese (simplified) and Japanese. You choose one when you first open Deskfluff, and later under **Settings > General**. English and Turkish are the original texts. The others haven't been read by native speakers yet, so [corrections](https://github.com/demirbase/deskfluff/issues/new/choose) are very welcome.
+English, German, Spanish, French, Indonesian, Portuguese, Turkish, Russian, Arabic, Hindi, Chinese (simplified) and Japanese. The first time it opens in the language of your Mac if it is one of these, and otherwise in English. You can change it on that first page, and later under **Settings > General**. English and Turkish are the original texts. The others haven't been read by native speakers yet, so [corrections](https://github.com/demirbase/deskfluff/issues/new/choose) are very welcome.
 
 </details>
 <details>
