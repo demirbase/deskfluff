@@ -16,6 +16,8 @@ Free download · macOS 14 or later · Apple chip and Intel · 12 languages
 
 <img src="docs/media/demo.gif" width="800" alt="A pixel fox sits on a window. It types while the AI works, raises its paw when the AI needs an answer, jumps when the job is done, throws a file as a paper plane, and gets dizzy after being swung around. Then all six animals wave.">
 
+Does it make you smile? A star at the top of this page helps other people find it.
+
 </div>
 
 ## One look is enough
@@ -270,8 +272,6 @@ It isn't public. This page is where you get the app, report problems and ask for
 ## Something wrong, or an idea?
 
 [Write to me here](https://github.com/demirbase/deskfluff/issues/new/choose). Issues are public, so leave out anything personal. If it is about a payment, or not for everyone to read, write to [deskfluff.app@gmail.com](mailto:deskfluff.app@gmail.com). For a security problem, see [SECURITY.md](SECURITY.md).
-
-If Deskfluff made you smile, a star helps other people find it.
 
 New films and pictures of the six come out on [Instagram](https://www.instagram.com/deskfluff/), [TikTok](https://www.tiktok.com/@deskfluff), [YouTube](https://www.youtube.com/@deskfluff), [X](https://x.com/deskfluffapp) and [Bluesky](https://bsky.app/profile/deskfluff.bsky.social).
 
