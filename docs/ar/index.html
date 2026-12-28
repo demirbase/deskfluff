@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deskfluff: حيوان أليف لسطح مكتب Mac يراقب ذكاءك الاصطناعي</title>
-<meta name="description" content="حيوان أليف بفن البكسل لسطح مكتب macOS. يُظهر لك متى يعمل Claude أو ChatGPT أو Gemini أو Cursor أو أي ذكاء اصطناعي آخر ومتى ينتهي. تنزيل مجاني.">
+<title>Deskfluff: حيوان أليف لسطح مكتب Mac وWindows يراقب ذكاءك الاصطناعي</title>
+<meta name="description" content="حيوان أليف بفن البكسل لسطح مكتب Mac وWindows. يُظهر لك متى يعمل Claude أو ChatGPT أو Gemini أو Cursor أو أي ذكاء اصطناعي آخر ومتى ينتهي. تنزيل مجاني.">
 <link rel="canonical" href="https://demirbase.github.io/deskfluff/ar/">
 <link rel="alternate" hreflang="en" href="https://demirbase.github.io/deskfluff/">
 <link rel="alternate" hreflang="de" href="https://demirbase.github.io/deskfluff/de/">
@@ -23,8 +23,9 @@
 <link rel="apple-touch-icon" href="../media/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskfluff">
-<meta property="og:title" content="Deskfluff: حيوان أليف لسطح مكتب Mac يراقب ذكاءك الاصطناعي">
-<meta property="og:description" content="حيوان بفن البكسل يعيش على جهاز Mac ويخبرك حين ينتهي ذكاؤك الاصطناعي.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="Deskfluff: حيوان أليف لسطح مكتب Mac وWindows يراقب ذكاءك الاصطناعي">
+<meta property="og:description" content="حيوان بفن البكسل يعيش على سطح مكتبك ويخبرك حين ينتهي ذكاؤك الاصطناعي.">
 <meta property="og:url" content="https://demirbase.github.io/deskfluff/ar/">
 <meta property="og:image" content="https://demirbase.github.io/deskfluff/ar/media/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -36,13 +37,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Deskfluff",
-  "description": "حيوان أليف بفن البكسل لسطح مكتب macOS يُظهر هل Claude وChatGPT وGemini وCursor وغيرها من أدوات الذكاء الاصطناعي تعمل أم انتهت.",
+  "description": "حيوان أليف بفن البكسل لسطح مكتب Mac وWindows يُظهر هل Claude وChatGPT وGemini وCursor وغيرها من أدوات الذكاء الاصطناعي تعمل أم انتهت.",
   "applicationCategory": "DesktopEnhancementApplication",
-  "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.2",
+  "operatingSystem": "macOS 14 or later, Windows 11",
+  "softwareVersion": "1.3",
   "url": "https://demirbase.github.io/deskfluff/ar/",
   "image": "https://demirbase.github.io/deskfluff/ar/media/social-preview.png",
-  "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
   "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
@@ -81,16 +82,17 @@
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
   .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
-  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 9px 20px; }
   button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+  .other { background: var(--card); }      /* the download for the system that this visitor doesn't have */
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
-  .small { font-size: .85rem; color: #46535b; }
+  .small { font-size: .85rem; color: #46535b; } .hero .small { max-width: none; } .hero .small a { color: var(--ink); }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .three { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px 36px; }
   .two p { margin: 0; }
   figure { margin: 0; } figure img { width: 100%; }
   figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; text-align: center; }
@@ -101,6 +103,7 @@
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
   /* The same three steps as in the window of the disk image, with the windows of macOS in small */
   .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .row3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
@@ -115,7 +118,9 @@
   .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
   .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
   .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
-  .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
+  #on-mac, #on-windows { display: flow-root; } #on-mac h3, #on-windows h3 { font-size: 1.15rem; margin: 28px 0 0; } #on-windows + #on-mac, #on-mac + #on-windows { margin-top: 48px; border-top: 2px solid #ead9c4; }
+  .blue { background: #2f6fb5; } .blue .bar { background: #a9c6e6; } .more { color: #fff; text-decoration: underline; }
+  .started { background: var(--button); padding: 10px 14px; } [role=status]:empty { margin: 0; padding: 0; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
   footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; } .star { font-size: 1rem; color: var(--ink); }
@@ -127,16 +132,17 @@
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
-    <h1>حيوان أليف لجهاز Mac يراقب ذكاءك الاصطناعي</h1>
+    <h1>حيوان أليف لسطح المكتب يراقب ذكاءك الاصطناعي</h1>
     <p>يكتب مع Claude أو ChatGPT أو Gemini أو Cursor أو Copilot وهو يعمل، ويخبرك حين تنتهي المهمة، ويغفو على نوافذك بقية الوقت.</p>
     <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">تنزيل لجهاز Mac</a>
-    <button class="go" id="send" type="button" hidden>إرسال الرابط إلى جهاز Mac</button>
-    <p class="small" id="sent" role="status" hidden>تم نسخ الرابط. أرسله إلى جهاز Mac لديك.</p>
-    <p class="small" id="phone" hidden>يعيش Deskfluff على جهاز Mac، لا على الهاتف. افتح الرابط هناك.</p>
-    <p class="small">تنزيل مجاني · macOS 14 أو أحدث · شريحة Apple وIntel<br><a href="#installing">التثبيت في ثلاث خطوات قصيرة</a></p>
+    <a class="go" id="win" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">تنزيل لنظام Windows</a>
+    <button class="go" id="send" type="button" hidden>إرسال الرابط إلى حاسوبي</button>
+    <p class="small" id="sent" role="status" hidden>تم نسخ الرابط. أرسله إلى حاسوبك.</p>
+    <p class="small" id="phone" hidden>يعيش Deskfluff على الحاسوب، لا على الهاتف. افتح الرابط هناك.</p>
+    <p class="small">تنزيل مجاني · macOS 14 أو أحدث، شريحة Apple وIntel · Windows 11<br><a href="#installing">التثبيت في ثلاث خطوات قصيرة</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
-      <img class="film" src="media/demo.gif" width="960" height="480" alt="ثعلب من البكسل يجلس على نافذة. يكتب بينما يعمل الذكاء الاصطناعي، ويرفع كفه حين يحتاج إلى جواب، ويقفز حين تنتهي المهمة، ويرمي ملفًا كطائرة ورقية، ويصيبه الدوار إذا دار كثيرًا. ثم تلوّح الحيوانات الستة.">
+      <img class="film" src="media/demo.gif" fetchpriority="high" width="960" height="480" alt="ثعلب من البكسل يجلس على نافذة. يكتب بينما يعمل الذكاء الاصطناعي، ويرفع كفه حين يحتاج إلى جواب، ويقفز حين تنتهي المهمة، ويرمي ملفًا كطائرة ورقية، ويصيبه الدوار إذا دار كثيرًا. ثم تلوّح الحيوانات الستة.">
     </picture>
   </section>
 
@@ -167,11 +173,11 @@
   <section>
     <h2>له حياته الخاصة</h2>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="قط يمشي على حافة نافذة"></picture><figcaption><b>يمشي على نوافذك</b><br>ويجلس على Dock</figcaption></figure>
+      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="قط يمشي على حافة نافذة"></picture><figcaption><b>يمشي على نوافذك</b><br>ويجلس على Dock أو شريط المهام</figcaption></figure>
       <figure><picture><source srcset="../media/dangle-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dangle.gif" width="480" height="320" loading="lazy" alt="ثعلب يتدلى من ذيله رأسًا على عقب ويتأرجح"></picture><figcaption><b>يتدلى</b><br>مما تمسكه: الأذن أو الكف أو الذيل</figcaption></figure>
       <figure><picture><source srcset="../media/dizzy-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dizzy.gif" width="480" height="320" loading="lazy" alt="كلب في عينيه دوائر وحول رأسه نجوم"></picture><figcaption><b>يصيبه الدوار</b><br>إذا هززته أكثر من اللازم</figcaption></figure>
       <figure><picture><source srcset="../media/plane-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/plane.gif" width="480" height="320" loading="lazy" alt="أرنب يرمي طائرة ورقية"></picture><figcaption><b>يحمل ملفاتك</b> <span class="plus">Plus</span><br>أفلت ملفًا فوقه فيطير إلى المحادثة المفتوحة. أما الإرسال فيبقى لك.</figcaption></figure>
-      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="باندا بنظارة تقرأ بجانب شمعة تذوب"></picture><figcaption><b>يركّز معك</b><br>مؤقت Pomodoro بجانب شمعة تذوب</figcaption></figure>
+      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="باندا بنظارة تقرأ بجانب شمعة تذوب"></picture><figcaption><b>يركّز معك</b><br>مؤقت تركيز بجانب شمعة تذوب</figcaption></figure>
       <figure><picture><source srcset="../media/treasure-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/treasure.gif" width="480" height="320" loading="lazy" alt="فقمة تنظر إلى نجمة وجدتها"></picture><figcaption><b>يجد الكنوز</b><br>كنز لكل مهمة منتهية</figcaption></figure>
     </div>
   </section>
@@ -197,7 +203,7 @@
     <h2>مجاني، وPlus بسعر 4.99 دولار</h2>
     <div class="two">
       <div><h3>مجاني، بلا حد زمني</h3><p>الثعلب والقط، وحالة كل أدوات الذكاء الاصطناعي لديك، والمشي على النوافذ، والدفتر، وجولات التركيز، وثلاثة أزياء.</p></div>
-      <div><h3>Plus، تدفع مرة واحدة</h3><p>بقية الحيوانات وكل ما سيأتي لاحقًا، واسم من اختيارك لكل واحد منها، وثلاثة ألوان إضافية لكل حيوان، وستة أزياء إضافية، وإفلات الملفات في المحادثة، ويوميات الأسبوع مع صورة للمشاركة. يعمل المفتاح الواحد على جهازي Mac لك. بلا اشتراك.</p></div>
+      <div><h3>Plus، تدفع مرة واحدة</h3><p>بقية الحيوانات وكل ما سيأتي لاحقًا، واسم من اختيارك لكل واحد منها، وثلاثة ألوان إضافية لكل حيوان، وستة أزياء إضافية، وإفلات الملفات في المحادثة، ويوميات الأسبوع مع صورة للمشاركة. يعمل المفتاح الواحد على حاسوبين لك، Mac أو Windows. بلا اشتراك.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="الحيوانات الستة بأربعة ألوان لكل منها، وتحتها الأزياء التسعة">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="أزياء لرأس السنة والربيع والصيف والهالوين، وبجانب الحيوانات شجرة صغيرة وزهور توليب وكرة شاطئ وفانوس">
@@ -209,6 +215,8 @@
   <section class="box" id="installing">
     <h2>التثبيت في ثلاث خطوات</h2>
     <p class="started" id="started" role="status" hidden><b>بدأ التنزيل.</b> وهذا ما يأتي بعده:</p>
+    <div id="on-mac">
+    <h3>على Mac</h3>
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
@@ -237,16 +245,36 @@
         </div>
       </li>
     </ol>
-    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="الصفحة الأولى في Deskfluff: ستة حيوانات للاختيار، وتحتها أدوات الذكاء الاصطناعي التي يمكن ربطها"><figcaption><b>هذا كل شيء.</b> اختر حيوانك، فينتقل للعيش معك.</figcaption></figure>
     <p class="after">لا ترى <b>فتح على أية حال</b>؟ يبقى الزر نحو ساعة بعد أن يوقف macOS التطبيق. افتح Deskfluff مرة أخرى واضغط <b>تم</b> فيعود.</p>
     <p class="after">لماذا هذا التحذير؟ لا تفحص Apple إلا تطبيقات من يدفعون لبرنامج المطورين، وDeskfluff ليس فيه بعد. <a href="https://support.apple.com/ar-ae/102445">تشرح Apple ذلك هنا</a>. وتعرض <a href="https://github.com/demirbase/deskfluff/releases/latest">صفحة التنزيل</a> أيضًا رمز تحقق لتقارن به الملف.</p>
+    </div>
+    <div id="on-windows">
+    <h3>على Windows</h3>
+    <ol class="steps row3">
+      <li>
+        <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>افتح الملف الذي نزّلته.</b> إذا أوقفه متصفحك لأنه لا يعرفه بعد، فاختر الاحتفاظ به.</p>
+      </li>
+      <li>
+        <div class="mock blue" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="more"><span class="name">مزيد من المعلومات</span></span><span class="key yes">التشغيل على أي حال</span></div>
+        <p><b>سيوقفه Windows مرة واحدة.</b> يقول إنه حمى حاسوبك. هذا متوقع. اضغط <b>مزيد من المعلومات</b>، ثم <b>التشغيل على أي حال</b>.</p>
+      </li>
+      <li>
+        <div class="mock" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="key yes">تثبيت</span></div>
+        <p><b>اضغط تثبيت.</b> يستقر Deskfluff بين برامجك الخاصة، دون حاجة إلى مسؤول، ثم يظهر.</p>
+      </li>
+    </ol>
+    <p class="after">لا ترى <b>التشغيل على أي حال</b>؟ إذن فميزة Smart App Control مفعّلة. إنها توقف كل برنامج لا يعرفه Windows بعد، ولا يستطيع Deskfluff أن يعمل هناك. أبقها مفعّلة رغم ذلك.</p>
+    <p class="after">لماذا هذا التحذير؟ يثق Windows بالبرامج التي فتحها كثيرون من قبل، وبتلك التي يدفع صانعوها مقابل توقيع. وDeskfluff جديد هناك. وتعرض <a href="https://github.com/demirbase/deskfluff/releases/latest">صفحة التنزيل</a> أيضًا رمز تحقق لتقارن به الملف.</p>
+    </div>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="الصفحة الأولى في Deskfluff: ستة حيوانات للاختيار، وتحتها أدوات الذكاء الاصطناعي التي يمكن ربطها"><figcaption><b>هذا كل شيء.</b> اختر حيوانك، فينتقل للعيش معك.</figcaption></figure>
   </section>
 
   <section class="box" id="questions">
     <h2>أسئلة</h2>
-    <details open><summary>هل يقرأ محادثاتي؟</summary><p>ينظر في ملفات على جهاز Mac ليعرف هل يعمل ذكاؤك الاصطناعي، ولا يحتفظ بشيء من النص. لا حساب ولا تتبّع. يستخدم Deskfluff الإنترنت لأمرين فقط: مرة في اليوم يسأل GitHub هل توجد نسخة جديدة، ويمكنك إيقاف ذلك، وإذا استخدمت مفتاح Plus يرسل المفتاح ونوع الجهاز ورقمًا مموّهًا له. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">صفحة الخصوصية</a> تسرد كل ما ينظر إليه.</p></details>
+    <details open><summary>هل يقرأ محادثاتي؟</summary><p>ينظر في ملفات على حاسوبك ليعرف هل يعمل ذكاؤك الاصطناعي، ولا يحتفظ بشيء من النص. لا حساب ولا تتبّع. يستخدم Deskfluff الإنترنت لأمرين فقط: مرة في اليوم يسأل GitHub هل توجد نسخة جديدة، ويمكنك إيقاف ذلك، وإذا استخدمت مفتاح Plus يرسل المفتاح ونوع الجهاز ورقمًا مموّهًا له. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">صفحة الخصوصية</a> تسرد كل ما ينظر إليه.</p></details>
     <details><summary>هل يعمل بدون ذكاء اصطناعي؟</summary><p>نعم. يتجول ويؤنسك ويشغّل مؤقت التركيز. وإن أردته فقط أثناء فتح ذكائك الاصطناعي، فاختر ذلك في الإعدادات.</p></details>
-    <details><summary>كيف أشتري Plus؟</summary><p>انقر على Deskfluff بالزر الأيمن واختر Deskfluff Plus. تبيع Polar المفتاح في متصفحك؛ الصقه مرة واحدة في Deskfluff فيُفتح Plus. يمكنك إزالته من جهاز Mac واستخدامه على آخر.</p></details>
+    <details><summary>كيف أشتري Plus؟</summary><p>انقر على Deskfluff بالزر الأيمن واختر Deskfluff Plus. تبيع Polar المفتاح في متصفحك؛ الصقه مرة واحدة في Deskfluff فيُفتح Plus. يمكنك إزالته من حاسوب واستخدامه على آخر. ما تشتريه هو ترخيص لاستخدام Plus وليس البرنامج نفسه: <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">هذه شروطه</a>. البائع هو Polar Software, Inc. في الولايات المتحدة. يحتاج Plus إلى الإنترنت من حين لآخر: بعد 30 يومًا من دونه يُغلق حتى تتصل من جديد.</p></details>
     <details><summary>أي لغات يتكلم؟</summary><p>الإنجليزية والألمانية والإسبانية والفرنسية والإندونيسية والبرتغالية والتركية والروسية والعربية والهندية والصينية واليابانية.</p></details>
     <details><summary>شيء ما لا يعمل، أو لدي فكرة</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">اكتب لي على GitHub</a>. ما تكتبه هناك يراه الجميع، فلا تذكر شيئًا شخصيًا. إذا كان الأمر عن دفعة، أو لا تريد أن يقرأه الجميع، فاكتب إلى <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
@@ -255,17 +283,20 @@
   <p class="star">هل أعجبك Deskfluff؟ <a href="https://github.com/demirbase/deskfluff">نجمة على GitHub</a> تساعد الآخرين على العثور عليه.</p>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff على GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">الخصوصية</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">الترخيص</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">الإبلاغ عن مشكلة</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
   <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
-  <p>Deskfluff مشروع مستقل. لم تصنعه ولا تدعمه Anthropic أو OpenAI أو Google أو Apple أو غيرها من الشركات المذكورة هنا. تُذكر أسماؤها فقط لبيان ما يعمل معه.</p>
+  <p>Deskfluff مشروع مستقل. لم تصنعه ولا تدعمه Anthropic أو OpenAI أو Google أو Apple أو Microsoft أو غيرها من الشركات المذكورة هنا. تُذكر أسماؤها فقط لبيان ما يعمل معه. Mac وmacOS وFinder علامات تجارية لشركة Apple Inc. مسجلة في الولايات المتحدة ودول ومناطق أخرى. Microsoft وWindows علامتان تجاريتان لمجموعة شركات Microsoft.</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// Nothing here is sent anywhere. It puts the visitor's own system first, leads to the steps after the download, offers the way to the setting on a Mac and the way to the computer on a phone,
 // says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
   var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
-  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform), win = /Win/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
 
+  // The two messages wait outside the page: a screen reader says only what is put into a box that was already there
+  var words = {}; ["sent", "started"].forEach(function (id) { words[id] = by(id).innerHTML; by(id).innerHTML = ""; by(id).hidden = false; });
+  function tell(id) { by(id).innerHTML = words[id]; }
   // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
   var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
   each(".lang a", function (a) { pages[code(a.lang)] = a; });
@@ -277,12 +308,17 @@
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
   if (mac && !touch) by("shortcut").hidden = false;
-  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+  // Both downloads and both ways to install are always there; the visitor's own system comes first
+  var first = function (a, b) { b.parentNode.insertBefore(a, b); };
+  if (win) { first(by("win"), by("get")); first(by("on-windows"), by("on-mac")); by("get").classList.add("other"); }
+  if (mac) by("win").classList.add("other");
+  each('a[href$=".dmg"], a[href$=".exe"]', function (a) { a.addEventListener("click", function () { setTimeout(function () {
+    first(by(a.id === "win" ? "on-windows" : "on-mac"), by(a.id === "win" ? "on-mac" : "on-windows")); tell("started"); by("installing").scrollIntoView(); }, 400); }); });
 
   // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
   if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
-    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
-    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { tell("sent"); }, function () {}); };
+    by("get").hidden = by("win").hidden = true; by("send").hidden = by("phone").hidden = false;
     by("send").addEventListener("click", function () {
       if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
     });

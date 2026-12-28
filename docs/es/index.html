@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deskfluff: una mascota de escritorio para Mac que vigila tu IA</title>
-<meta name="description" content="Una mascota de escritorio en pixel art para macOS. Te muestra cuándo Claude, ChatGPT, Gemini, Cursor u otra IA está trabajando y cuándo ha terminado. Descarga gratis.">
+<title>Deskfluff: una mascota de escritorio para Mac y Windows que vigila tu IA</title>
+<meta name="description" content="Una mascota de escritorio en pixel art para Mac y Windows. Te muestra cuándo Claude, ChatGPT, Gemini, Cursor u otra IA está trabajando y cuándo ha terminado. Descarga gratis.">
 <link rel="canonical" href="https://demirbase.github.io/deskfluff/es/">
 <link rel="alternate" hreflang="en" href="https://demirbase.github.io/deskfluff/">
 <link rel="alternate" hreflang="de" href="https://demirbase.github.io/deskfluff/de/">
@@ -23,8 +23,9 @@
 <link rel="apple-touch-icon" href="../media/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskfluff">
-<meta property="og:title" content="Deskfluff: una mascota de escritorio para Mac que vigila tu IA">
-<meta property="og:description" content="Un animal en pixel art que vive en tu Mac y te avisa cuando tu IA ha terminado.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Deskfluff: una mascota de escritorio para Mac y Windows que vigila tu IA">
+<meta property="og:description" content="Un animal en pixel art que vive en tu escritorio y te avisa cuando tu IA ha terminado.">
 <meta property="og:url" content="https://demirbase.github.io/deskfluff/es/">
 <meta property="og:image" content="https://demirbase.github.io/deskfluff/es/media/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -36,13 +37,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Deskfluff",
-  "description": "Una mascota de escritorio en pixel art para macOS que muestra si Claude, ChatGPT, Gemini, Cursor y otras herramientas de IA están trabajando o han terminado.",
+  "description": "Una mascota de escritorio en pixel art para Mac y Windows que muestra si Claude, ChatGPT, Gemini, Cursor y otras herramientas de IA están trabajando o han terminado.",
   "applicationCategory": "DesktopEnhancementApplication",
-  "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.2",
+  "operatingSystem": "macOS 14 or later, Windows 11",
+  "softwareVersion": "1.3",
   "url": "https://demirbase.github.io/deskfluff/es/",
   "image": "https://demirbase.github.io/deskfluff/es/media/social-preview.png",
-  "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
   "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
@@ -81,16 +82,17 @@
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
   .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
-  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 9px 20px; }
   button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+  .other { background: var(--card); }      /* the download for the system that this visitor doesn't have */
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
-  .small { font-size: .85rem; color: #46535b; }
+  .small { font-size: .85rem; color: #46535b; } .hero .small { max-width: none; } .hero .small a { color: var(--ink); }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .three { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px 36px; }
   .two p { margin: 0; }
   figure { margin: 0; } figure img { width: 100%; }
   figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; text-align: center; }
@@ -101,6 +103,7 @@
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
   /* The same three steps as in the window of the disk image, with the windows of macOS in small */
   .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .row3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
@@ -115,7 +118,9 @@
   .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
   .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
   .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
-  .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
+  #on-mac, #on-windows { display: flow-root; } #on-mac h3, #on-windows h3 { font-size: 1.15rem; margin: 28px 0 0; } #on-windows + #on-mac, #on-mac + #on-windows { margin-top: 48px; border-top: 2px solid #ead9c4; }
+  .blue { background: #2f6fb5; } .blue .bar { background: #a9c6e6; } .more { color: #fff; text-decoration: underline; }
+  .started { background: var(--button); padding: 10px 14px; } [role=status]:empty { margin: 0; padding: 0; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
   footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; } .star { font-size: 1rem; color: var(--ink); }
@@ -127,16 +132,17 @@
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
-    <h1>Una mascota para tu Mac que vigila tu IA</h1>
+    <h1>Una mascota de escritorio que vigila tu IA</h1>
     <p>Teclea mientras Claude, ChatGPT, Gemini, Cursor o Copilot trabaja, te avisa cuando la tarea está lista y el resto del tiempo dormita sobre tus ventanas.</p>
     <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Descargar para Mac</a>
-    <button class="go" id="send" type="button" hidden>Enviar el enlace a mi Mac</button>
-    <p class="small" id="sent" role="status" hidden>El enlace está copiado. Envíalo a tu Mac.</p>
-    <p class="small" id="phone" hidden>Deskfluff vive en un Mac, no en el teléfono. Abre el enlace allí.</p>
-    <p class="small">Descarga gratis · macOS 14 o posterior · chip de Apple e Intel<br><a href="#installing">Se instala en tres pasos cortos</a></p>
+    <a class="go" id="win" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">Descargar para Windows</a>
+    <button class="go" id="send" type="button" hidden>Enviar el enlace a mi ordenador</button>
+    <p class="small" id="sent" role="status" hidden>El enlace está copiado. Envíalo a tu ordenador.</p>
+    <p class="small" id="phone" hidden>Deskfluff vive en un ordenador, no en el teléfono. Abre el enlace allí.</p>
+    <p class="small">Descarga gratis · macOS 14 o posterior, chip de Apple e Intel · Windows 11<br><a href="#installing">Se instala en tres pasos cortos</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
-      <img class="film" src="media/demo.gif" width="960" height="480" alt="Un zorro de píxeles está sentado en una ventana. Teclea mientras la IA trabaja, levanta la pata cuando necesita una respuesta, salta cuando la tarea está lista, lanza un archivo como avión de papel y se marea si lo haces girar. Después saludan los seis animales.">
+      <img class="film" src="media/demo.gif" fetchpriority="high" width="960" height="480" alt="Un zorro de píxeles está sentado en una ventana. Teclea mientras la IA trabaja, levanta la pata cuando necesita una respuesta, salta cuando la tarea está lista, lanza un archivo como avión de papel y se marea si lo haces girar. Después saludan los seis animales.">
     </picture>
   </section>
 
@@ -167,11 +173,11 @@
   <section>
     <h2>Tiene vida propia</h2>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="Un gato camina por el borde de una ventana"></picture><figcaption><b>Camina por tus ventanas</b><br>y se sienta en el Dock</figcaption></figure>
+      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="Un gato camina por el borde de una ventana"></picture><figcaption><b>Camina por tus ventanas</b><br>y se sienta en el Dock o en la barra de tareas</figcaption></figure>
       <figure><picture><source srcset="../media/dangle-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dangle.gif" width="480" height="320" loading="lazy" alt="Un zorro cuelga boca abajo de la cola y se balancea"></picture><figcaption><b>Se queda colgando</b><br>de donde lo agarres: oreja, pata o cola</figcaption></figure>
       <figure><picture><source srcset="../media/dizzy-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dizzy.gif" width="480" height="320" loading="lazy" alt="Un perro con espirales en los ojos y estrellas alrededor de la cabeza"></picture><figcaption><b>Se marea</b><br>si le das demasiadas vueltas</figcaption></figure>
       <figure><picture><source srcset="../media/plane-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/plane.gif" width="480" height="320" loading="lazy" alt="Un conejo lanza un avión de papel"></picture><figcaption><b>Lleva tus archivos</b> <span class="plus">Plus</span><br>Suelta uno encima y volará al chat abierto. Enviarlo depende de ti.</figcaption></figure>
-      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="Un panda con gafas lee junto a una vela que se derrite"></picture><figcaption><b>Se concentra contigo</b><br>Un temporizador Pomodoro junto a una vela que se derrite</figcaption></figure>
+      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="Un panda con gafas lee junto a una vela que se derrite"></picture><figcaption><b>Se concentra contigo</b><br>Un temporizador de concentración junto a una vela que se derrite</figcaption></figure>
       <figure><picture><source srcset="../media/treasure-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/treasure.gif" width="480" height="320" loading="lazy" alt="Una foca mira una estrella que ha encontrado"></picture><figcaption><b>Encuentra tesoros</b><br>Uno por cada tarea terminada</figcaption></figure>
     </div>
   </section>
@@ -197,7 +203,7 @@
     <h2>Gratis, y Plus por 4,99 $</h2>
     <div class="two">
       <div><h3>Gratis, sin límite de tiempo</h3><p>El zorro y el gato, el estado de todas tus herramientas de IA, los paseos por las ventanas, el cuaderno, las rondas de concentración y tres prendas.</p></div>
-      <div><h3>Plus, un solo pago</h3><p>Los demás animales y los que vengan después, un nombre elegido por ti para cada uno, tres colores más para cada animal, seis prendas más, soltar archivos en el chat y el diario semanal con una imagen para compartir. Una clave funciona en 2 de tus Mac. Sin suscripción.</p></div>
+      <div><h3>Plus, un solo pago</h3><p>Los demás animales y los que vengan después, un nombre elegido por ti para cada uno, tres colores más para cada animal, seis prendas más, soltar archivos en el chat y el diario semanal con una imagen para compartir. Una clave funciona en 2 de tus ordenadores, Mac o Windows. Sin suscripción.</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="Los seis animales en cuatro colores cada uno y, debajo, las nueve prendas">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="Prendas para Año Nuevo, primavera, verano y Halloween, con un arbolito, tulipanes, una pelota de playa y un farol al lado de los animales">
@@ -209,6 +215,8 @@
   <section class="box" id="installing">
     <h2>Instalación en tres pasos</h2>
     <p class="started" id="started" role="status" hidden><b>La descarga ha empezado.</b> Esto es lo que sigue:</p>
+    <div id="on-mac">
+    <h3>En un Mac</h3>
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
@@ -237,16 +245,36 @@
         </div>
       </li>
     </ol>
-    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="La primera página de Deskfluff: seis animales para elegir y, debajo, las herramientas de IA que se pueden conectar"><figcaption><b>Eso es todo.</b> Elige tu animal y se muda contigo.</figcaption></figure>
     <p class="after">¿No aparece <b>Abrir igualmente</b>? Se queda ahí más o menos una hora después de que macOS detenga la app. Abre Deskfluff otra vez, pulsa <b>Aceptar</b> y volverá a estar.</p>
     <p class="after">¿Por qué sale el aviso? Apple solo comprueba las apps de quienes pagan su programa de desarrolladores, y Deskfluff todavía no está en él. <a href="https://support.apple.com/es-es/102445">Apple lo explica aquí</a>. <a href="https://github.com/demirbase/deskfluff/releases/latest">La página de descarga</a> muestra también una suma de verificación para que puedas comparar el archivo.</p>
+    </div>
+    <div id="on-windows">
+    <h3>En Windows</h3>
+    <ol class="steps row3">
+      <li>
+        <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>Abre el archivo que has descargado.</b> Si tu navegador lo retiene porque aún no lo conoce, elige conservarlo.</p>
+      </li>
+      <li>
+        <div class="mock blue" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="more"><span class="name">Más información</span></span><span class="key yes">Ejecutar de todas formas</span></div>
+        <p><b>Windows lo detendrá una vez.</b> Dice que ha protegido tu PC. Es lo esperado. Pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
+      </li>
+      <li>
+        <div class="mock" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="key yes">Instalar</span></div>
+        <p><b>Pulsa Instalar.</b> Deskfluff se guarda entre tus propios programas, sin administrador, y aparece.</p>
+      </li>
+    </ol>
+    <p class="after">¿No aparece <b>Ejecutar de todas formas</b>? Entonces Smart App Control está activado. Detiene todos los programas que Windows aún no conoce, y Deskfluff no puede abrirse ahí. Aun así, déjalo activado, por favor.</p>
+    <p class="after">¿Por qué sale el aviso? Windows confía en los programas que ya ha abierto mucha gente y en los de quienes pagan por una firma. Deskfluff es nuevo ahí. <a href="https://github.com/demirbase/deskfluff/releases/latest">La página de descarga</a> muestra también una suma de verificación para que puedas comparar el archivo.</p>
+    </div>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="La primera página de Deskfluff: seis animales para elegir y, debajo, las herramientas de IA que se pueden conectar"><figcaption><b>Eso es todo.</b> Elige tu animal y se muda contigo.</figcaption></figure>
   </section>
 
   <section class="box" id="questions">
     <h2>Preguntas</h2>
-    <details open><summary>¿Lee mis chats?</summary><p>Mira archivos de tu Mac para saber si tu IA está trabajando y no guarda nada del texto. No hay cuenta ni seguimiento. Deskfluff usa internet solo para dos cosas: una vez al día pregunta a GitHub si hay una versión nueva, algo que puedes desactivar, y si usas una clave de Plus, envía la clave, el modelo de Mac y un número codificado que le corresponde. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">La página de privacidad</a> enumera todo lo que mira.</p></details>
+    <details open><summary>¿Lee mis chats?</summary><p>Mira archivos de tu ordenador para saber si tu IA está trabajando y no guarda nada del texto. No hay cuenta ni seguimiento. Deskfluff usa internet solo para dos cosas: una vez al día pregunta a GitHub si hay una versión nueva, algo que puedes desactivar, y si usas una clave de Plus, envía la clave, el modelo del ordenador y un número codificado que le corresponde. <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">La página de privacidad</a> enumera todo lo que mira.</p></details>
     <details><summary>¿Funciona sin IA?</summary><p>Sí. Pasea, te hace compañía y lleva el temporizador de concentración. Si lo quieres solo mientras tu IA esté abierta, elígelo en los ajustes.</p></details>
-    <details><summary>¿Cómo compro Plus?</summary><p>Haz clic derecho en Deskfluff y elige Deskfluff Plus. La clave la vende Polar en tu navegador; pégala una vez en Deskfluff y se abre Plus. Puedes quitarla de un Mac y usarla en otro.</p></details>
+    <details><summary>¿Cómo compro Plus?</summary><p>Haz clic derecho en Deskfluff y elige Deskfluff Plus. La clave la vende Polar en tu navegador; pégala una vez en Deskfluff y se abre Plus. Puedes quitarla de un ordenador y usarla en otro. Compras una licencia para usar Plus, no el programa: <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">estas son sus condiciones</a>. El vendedor es Polar Software, Inc., en Estados Unidos. Plus necesita internet de vez en cuando: tras 30 días sin conexión se cierra hasta que vuelvas a conectarte.</p></details>
     <details><summary>¿Qué idiomas habla?</summary><p>Inglés, alemán, español, francés, indonesio, portugués, turco, ruso, árabe, hindi, chino y japonés.</p></details>
     <details><summary>Algo no funciona, o tengo una idea</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">Escríbeme en GitHub</a>. Lo que escribas allí es público, así que no pongas nada personal. Si se trata de un pago o no quieres que lo lea todo el mundo, escribe a <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a>.</p></details>
   </section>
@@ -255,17 +283,20 @@
   <p class="star">¿Te gusta Deskfluff? <a href="https://github.com/demirbase/deskfluff">Una estrella en GitHub</a> ayuda a que otras personas lo encuentren.</p>
   <p><a href="https://github.com/demirbase/deskfluff">Deskfluff en GitHub</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">Privacidad</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">Licencia</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">Informar de un problema</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
   <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
-  <p>Deskfluff es un proyecto independiente. No está hecho ni respaldado por Anthropic, OpenAI, Google, Apple ni los demás fabricantes que se nombran aquí. Sus nombres aparecen solo para decir con qué funciona.</p>
+  <p>Deskfluff es un proyecto independiente. No está hecho ni respaldado por Anthropic, OpenAI, Google, Apple, Microsoft ni los demás fabricantes que se nombran aquí. Sus nombres aparecen solo para decir con qué funciona. Mac, macOS y Finder son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. Microsoft y Windows son marcas comerciales del grupo de empresas Microsoft.</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// Nothing here is sent anywhere. It puts the visitor's own system first, leads to the steps after the download, offers the way to the setting on a Mac and the way to the computer on a phone,
 // says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
   var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
-  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform), win = /Win/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
 
+  // The two messages wait outside the page: a screen reader says only what is put into a box that was already there
+  var words = {}; ["sent", "started"].forEach(function (id) { words[id] = by(id).innerHTML; by(id).innerHTML = ""; by(id).hidden = false; });
+  function tell(id) { by(id).innerHTML = words[id]; }
   // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
   var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
   each(".lang a", function (a) { pages[code(a.lang)] = a; });
@@ -277,12 +308,17 @@
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
   if (mac && !touch) by("shortcut").hidden = false;
-  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+  // Both downloads and both ways to install are always there; the visitor's own system comes first
+  var first = function (a, b) { b.parentNode.insertBefore(a, b); };
+  if (win) { first(by("win"), by("get")); first(by("on-windows"), by("on-mac")); by("get").classList.add("other"); }
+  if (mac) by("win").classList.add("other");
+  each('a[href$=".dmg"], a[href$=".exe"]', function (a) { a.addEventListener("click", function () { setTimeout(function () {
+    first(by(a.id === "win" ? "on-windows" : "on-mac"), by(a.id === "win" ? "on-mac" : "on-windows")); tell("started"); by("installing").scrollIntoView(); }, 400); }); });
 
   // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
   if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
-    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
-    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { tell("sent"); }, function () {}); };
+    by("get").hidden = by("win").hidden = true; by("send").hidden = by("phone").hidden = false;
     by("send").addEventListener("click", function () {
       if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
     });

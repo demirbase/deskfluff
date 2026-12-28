@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deskfluff：AI を見守る Mac のデスクトップペット</title>
-<meta name="description" content="macOS で暮らすドット絵のデスクトップペット。Claude、ChatGPT、Gemini、Cursor などの AI が作業中か、終わったかを見せてくれます。無料ダウンロード。">
+<title>Deskfluff：AI を見守る Mac と Windows のデスクトップペット</title>
+<meta name="description" content="Mac と Windows で暮らすドット絵のデスクトップペット。Claude、ChatGPT、Gemini、Cursor などの AI が作業中か、終わったかを見せてくれます。無料ダウンロード。">
 <link rel="canonical" href="https://demirbase.github.io/deskfluff/ja/">
 <link rel="alternate" hreflang="en" href="https://demirbase.github.io/deskfluff/">
 <link rel="alternate" hreflang="de" href="https://demirbase.github.io/deskfluff/de/">
@@ -23,8 +23,9 @@
 <link rel="apple-touch-icon" href="../media/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskfluff">
-<meta property="og:title" content="Deskfluff：AI を見守る Mac のデスクトップペット">
-<meta property="og:description" content="Mac に住み、AI の作業が終わると教えてくれるドット絵の動物です。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Deskfluff：AI を見守る Mac と Windows のデスクトップペット">
+<meta property="og:description" content="デスクトップに住み、AI の作業が終わると教えてくれるドット絵の動物です。">
 <meta property="og:url" content="https://demirbase.github.io/deskfluff/ja/">
 <meta property="og:image" content="https://demirbase.github.io/deskfluff/ja/media/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -36,13 +37,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Deskfluff",
-  "description": "Claude、ChatGPT、Gemini、Cursor などの AI ツールが作業中か、終わったかを見せてくれる、macOS のドット絵デスクトップペット。",
+  "description": "Claude、ChatGPT、Gemini、Cursor などの AI ツールが作業中か、終わったかを見せてくれる、Mac と Windows のドット絵デスクトップペット。",
   "applicationCategory": "DesktopEnhancementApplication",
-  "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.2",
+  "operatingSystem": "macOS 14 or later, Windows 11",
+  "softwareVersion": "1.3",
   "url": "https://demirbase.github.io/deskfluff/ja/",
   "image": "https://demirbase.github.io/deskfluff/ja/media/social-preview.png",
-  "downloadUrl": "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg",
+  "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
   "sameAs": ["https://www.instagram.com/deskfluff/", "https://www.tiktok.com/@deskfluff", "https://www.youtube.com/@deskfluff", "https://x.com/deskfluffapp", "https://bsky.app/profile/deskfluff.bsky.social"],
   "inLanguage": ["en", "de", "es", "fr", "id", "pt", "tr", "ru", "ar", "hi", "zh", "ja"],
   "offers": [
@@ -81,16 +82,17 @@
   @media (min-width: 1000px) { .film { image-rendering: pixelated; } }
   /* Buttons and boxes have the stepped corners of the app's own speech bubble */
   .go, .box, .end img { box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
-  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 4px 20px; }
+  .go { display: inline-block; background: var(--button); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 26px; margin: 12px 9px 20px; }
   button.go { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+  .other { background: var(--card); }      /* the download for the system that this visitor doesn't have */
   .go:hover { background: var(--ink); color: var(--paper); }
   .box { background: var(--card); padding: 28px; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 5px; }
-  .small { font-size: .85rem; color: #46535b; }
+  .small { font-size: .85rem; color: #46535b; } .hero .small { max-width: none; } .hero .small a { color: var(--ink); }
   .tiles { display: grid; gap: 28px 24px; margin-top: 24px; }
   .four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .three { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px 36px; }
   .two p { margin: 0; }
   figure { margin: 0; } figure img { width: 100%; }
   figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; text-align: center; }
@@ -101,6 +103,7 @@
   ol { padding-inline-start: 1.4em; margin: 0 0 8px; } li { margin-bottom: 8px; }
   /* The same three steps as in the window of the disk image, with the windows of macOS in small */
   .steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+  .row3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .steps .wide { grid-column: 1 / -1; } .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 28px; margin-top: 20px; }
   .steps li { counter-increment: step; margin: 0; } .steps p { margin: 0 0 12px; font-size: .95rem; }
   .steps li > p:first-of-type::before { content: counter(step); display: inline-block; background: var(--button); font-weight: 700; padding: 0 9px; margin-inline-end: 8px; }
@@ -115,7 +118,9 @@
   .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
   .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
   .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
-  .started { background: var(--button); padding: 10px 14px; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
+  #on-mac, #on-windows { display: flow-root; } #on-mac h3, #on-windows h3 { font-size: 1.15rem; margin: 28px 0 0; } #on-windows + #on-mac, #on-mac + #on-windows { margin-top: 48px; border-top: 2px solid #ead9c4; }
+  .blue { background: #2f6fb5; } .blue .bar { background: #a9c6e6; } .more { color: #fff; text-decoration: underline; }
+  .started { background: var(--button); padding: 10px 14px; } [role=status]:empty { margin: 0; padding: 0; } .little { font-size: .95rem; padding: 8px 16px; margin: 4px 4px 8px; }
   details { border-top: 2px solid #ead9c4; padding: 14px 0; } details:last-of-type { border-bottom: 2px solid #ead9c4; }
   summary { cursor: pointer; font-weight: 700; } details p, details ol { margin: 10px 0 0; }
   footer { padding-bottom: 48px; font-size: .85rem; color: #46535b; } footer a { color: var(--ink); } .social { margin: 0 0 16px; } .star { font-size: 1rem; color: var(--ink); }
@@ -127,16 +132,17 @@
 <main>
   <section class="hero">
     <p class="brand"><img src="../media/icon.png" width="44" height="44" alt=""> Deskfluff</p>
-    <h1>AI を見守る、Mac のペット</h1>
+    <h1>AI を見守るデスクトップペット</h1>
     <p>Claude、ChatGPT、Gemini、Cursor、Copilot が作業している間は一緒にキーボードを打ち、終わると教えてくれます。それ以外はウインドウの上でうたた寝しています。</p>
     <a class="go" id="get" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Mac 版をダウンロード</a>
-    <button class="go" id="send" type="button" hidden>リンクを自分の Mac に送る</button>
-    <p class="small" id="sent" role="status" hidden>リンクをコピーしました。Mac に送ってください。</p>
-    <p class="small" id="phone" hidden>Deskfluff がいるのはスマートフォンではなく Mac です。リンクは Mac で開いてください。</p>
-    <p class="small">無料ダウンロード · macOS 14 以降 · Apple チップと Intel<br><a href="#installing">インストールは短い3ステップ</a></p>
+    <a class="go" id="win" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">Windows 版をダウンロード</a>
+    <button class="go" id="send" type="button" hidden>リンクを自分のパソコンに送る</button>
+    <p class="small" id="sent" role="status" hidden>リンクをコピーしました。パソコンに送ってください。</p>
+    <p class="small" id="phone" hidden>Deskfluff がいるのはスマートフォンではなくパソコンです。リンクはパソコンで開いてください。</p>
+    <p class="small">無料ダウンロード · macOS 14 以降、Apple チップと Intel · Windows 11<br><a href="#installing">インストールは短い3ステップ</a></p>
     <picture>
       <source srcset="media/social-preview.png" media="(prefers-reduced-motion: reduce)">
-      <img class="film" src="media/demo.gif" width="960" height="480" alt="ドット絵のキツネがウインドウの上に座っています。AI の作業中はキーボードを打ち、返事が必要なときは手を上げ、終わると跳びはね、ファイルを紙飛行機にして飛ばし、振り回されると目を回します。最後に6匹みんなで手を振ります。">
+      <img class="film" src="media/demo.gif" fetchpriority="high" width="960" height="480" alt="ドット絵のキツネがウインドウの上に座っています。AI の作業中はキーボードを打ち、返事が必要なときは手を上げ、終わると跳びはね、ファイルを紙飛行機にして飛ばし、振り回されると目を回します。最後に6匹みんなで手を振ります。">
     </picture>
   </section>
 
@@ -167,11 +173,11 @@
   <section>
     <h2>自由気ままに暮らしています</h2>
     <div class="tiles three">
-      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="ウインドウのふちを歩くネコ"></picture><figcaption><b>ウインドウの上を歩く</b><br>Dock にも座ります</figcaption></figure>
+      <figure><picture><source srcset="../media/walk-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/walk.gif" width="480" height="320" loading="lazy" alt="ウインドウのふちを歩くネコ"></picture><figcaption><b>ウインドウの上を歩く</b><br>Dock やタスクバーにも座ります</figcaption></figure>
       <figure><picture><source srcset="../media/dangle-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dangle.gif" width="480" height="320" loading="lazy" alt="しっぽで逆さにぶら下がって揺れるキツネ"></picture><figcaption><b>ぶら下がる</b><br>つかんだところで：耳、手、しっぽ</figcaption></figure>
       <figure><picture><source srcset="../media/dizzy-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/dizzy.gif" width="480" height="320" loading="lazy" alt="目がぐるぐる回り、頭のまわりに星が飛ぶイヌ"></picture><figcaption><b>目を回す</b><br>振り回しすぎると</figcaption></figure>
       <figure><picture><source srcset="../media/plane-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/plane.gif" width="480" height="320" loading="lazy" alt="紙飛行機を飛ばすウサギ"></picture><figcaption><b>ファイルを運ぶ</b> <span class="plus">Plus</span><br>上に落とすと、開いているチャットへ飛んでいきます。送信するのはあなたです。</figcaption></figure>
-      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="溶けていくろうそくのそばで本を読む、めがねのパンダ"></picture><figcaption><b>一緒に集中</b><br>溶けていくろうそくとポモドーロタイマー</figcaption></figure>
+      <figure><picture><source srcset="../media/focus-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/focus.gif" width="480" height="320" loading="lazy" alt="溶けていくろうそくのそばで本を読む、めがねのパンダ"></picture><figcaption><b>一緒に集中</b><br>溶けていくろうそくと集中タイマー</figcaption></figure>
       <figure><picture><source srcset="../media/treasure-still.png" media="(prefers-reduced-motion: reduce)"><img src="../media/treasure.gif" width="480" height="320" loading="lazy" alt="見つけた星を見上げるアザラシ"></picture><figcaption><b>宝物を見つける</b><br>終わった仕事ごとに1つ</figcaption></figure>
     </div>
   </section>
@@ -197,7 +203,7 @@
     <h2>無料、Plus は 4.99 ドル</h2>
     <div class="two">
       <div><h3>無料、期限なし</h3><p>キツネとネコ、すべての AI ツールの状態、ウインドウの散歩、発見ノート、集中タイマー、衣装3つ。</p></div>
-      <div><h3>Plus、一度だけのお支払い</h3><p>ほかの動物とこれから来る動物、それぞれにあなたがつける名前、動物ごとにあと3色、あと6着の衣装、チャットへのファイルのドロップ、そして共有できる絵つきの週間日記。1つのキーで Mac 2台まで使えます。サブスクリプションはありません。</p></div>
+      <div><h3>Plus、一度だけのお支払い</h3><p>ほかの動物とこれから来る動物、それぞれにあなたがつける名前、動物ごとにあと3色、あと6着の衣装、チャットへのファイルのドロップ、そして共有できる絵つきの週間日記。1つのキーで、Mac でも Windows でもパソコン2台まで使えます。サブスクリプションはありません。</p></div>
     </div>
     <img class="closet" src="../media/closet.png" width="1200" height="912" loading="lazy" alt="6匹それぞれの4色と、その下に9つの衣装">
     <img class="closet" src="../media/seasons.png" width="1200" height="474" loading="lazy" alt="お正月、春、夏、ハロウィンの衣装と、動物のそばの小さなツリー、チューリップ、ビーチボール、ランタン">
@@ -209,6 +215,8 @@
   <section class="box" id="installing">
     <h2>3ステップでインストール</h2>
     <p class="started" id="started" role="status" hidden><b>ダウンロードが始まりました。</b>次はこうします：</p>
+    <div id="on-mac">
+    <h3>Mac の場合</h3>
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
@@ -237,16 +245,36 @@
         </div>
       </li>
     </ol>
-    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Deskfluff の最初のページ：選べる6匹の動物と、その下に接続できる AI ツール"><figcaption><b>これで完了です。</b>動物を選ぶと、あなたの Mac に引っ越してきます。</figcaption></figure>
     <p class="after"><b>「このまま開く」</b>が見つかりませんか？このボタンは macOS がアプリを止めてから約1時間表示されます。Deskfluff をもう一度開いて<b>「完了」</b>を押すと、また現れます。</p>
     <p class="after">なぜ警告が出るのでしょうか？Apple が確認するのは、有料の開発者プログラムに入っている人のアプリだけで、Deskfluff はまだ入っていません。<a href="https://support.apple.com/ja-jp/102445">Apple の説明はこちら</a>。<a href="https://github.com/demirbase/deskfluff/releases/latest">ダウンロードページ</a>には、ファイルを照合できるチェックサムもあります。</p>
+    </div>
+    <div id="on-windows">
+    <h3>Windows の場合</h3>
+    <ol class="steps row3">
+      <li>
+        <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
+        <p><b>ダウンロードしたファイルを開きます。</b>ブラウザがまだ知らないファイルとして止めたら、保存するほうを選んでください。</p>
+      </li>
+      <li>
+        <div class="mock blue" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="more"><span class="name">詳細情報</span></span><span class="key yes">実行</span></div>
+        <p><b>Windows が一度だけ止めます。</b>PC を保護したと表示されますが、想定どおりです。<b>「詳細情報」</b>を押してから<b>「実行」</b>を押します。</p>
+      </li>
+      <li>
+        <div class="mock" aria-hidden="true"><span class="bar"></span><span class="bar short"></span><span class="key yes">インストール</span></div>
+        <p><b>「インストール」を押します。</b>Deskfluff は自分用のプログラムとして入り、管理者の許可はいりません。すぐに姿を見せます。</p>
+      </li>
+    </ol>
+    <p class="after"><b>「実行」</b>が見つかりませんか？それはスマート アプリ コントロールがオンになっているからです。Windows がまだ知らないプログラムはすべて止められ、Deskfluff も起動できません。それでもオンのままにしておいてください。</p>
+    <p class="after">なぜ警告が出るのでしょうか？Windows が信頼するのは、すでに多くの人が開いたプログラムと、作者が署名にお金を払っているプログラムです。Deskfluff はまだ新顔です。<a href="https://github.com/demirbase/deskfluff/releases/latest">ダウンロードページ</a>には、ファイルを照合できるチェックサムもあります。</p>
+    </div>
+    <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Deskfluff の最初のページ：選べる6匹の動物と、その下に接続できる AI ツール"><figcaption><b>これで完了です。</b>動物を選ぶと、あなたのパソコンに引っ越してきます。</figcaption></figure>
   </section>
 
   <section class="box" id="questions">
     <h2>よくある質問</h2>
-    <details open><summary>チャットを読みますか？</summary><p>AI が作業中かどうかを知るために Mac の中のファイルを見ますが、文章は一切残しません。アカウントも追跡もありません。Deskfluff がインターネットを使うのは2つの場合だけです。1日に1回、新しいバージョンがあるかを GitHub に確かめます(オフにできます)。Plus のキーを使うときは、キー、Mac の機種、元に戻せない形にした番号を送ります。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシーのページ</a>に、見るものをすべて載せています。</p></details>
+    <details open><summary>チャットを読みますか？</summary><p>AI が作業中かどうかを知るために パソコンの中のファイルを見ますが、文章は一切残しません。アカウントも追跡もありません。Deskfluff がインターネットを使うのは2つの場合だけです。1日に1回、新しいバージョンがあるかを GitHub に確かめます(オフにできます)。Plus のキーを使うときは、キー、パソコンの機種、元に戻せない形にした番号を送ります。<a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシーのページ</a>に、見るものをすべて載せています。</p></details>
     <details><summary>AI がなくても使えますか？</summary><p>はい。歩き回り、そばにいて、集中タイマーも動かします。AI を開いている間だけいてほしいときは、設定で選べます。</p></details>
-    <details><summary>Plus はどうやって買いますか？</summary><p>Deskfluff を右クリックして Deskfluff Plus を選びます。キーはブラウザで Polar が販売しています。Deskfluff に一度貼り付ければ、Plus が使えます。1台の Mac から外して、別の Mac で使うこともできます。</p></details>
+    <details><summary>Plus はどうやって買いますか？</summary><p>Deskfluff を右クリックして Deskfluff Plus を選びます。キーはブラウザで Polar が販売しています。Deskfluff に一度貼り付ければ、Plus が使えます。1台のパソコンから外して、別のパソコンで使うこともできます。 購入するのは Plus を使うライセンスで、プログラムそのものではありません。<a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">条件はこちら</a>です。販売元はアメリカの Polar Software, Inc. です。Plus はときどきインターネットが必要です。30日間つながらないと閉じ、またオンラインになると開きます。</p></details>
     <details><summary>何語を話しますか？</summary><p>英語、ドイツ語、スペイン語、フランス語、インドネシア語、ポルトガル語、トルコ語、ロシア語、アラビア語、ヒンディー語、中国語、日本語です。</p></details>
     <details><summary>うまく動かない、またはアイデアがある</summary><p><a href="https://github.com/demirbase/deskfluff/issues/new/choose">GitHub に書いてください</a>。そこに書いた内容は公開されるので、個人的なことは書かないでください。支払いのことや、みんなに見られたくないことは <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a> へどうぞ。</p></details>
   </section>
@@ -255,17 +283,20 @@
   <p class="star">Deskfluff を気に入りましたか？<a href="https://github.com/demirbase/deskfluff">GitHub のスター</a>は、ほかの人が見つける助けになります。</p>
   <p><a href="https://github.com/demirbase/deskfluff">GitHub の Deskfluff</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/PRIVACY.md">プライバシー</a> · <a href="https://github.com/demirbase/deskfluff/blob/main/LICENSE.md">ライセンス</a> · <a href="https://github.com/demirbase/deskfluff/issues/new/choose">問題を報告</a> · <a href="mailto:deskfluff.app@gmail.com">deskfluff.app@gmail.com</a></p>
   <div class="social"><a rel="me" href="https://www.instagram.com/deskfluff/">Instagram</a> · <a rel="me" href="https://www.tiktok.com/@deskfluff">TikTok</a> · <a rel="me" href="https://www.youtube.com/@deskfluff">YouTube</a> · <a rel="me" href="https://x.com/deskfluffapp">X</a> · <a rel="me" href="https://bsky.app/profile/deskfluff.bsky.social">Bluesky</a></div>
-  <p>Deskfluff は独立したプロジェクトです。Anthropic、OpenAI、Google、Apple、その他ここに名前のある会社が作ったものでも、承認したものでもありません。名前は、何と一緒に使えるかを示すためだけに使っています。</p>
+  <p>Deskfluff は独立したプロジェクトです。Anthropic、OpenAI、Google、Apple、Microsoft、その他ここに名前のある会社が作ったものでも、承認したものでもありません。名前は、何と一緒に使えるかを示すためだけに使っています。Mac、macOS、Finder は、米国および他の国や地域で登録された Apple Inc. の商標です。Microsoft と Windows は、Microsoft グループの商標です。</p>
 </footer>
 <script>
-// Nothing here is sent anywhere. It leads to the steps after the download, offers the way to the setting on a Mac and the way to the Mac on a phone,
+// Nothing here is sent anywhere. It puts the visitor's own system first, leads to the steps after the download, offers the way to the setting on a Mac and the way to the computer on a phone,
 // says when the page exists in the language of the browser, closes the list of the languages and keeps the place on the page when another one is chosen
 (function () {
   var by = function (id) { return document.getElementById(id); }, each = function (what, f) { Array.prototype.forEach.call(document.querySelectorAll(what), f); };
-  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform);
+  var list = document.querySelector(".lang"), touch = navigator.maxTouchPoints > 1, mac = /Mac/.test(navigator.platform), win = /Win/.test(navigator.platform);
   document.addEventListener("click", function (e) { if (!list.contains(e.target)) list.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
 
+  // The two messages wait outside the page: a screen reader says only what is put into a box that was already there
+  var words = {}; ["sent", "started"].forEach(function (id) { words[id] = by(id).innerHTML; by(id).innerHTML = ""; by(id).hidden = false; });
+  function tell(id) { by(id).innerHTML = words[id]; }
   // One line in the language of the browser, if there is a page in it. Nobody is sent there, and whoever comes from another page of this website has chosen already
   var code = function (l) { return l.toLowerCase().split("-")[0].replace(/^in$/, "id"); }, pages = {};
   each(".lang a", function (a) { pages[code(a.lang)] = a; });
@@ -277,12 +308,17 @@
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
   if (mac && !touch) by("shortcut").hidden = false;
-  each('a[href$=".dmg"]', function (a) { a.addEventListener("click", function () { setTimeout(function () { by("started").hidden = false; by("installing").scrollIntoView(); }, 400); }); });
+  // Both downloads and both ways to install are always there; the visitor's own system comes first
+  var first = function (a, b) { b.parentNode.insertBefore(a, b); };
+  if (win) { first(by("win"), by("get")); first(by("on-windows"), by("on-mac")); by("get").classList.add("other"); }
+  if (mac) by("win").classList.add("other");
+  each('a[href$=".dmg"], a[href$=".exe"]', function (a) { a.addEventListener("click", function () { setTimeout(function () {
+    first(by(a.id === "win" ? "on-windows" : "on-mac"), by(a.id === "win" ? "on-mac" : "on-windows")); tell("started"); by("installing").scrollIntoView(); }, 400); }); });
 
   // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
   if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
-    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { by("sent").hidden = false; }, function () {}); };
-    by("get").hidden = true; by("send").hidden = by("phone").hidden = false;
+    var link = location.href.split("#")[0], copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { tell("sent"); }, function () {}); };
+    by("get").hidden = by("win").hidden = true; by("send").hidden = by("phone").hidden = false;
     by("send").addEventListener("click", function () {
       if (navigator.share) navigator.share({ title: "Deskfluff", url: link }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
     });
