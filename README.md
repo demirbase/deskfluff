@@ -131,7 +131,7 @@ shasum -a 256 ~/Downloads/Deskfluff*.dmg
 
 **Claude · ChatGPT and Codex · Gemini (Antigravity) · Grok Build app (Cursor) · GitHub Copilot in VS Code · Gemini CLI · Grok Build in the terminal · OpenCode · Kiro · Devin (Windsurf) · Cline · Kilo Code · Qwen Code · Augment · Factory Droid · Amp · Goose · Kimi Code · Mistral Vibe · Qoder · CodeBuddy**
 
-**In the browser:** ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek, in Chrome, Edge, Brave, Arc and Vivaldi.
+**In the browser:** ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek, in Chrome, Firefox, Edge, Brave, Arc and Vivaldi.
 
 Deskfluff lists the tools it finds on your Mac and connects one when you press its button. Nothing is changed until you say yes, and every connection can be removed in the same place.
 
@@ -152,7 +152,7 @@ Deskfluff lists the tools it finds on your Mac and connects one when you press i
 | Cline, Amp | a small plugin | yes | yes | no |
 | Web chats: chatgpt.com, claude.ai, gemini.google.com, perplexity.ai, grok.com, chat.deepseek.com | a small browser extension | yes | yes | no |
 
-Tried with the real programs: Claude, ChatGPT, Antigravity, the ChatGPT and Gemini web chats (with the extension in Chrome), and, with a pretend model instead of a real one, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Copilot CLI, Cline, Goose, Mistral Vibe, Kimi Code, Grok Build in the terminal, Factory Droid and CodeBuddy. The Grok Build app (Cursor), Copilot in VS Code, Kiro, Devin, Augment, Amp, Qoder and the other web chats follow what their makers have written, and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
+Tried with the real programs: Claude, ChatGPT, Antigravity, the ChatGPT and Gemini web chats (with the extension in Chrome), and, with a pretend model instead of a real one, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Copilot CLI, Cline, Goose, Mistral Vibe, Kimi Code, Grok Build in the terminal, Factory Droid and CodeBuddy. The real Firefox was tried too, with imitations of the sites. The Grok Build app (Cursor), Copilot in VS Code, Kiro, Devin, Augment, Amp, Qoder and the other web chats follow what their makers have written, and were tried only with an imitation. If one of them stays quiet, please [tell me](https://github.com/demirbase/deskfluff/issues/new/choose).
 
 </details>
 
@@ -232,9 +232,9 @@ The animal tells you once when there is one, and a line in its menu leads to the
 
 </details>
 <details>
-<summary><b>Other browsers? Windows?</b></summary>
+<summary><b>Safari? Windows?</b></summary>
 
-Not yet. The extension for web chats works in browsers built like Chrome. Deskfluff itself is a Mac app.
+Not yet. The extension for web chats works in Firefox ([from Mozilla's site](https://addons.mozilla.org/firefox/addon/deskfluff/), with Deskfluff 1.0.1 or later) and in browsers built like Chrome. Deskfluff itself is a Mac app.
 
 </details>
 <details>
