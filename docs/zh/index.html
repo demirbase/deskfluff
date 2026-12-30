@@ -117,6 +117,7 @@
   .name { font-weight: 700; }
   .middle { align-items: center; gap: 22px; } .lock { width: 40px; height: 30px; margin-top: 22px; background: var(--ink); position: relative; } .lock::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 14px; height: 14px; border: 6px solid var(--ink); border-bottom: 0; }
   .field { display: flex; gap: 8px; background: #fff; padding: 9px 16px; outline: 3px solid var(--button); } .field i { width: 8px; height: 8px; background: var(--ink); }
+  .first { display: block; width: calc(100% - 8px); height: auto; margin: 16px 4px 36px; background: var(--sky); box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
   .end { max-width: 560px; margin: 44px auto 36px; padding: 0 4px; } .end figcaption { margin-top: 18px; }
   #on-mac, #on-windows { display: flow-root; } #on-mac h3, #on-windows h3 { font-size: 1.15rem; margin: 28px 0 0; } #on-windows + #on-mac, #on-mac + #on-windows { margin-top: 48px; border-top: 2px solid #ead9c4; }
   .blue { background: #2f6fb5; } .blue .bar { background: #a9c6e6; } .more { color: #fff; text-decoration: underline; }
@@ -217,6 +218,7 @@
     <p class="started" id="started" role="status" hidden><b>已开始下载。</b>接下来这样做：</p>
     <div id="on-mac">
     <h3>在 Mac 上</h3>
+    <video class="first" id="first-start" src="media/first-start.mp4" poster="media/first-start.png" width="1280" height="800" controls muted playsinline preload="none" aria-label="影片：在 Mac 上安装 Deskfluff，一步一步来。下面也有同样步骤的文字说明"></video>
     <ol class="steps">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""><span class="arrow"></span><span class="folder">A</span></div>
@@ -312,8 +314,11 @@
   var first = function (a, b) { b.parentNode.insertBefore(a, b); };
   if (win) { first(by("win"), by("get")); first(by("on-windows"), by("on-mac")); by("get").classList.add("other"); }
   if (mac) by("win").classList.add("other");
-  each('a[href$=".dmg"], a[href$=".exe"]', function (a) { a.addEventListener("click", function () { setTimeout(function () {
-    first(by(a.id === "win" ? "on-windows" : "on-mac"), by(a.id === "win" ? "on-mac" : "on-windows")); tell("started"); by("installing").scrollIntoView(); }, 400); }); });
+  // After the download for a Mac, and for whoever comes from the disk image (#first-start), the film about the first start plays by itself, unless the system asks for less motion
+  var film = by("first-start"), play = function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; film.currentTime = 0; var p = film.play(); if (p) p.catch(function () {}); };
+  if (location.hash === "#first-start") play();
+  each("#get, #win", function (a) { a.addEventListener("click", function () { setTimeout(function () {
+    first(by(a.id === "win" ? "on-windows" : "on-mac"), by(a.id === "win" ? "on-mac" : "on-windows")); tell("started"); by("started").scrollIntoView(); if (a.id === "get") play(); }, 400); }); });
 
   // A phone can't do anything with the file. It opens its own list for sharing instead (AirDrop, mail, messages), or copies the link
   if ((/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (mac && touch)) && (navigator.share || navigator.clipboard)) {
