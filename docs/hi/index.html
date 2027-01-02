@@ -40,7 +40,7 @@
   "description": "Mac और Windows के लिए पिक्सेल आर्ट वाला डेस्कटॉप पालतू, जो दिखाता है कि Claude, ChatGPT, Gemini, Cursor और दूसरे AI टूल काम कर रहे हैं या पूरा कर चुके हैं।",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later, Windows 11",
-  "softwareVersion": "1.3",
+  "softwareVersion": "1.4",
   "url": "https://demirbase.github.io/deskfluff/hi/",
   "image": "https://demirbase.github.io/deskfluff/hi/media/social-preview.png",
   "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
@@ -215,6 +215,12 @@
 
   <section class="box" id="installing">
     <h2>तीन क़दमों में इंस्टॉल</h2>
+    <details id="updating"><summary>Deskfluff पहले से है? ऐसे अपडेट करो</summary>
+      <div><a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Mac के लिए डाउनलोड करो</a> <a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">Windows के लिए डाउनलोड करो</a></div>
+      <p><b>Mac पर:</b> अपने जानवर पर राइट-क्लिक करो और <b>Deskfluff बंद करें</b> चुनो। नई फ़ाइल खोलो, Deskfluff को ऐप्लिकेशन पर खींचो और <b>बदलें</b> चुनो। macOS नए को भी एक बार रोकेगा, उसे नीचे चरण 3 की तरह अनुमति दो।</p>
+      <p><b>Windows पर:</b> नई फ़ाइल खोलो और <b>इंस्टॉल करो</b> दबाओ। वह अपने आप पुराने की जगह ले लेती है।</p>
+      <p>पहले कुछ हटाने की ज़रूरत नहीं। तुम्हारा जानवर, तुम्हारी नोटबुक और तुम्हारा Plus वैसे ही रहते हैं। सिर्फ़ Mac पर, फ़ाइलें चैट में ले जाने की अनुमति फिर से देनी होती है।</p>
+    </details>
     <p class="started" id="started" role="status" hidden><b>डाउनलोड शुरू हो गया।</b> आगे यह करना है:</p>
     <div id="on-mac">
     <h3>Mac पर</h3>
@@ -252,6 +258,7 @@
     </div>
     <div id="on-windows">
     <h3>Windows पर</h3>
+    <p><b>सबसे आसान तरीका:</b> Deskfluff को <a href="https://apps.microsoft.com/detail/9MSQ26B9H1B0">Microsoft Store से</a> लो। वहाँ Windows कोई चेतावनी नहीं देता, और Store उसे अपडेट रखता है। अगर इस पेज की फ़ाइल ही चाहिए, तो ऐसे करो:</p>
     <ol class="steps row3">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
@@ -266,7 +273,7 @@
         <p><b>इंस्टॉल करो दबाओ।</b> Deskfluff तुम्हारे अपने प्रोग्रामों में आ जाता है, एडमिनिस्ट्रेटर की ज़रूरत नहीं, और सामने आ जाता है।</p>
       </li>
     </ol>
-    <p class="after"><b>फिर भी चलाएँ</b> नहीं दिख रहा? तो Smart App Control चालू है। यह हर उस प्रोग्राम को रोकता है जिसे Windows अभी नहीं जानता, और Deskfluff वहाँ शुरू नहीं हो सकता। फिर भी उसे चालू ही रहने दो।</p>
+    <p class="after"><b>फिर भी चलाएँ</b> नहीं दिख रहा? तो Smart App Control चालू है। यह हर उस प्रोग्राम को रोकता है जिसे Windows अभी नहीं जानता, इस फ़ाइल को भी। उसे चालू ही रहने दो और Deskfluff को Microsoft Store से लो।</p>
     <p class="after">चेतावनी क्यों? Windows उन प्रोग्रामों पर भरोसा करता है जिन्हें बहुत लोग पहले खोल चुके हैं, या जिनके बनाने वाले सिग्नेचर के लिए भुगतान करते हैं। Deskfluff वहाँ अभी नया है। <a href="https://github.com/demirbase/deskfluff/releases/latest">डाउनलोड पेज</a> पर एक चेकसम भी है, ताकि तुम फ़ाइल मिला सको।</p>
     </div>
     <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Deskfluff का पहला पेज: चुनने के लिए छह जानवर, और उनके नीचे जोड़ने के लिए AI टूल"><figcaption><b>बस इतना ही।</b> अपना जानवर चुनो, और वह तुम्हारे साथ रहने आ जाएगा।</figcaption></figure>
@@ -309,6 +316,8 @@
   }
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
+  // The app leads here when there is a new version, and comes without a page before this one: then the lines about updating are open
+  if (location.hash === "#updating" || (location.hash === "#installing" && !document.referrer)) by("updating").open = true;
   if (mac && !touch) by("shortcut").hidden = false;
   // Both downloads and both ways to install are always there; the visitor's own system comes first
   var first = function (a, b) { b.parentNode.insertBefore(a, b); };

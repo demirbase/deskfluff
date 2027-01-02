@@ -111,11 +111,11 @@ The treasures go into a notebook, and once a week it writes a page of its diary 
 1. [Download Deskfluff](https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg), open the file and drag Deskfluff onto the **Applications** folder beside it.
 2. Open it from there: double-click the folder, and then Deskfluff in it.
 3. macOS will stop it once, because it can't check the app. That is expected.
-   - Press **Done**, not **Move to Trash**.
+   - Press the gray **Done**, not the blue **Move to Trash**.
    - Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. The button is there for about an hour; if it is gone, open Deskfluff again.
    - macOS asks once more. Say yes, and confirm with your password or Touch ID.
 
-[The same steps with pictures](https://demirbase.github.io/deskfluff/#installing), and a link that opens the right setting.
+[The same steps as a short film](https://demirbase.github.io/deskfluff/#first-start), and a link that opens the right setting.
 
 <details>
 <summary><b>Why does macOS warn me, and how do I check the file?</b></summary>
@@ -132,6 +132,8 @@ shasum -a 256 ~/Downloads/Deskfluff*.dmg
 
 ### On Windows
 
+The easiest way is [the Microsoft Store](https://apps.microsoft.com/detail/9MSQ26B9H1B0): Windows doesn't warn you there, and the Store keeps Deskfluff up to date. If you'd rather use the file from this page:
+
 1. [Download Deskfluff](https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe) and open the file. If your browser holds it back because it doesn't know it yet, choose to keep it.
 2. Windows will stop it once and say that it protected your PC. That is expected: press **More info**, and then **Run anyway**.
 3. Press **Install**. Deskfluff goes into your own programs, without an administrator, and comes out.
@@ -141,7 +143,7 @@ shasum -a 256 ~/Downloads/Deskfluff*.dmg
 
 Windows trusts programs that many people have opened already, and those whose makers pay for a signature. Deskfluff is new there and has none yet. [Microsoft's page](https://support.microsoft.com/en-us/windows/app-browser-control-in-the-windows-security-app-8f68fb65-ebb4-3cfb-4bd7-ef0f376f3dc3) describes the check. Go on only if you got the file from this page.
 
-On some PCs **Run anyway** is missing, because Smart App Control is on there. It stops every program that Windows doesn't know yet, so Deskfluff can't start. Please leave it on all the same.
+On some PCs **Run anyway** is missing, because Smart App Control is on there. It stops every program that Windows doesn't know yet, this file too. Please leave it on, and get Deskfluff from [the Microsoft Store](https://apps.microsoft.com/detail/9MSQ26B9H1B0) instead.
 
 To make sure it is the same file, compare the code that this command prints in PowerShell with the one [next to the download](https://github.com/demirbase/deskfluff/releases/latest):
 
@@ -256,7 +258,7 @@ New Year from 15 December to 7 January, Halloween from 17 October to 1 November,
 <details>
 <summary><b>How do I hear about new versions?</b></summary>
 
-The animal tells you once when there is one, and a line in its menu leads to the download. Nothing is installed by itself. You can switch this off under **Settings > About** (**General** before 1.3). Versions before 1.1 don't look for news, so please get that one by hand.
+The animal tells you once when there is one. From 1.4 on you click on it, or on the line in its menu, and Deskfluff fetches the new version, puts it in its own place and opens again. Nothing is installed without that click. In earlier versions the click opens the website, which shows [how to update by hand](https://demirbase.github.io/deskfluff/#updating). You can switch this off under **Settings > About** (**General** before 1.3). Versions before 1.1 don't look for news, so please get that one by hand.
 
 </details>
 <details>

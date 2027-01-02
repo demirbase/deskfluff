@@ -40,7 +40,7 @@
   "description": "Un animal de bureau en pixel art pour Mac et Windows qui montre si Claude, ChatGPT, Gemini, Cursor et d'autres outils d'IA travaillent ou ont fini.",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later, Windows 11",
-  "softwareVersion": "1.3",
+  "softwareVersion": "1.4",
   "url": "https://demirbase.github.io/deskfluff/fr/",
   "image": "https://demirbase.github.io/deskfluff/fr/media/social-preview.png",
   "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
@@ -215,6 +215,12 @@
 
   <section class="box" id="installing">
     <h2>Installation en trois étapes</h2>
+    <details id="updating"><summary>Tu as déjà Deskfluff ? Voici comment le mettre à jour</summary>
+      <div><a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Télécharger pour Mac</a> <a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">Télécharger pour Windows</a></div>
+      <p><b>Sur un Mac :</b> fais un clic droit sur ton animal et choisis <b>Quitter Deskfluff</b>. Ouvre le nouveau fichier, fais glisser Deskfluff sur Applications et choisis <b>Remplacer</b>. macOS arrête aussi la nouvelle version une fois : laisse-la passer comme à l'étape 3 ci-dessous.</p>
+      <p><b>Sous Windows :</b> ouvre le nouveau fichier et clique sur <b>Installer</b>. Il prend tout seul la place de l'ancien.</p>
+      <p>Il n'y a rien à supprimer avant. Ton animal, ton carnet et ton Plus restent tels quels. Seule l'autorisation d'apporter des fichiers dans un chat est à redonner sur un Mac.</p>
+    </details>
     <p class="started" id="started" role="status" hidden><b>Le téléchargement a commencé.</b> Voici la suite :</p>
     <div id="on-mac">
     <h3>Sur un Mac</h3>
@@ -252,6 +258,7 @@
     </div>
     <div id="on-windows">
     <h3>Sous Windows</h3>
+    <p><b>Le plus simple :</b> prends Deskfluff <a href="https://apps.microsoft.com/detail/9MSQ26B9H1B0">dans le Microsoft Store</a>. Là, Windows ne t'avertit pas, et le Store le garde à jour. Si tu préfères le fichier de cette page, voici comment faire :</p>
     <ol class="steps row3">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
@@ -266,7 +273,7 @@
         <p><b>Clique sur Installer.</b> Deskfluff se range parmi tes propres programmes, sans administrateur, et apparaît.</p>
       </li>
     </ol>
-    <p class="after"><b>Exécuter quand même</b> n'apparaît pas ? Alors Smart App Control est activé. Il arrête tous les programmes que Windows ne connaît pas encore, et Deskfluff ne peut pas démarrer. Laisse-le quand même activé, s'il te plaît.</p>
+    <p class="after"><b>Exécuter quand même</b> n'apparaît pas ? Alors Smart App Control est activé. Il arrête tous les programmes que Windows ne connaît pas encore, ce fichier aussi. Laisse-le activé, s'il te plaît, et prends Deskfluff dans le Microsoft Store.</p>
     <p class="after">Pourquoi cet avertissement ? Windows fait confiance aux programmes que beaucoup de gens ont déjà ouverts et à ceux dont les auteurs paient une signature. Deskfluff y est nouveau. <a href="https://github.com/demirbase/deskfluff/releases/latest">La page de téléchargement</a> donne aussi une somme de contrôle pour comparer le fichier.</p>
     </div>
     <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="La première page de Deskfluff : six animaux au choix et, en dessous, les outils d'IA à connecter"><figcaption><b>C'est tout.</b> Choisis ton animal, et il emménage.</figcaption></figure>
@@ -309,6 +316,8 @@
   }
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
+  // The app leads here when there is a new version, and comes without a page before this one: then the lines about updating are open
+  if (location.hash === "#updating" || (location.hash === "#installing" && !document.referrer)) by("updating").open = true;
   if (mac && !touch) by("shortcut").hidden = false;
   // Both downloads and both ways to install are always there; the visitor's own system comes first
   var first = function (a, b) { b.parentNode.insertBefore(a, b); };

@@ -40,7 +40,7 @@
   "description": "Claude、ChatGPT、Gemini、Cursor などの AI ツールが作業中か、終わったかを見せてくれる、Mac と Windows のドット絵デスクトップペット。",
   "applicationCategory": "DesktopEnhancementApplication",
   "operatingSystem": "macOS 14 or later, Windows 11",
-  "softwareVersion": "1.3",
+  "softwareVersion": "1.4",
   "url": "https://demirbase.github.io/deskfluff/ja/",
   "image": "https://demirbase.github.io/deskfluff/ja/media/social-preview.png",
   "downloadUrl": ["https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg", "https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe"],
@@ -215,6 +215,12 @@
 
   <section class="box" id="installing">
     <h2>3ステップでインストール</h2>
+    <details id="updating"><summary>Deskfluff をもうお使いですか？更新のしかた</summary>
+      <div><a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff.dmg">Mac 版をダウンロード</a> <a class="go little" href="https://github.com/demirbase/deskfluff/releases/latest/download/Deskfluff-Setup.exe">Windows 版をダウンロード</a></div>
+      <p><b>Mac の場合：</b>動物を右クリックして <b>Deskfluff を終了</b> を選びます。新しいファイルを開き、Deskfluff を「アプリケーション」にドラッグして <b>置き換える</b> を選びます。macOS は新しい版も一度止めるので、下の手順 3 のとおりに許可してください。</p>
+      <p><b>Windows の場合：</b>新しいファイルを開いて <b>インストール</b> を押します。古い版と自動で入れ替わります。</p>
+      <p>先に何かを削除する必要はありません。動物もノートも Plus もそのまま残ります。Mac では、ファイルをチャットに届ける許可だけ、もう一度必要です。</p>
+    </details>
     <p class="started" id="started" role="status" hidden><b>ダウンロードが始まりました。</b>次はこうします：</p>
     <div id="on-mac">
     <h3>Mac の場合</h3>
@@ -252,6 +258,7 @@
     </div>
     <div id="on-windows">
     <h3>Windows の場合</h3>
+    <p><b>いちばん簡単な方法：</b>Deskfluff を <a href="https://apps.microsoft.com/detail/9MSQ26B9H1B0">Microsoft Store から</a>入手します。Windows の警告は出ず、更新もストアがしてくれます。このページのファイルを使う場合は、次のとおりです：</p>
     <ol class="steps row3">
       <li>
         <div class="mock row" aria-hidden="true"><img src="../media/icon.png" width="72" height="72" alt=""></div>
@@ -266,7 +273,7 @@
         <p><b>「インストール」を押します。</b>Deskfluff は自分用のプログラムとして入り、管理者の許可はいりません。すぐに姿を見せます。</p>
       </li>
     </ol>
-    <p class="after"><b>「実行」</b>が見つかりませんか？それはスマート アプリ コントロールがオンになっているからです。Windows がまだ知らないプログラムはすべて止められ、Deskfluff も起動できません。それでもオンのままにしておいてください。</p>
+    <p class="after"><b>「実行」</b>が見つかりませんか？それはスマート アプリ コントロールがオンになっているからです。Windows がまだ知らないプログラムはすべて止められ、このファイルも止められます。オンのままにして、Deskfluff は Microsoft Store から入手してください。</p>
     <p class="after">なぜ警告が出るのでしょうか？Windows が信頼するのは、すでに多くの人が開いたプログラムと、作者が署名にお金を払っているプログラムです。Deskfluff はまだ新顔です。<a href="https://github.com/demirbase/deskfluff/releases/latest">ダウンロードページ</a>には、ファイルを照合できるチェックサムもあります。</p>
     </div>
     <figure class="end"><img src="media/first-page.png" width="1280" height="1212" loading="lazy" alt="Deskfluff の最初のページ：選べる6匹の動物と、その下に接続できる AI ツール"><figcaption><b>これで完了です。</b>動物を選ぶと、あなたのパソコンに引っ越してきます。</figcaption></figure>
@@ -309,6 +316,8 @@
   }
   each("nav a", function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
+  // The app leads here when there is a new version, and comes without a page before this one: then the lines about updating are open
+  if (location.hash === "#updating" || (location.hash === "#installing" && !document.referrer)) by("updating").open = true;
   if (mac && !touch) by("shortcut").hidden = false;
   // Both downloads and both ways to install are always there; the visitor's own system comes first
   var first = function (a, b) { b.parentNode.insertBefore(a, b); };

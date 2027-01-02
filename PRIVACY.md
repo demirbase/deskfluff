@@ -1,6 +1,6 @@
 # Privacy
 
-Last changed: 28 December 2026, for Deskfluff 1.3 on Mac and Windows. This page [in Turkish](PRIVACY.tr.md).
+Last changed: 2 January 2027, for Deskfluff 1.4 on Mac and Windows. This page [in Turkish](PRIVACY.tr.md).
 
 **Deskfluff uses the internet for two things only.** Once a day it asks GitHub whether there is a new version, and you can switch that off. If you have a key for Deskfluff Plus, it asks the shop whether the key is good; what is sent then is listed under "If you buy Plus". The edition from the Microsoft Store does only the second one, because the Store brings its updates. There is no account, there are no ads and there is no tracking. Everything else below happens on your computer.
 
@@ -48,7 +48,7 @@ Everything on this page holds for a PC too. This is what differs:
 
 About once a day Deskfluff asks GitHub for the number of the latest version. The question is the same for everybody: it says only that Deskfluff is asking, and nothing about you, your computer, your language, your AI or the version you have. As with every internet connection, GitHub sees your internet address. Deskfluff takes only the version number from the answer, and whether that version repairs a weakness, and compares it on your computer.
 
-If there is a newer one, the animal tells you once; if it repairs a weakness, again every three days until you have it. Nothing is downloaded or installed by itself. You can switch this off under **Settings > About > Tell me about new versions**, and then Deskfluff doesn't ask. The edition from the Microsoft Store never asks.
+If there is a newer one, the animal tells you once; if it repairs a weakness, again every three days until you have it. Nothing is downloaded or installed by itself. If you click on the news, Deskfluff fetches the new version from GitHub, checks that it is signed with our key, and takes its place; nothing about you is sent then either. You can switch this off under **Settings > About > Tell me about new versions**, and then Deskfluff doesn't ask. The edition from the Microsoft Store never asks.
 
 ## If you buy Plus
 

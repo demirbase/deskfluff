@@ -1,6 +1,6 @@
 # Gizlilik
 
-Son değişiklik: 28 Aralık 2026, Mac ve Windows için Deskfluff 1.3. Bu sayfanın [İngilizcesi](PRIVACY.md) asıl metindir; ikisi aynı şeyi söyler.
+Son değişiklik: 2 Ocak 2027, Mac ve Windows için Deskfluff 1.4. Bu sayfanın [İngilizcesi](PRIVACY.md) asıl metindir; ikisi aynı şeyi söyler.
 
 **Deskfluff interneti yalnızca iki şey için kullanır.** Günde bir kez GitHub'a yeni sürüm olup olmadığını sorar; bunu kapatabilirsin. Deskfluff Plus anahtarın varsa mağazaya anahtarın geçerli olup olmadığını sorar; o sırada ne gönderildiği "Plus satın alırsan" başlığında yazar. Microsoft Store'daki sürüm yalnız ikincisini yapar, çünkü güncellemeleri Store getirir. Hesap yok, reklam yok, takip yok. Aşağıdaki diğer her şey senin bilgisayarında olur.
 
@@ -48,7 +48,7 @@ Bu sayfadaki her şey PC için de geçerlidir. Farklı olanlar şunlar:
 
 Deskfluff aşağı yukarı günde bir kez GitHub'a son sürümün numarasını sorar. Soru herkes için aynıdır: yalnız Deskfluff'ın sorduğunu söyler; senin, bilgisayarının, dilinin, yapay zekânın ya da sendeki sürümün hakkında hiçbir şey söylemez. Her internet bağlantısında olduğu gibi GitHub internet adresini görür. Deskfluff yanıttan yalnız sürüm numarasını ve o sürümün bir güvenlik açığını kapatıp kapatmadığını alır, karşılaştırmayı senin bilgisayarında yapar.
 
-Daha yeni bir sürüm varsa hayvan bunu bir kez söyler; sürüm bir güvenlik açığını kapatıyorsa, sen kurana kadar üç günde bir yeniden söyler. Hiçbir şey kendiliğinden indirilmez ya da kurulmaz. Bunu **Ayarlar > Hakkında > Yeni sürümleri haber versin** satırından kapatabilirsin; o zaman Deskfluff sormaz. Microsoft Store'daki sürüm hiç sormaz.
+Daha yeni bir sürüm varsa hayvan bunu bir kez söyler; sürüm bir güvenlik açığını kapatıyorsa, sen kurana kadar üç günde bir yeniden söyler. Hiçbir şey kendiliğinden indirilmez ya da kurulmaz. Habere tıklarsan Deskfluff yeni sürümü GitHub'dan getirir, bizim anahtarımızla imzalanmış mı diye bakar ve onun yerine geçer; o zaman da seninle ilgili hiçbir şey gönderilmez. Bunu **Ayarlar > Hakkında > Yeni sürümleri haber versin** satırından kapatabilirsin; o zaman Deskfluff sormaz. Microsoft Store'daki sürüm hiç sormaz.
 
 ## Plus satın alırsan
 
